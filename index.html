@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://yasaraydemir.github.io/istanbul-express/" />
   <meta property="og:image" content="https://yasaraydemir.github.io/istanbul-express/og_preview.jpg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="618" />
+  <meta property="og:image:height" content="606" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://yasaraydemir.github.io/istanbul-express/og_preview.jpg" />
   <link rel="icon" type="image/png" sizes="48x48" href="logos/favicon_48.png" />
@@ -205,41 +205,53 @@
       <!-- SLIDE 01: Seamless 3-Band Non-Overlapping Studio Stage (Band 1: Headline • Band 2: Uncropped 4K Food Stage • Band 3: Aligned Callouts Below Food) -->
       <div id="slide_0" class="relative w-full flex flex-col bg-[#44040C]">
 
-        <!-- BAND 1: Top Editorial Headline Band (Cleared Below Top Pills — Never Blocks Food or Badges) -->
-        <div class="relative z-10 w-full bg-[#44040C] pt-13 sm:pt-13 md:pt-12 pb-1 px-4 text-center">
-          <div class="max-w-5xl mx-auto">
-            <h1 class="font-display text-3xl sm:text-[42px] md:text-[44px] lg:text-[54px] font-bold uppercase tracking-[0.015em] leading-[0.95] md:whitespace-nowrap hero-text-shadow">
+        <!-- BAND 1: Top Editorial Headline (Stacked on Mobile • Overlaid Between Sides Box & Drinks on Desktop) -->
+        <div class="relative md:absolute md:top-2.5 lg:top-3.5 md:inset-x-0 z-20 w-full bg-[#44040C] md:bg-transparent pt-12 sm:pt-12 md:pt-0 pb-1.5 md:pb-0 px-4 text-center md:pointer-events-none">
+          <div class="max-w-3xl mx-auto">
+            <h1 class="font-display text-3xl sm:text-[40px] md:text-[36px] lg:text-[48px] xl:text-[54px] font-bold uppercase tracking-[0.015em] leading-[0.95] md:whitespace-nowrap hero-text-shadow">
               <span class="text-white">AUTHENTIC DÖNER</span>
               <span class="text-[#FACC15]"> FROM TÜRKİYE</span>
             </h1>
-            <p class="text-xs sm:text-[13px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-1.5 max-w-2xl mx-auto">
+            <p class="text-[11px] sm:text-[12.5px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-1 max-w-xl mx-auto hero-text-shadow">
               Fire-Carved Chicken Döner <span class="text-[#FACC15] mx-1.5">&bull;</span> <span id="heroTagMid" data-no-i18n>Stone-Oven Turkish Tombik</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> Fresh Daily House Sauces
             </p>
-            <div class="mt-1.5">
-              <span class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-[#180706]/85 border border-[#FACC15]/45 text-[10px] sm:text-[11.5px] font-extrabold uppercase tracking-wider text-[#FDE047] shadow-xs">
-                120g Weighed Meat &bull; 0% Service Charge &bull; Store Prices Direct
+            <div class="mt-1">
+              <span class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FDE047] shadow-xs">
+                0% Service Charge &bull; Store Prices Direct
               </span>
             </div>
           </div>
         </div>
 
-        <!-- BAND 2: Uncropped Full-Bleed Panoramic 4K 4:4:4 Food Stage (Zero Side Borders, 100% Unobstructed) -->
-        <div class="relative w-full bg-[linear-gradient(180deg,#44040C_0%,#44040C_21%,#911625_22%,#A4222F_100%)]">
-          <img
-            id="heroRedImg"
-            src="red_hero_stage_tombik_4k.jpg"
-            width="3840"
-            height="1979"
-            fetchpriority="high"
-            decoding="async"
-            alt="Toasted Turkish sesame Tombik chicken döner, molten-cheese chicken döner wrap, potato-bun cheese dönerburger, 5 signature dips, crispy sides and cold drinks"
-            class="w-full max-w-[1680px] mx-auto h-auto block"
-          />
+        <!-- BAND 2: Compact Full-Bleed Panoramic 4K 4:4:4 Food Stage + Direct Grilled-Meat Badges Over Each Sandwich -->
+        <div class="relative w-full bg-[linear-gradient(180deg,#44040C_0%,#2C0205_23%,#83151C_23.3%,#A4222F_100%)]">
+          <div class="relative w-full max-w-[2400px] mx-auto">
+            <img
+              id="heroRedImg"
+              src="red_hero_stage_tombik_4k.jpg"
+              width="3840"
+              height="1940"
+              fetchpriority="high"
+              decoding="async"
+              alt="Toasted Turkish sesame Tombik chicken döner, molten-cheese chicken döner wrap, potato-bun cheese dönerburger, 5 signature dips, crispy sides and cold drinks"
+              class="w-full h-auto block"
+            />
+            <!-- Direct Grilled-Meat Weight Badges Positioned Directly Over Tombik, Dürüm & Burger -->
+            <button type="button" onclick="heroPillGo(0)" class="absolute left-[14.8%] top-[48.5%] md:top-[47.5%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
+              <span>100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
+            </button>
+            <button type="button" onclick="heroPillGo(1)" class="absolute left-1/2 top-[41.8%] md:top-[41.2%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 sm:px-3.5 sm:py-1 lg:px-4 lg:py-1.5 rounded-full bg-[linear-gradient(180deg,#FDE047_0%,#FACC15_60%,#F59E0B_100%)] border-2 border-[#180706] text-[#180706] font-display text-[8.5px] sm:text-[12px] lg:text-[15px] font-black uppercase tracking-wider shadow-[0_8px_20px_rgba(0,0,0,0.6)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
+              <span>MIN. 120G GRILLED MEAT</span><span class="text-[#8B1117] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
+            </button>
+            <button type="button" onclick="heroPillGo(2)" class="absolute left-[84.0%] top-[50.5%] md:top-[49.2%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
+              <span>100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
         </div>
 
         <!-- BAND 3: Dedicated Bottom 3-Column Callout Bar (Physically Below Sandwiches — Centered 1:1 Under Tombik, Wrap & Burger) -->
         <div class="relative z-10 w-full bg-[linear-gradient(180deg,#A4222F_0%,#7E131F_100%)] pt-0.5 pb-4 md:pb-5 border-b border-[#24150E]/30">
-          <div class="max-w-[1680px] w-full mx-auto px-3.5 sm:px-6">
+          <div class="max-w-[2400px] w-full mx-auto px-3.5 sm:px-6">
             <div class="grid grid-cols-1 md:grid-cols-[30fr_40fr_30fr] gap-2 md:gap-3.5 text-center items-center">
               <!-- LEFT: Centered Beneath Toasted Sesame Tombik -->
               <div class="flex justify-center">
@@ -1101,7 +1113,9 @@
       'Toasted Sesame Tombik': 'ขนมปังงาทอมบิกย่างกรอบ',
       '100% Beef Sultan Köfte': 'มีทบอลสุลต่านเนื้อวัวแท้ 100%',
       'Fresh Daily House Sauces': 'ซอสทำสดใหม่ทุกวัน',
-      '120g Weighed Meat • 0% Service Charge • Store Prices Direct': 'ชั่งเนื้อเน้นๆ 120 กรัม • ราคาสุทธิ 0% ค่าบริการ • ราคาหน้าร้านไม่บวกเพิ่ม',
+      '0% Service Charge • Store Prices Direct': 'ราคาสุทธิ 0% ค่าบริการ • ราคาหน้าร้านไม่บวกเพิ่ม',
+      '100G GRILLED MEAT': 'เนื้อไก่ย่าง 100g',
+      'MIN. 120G GRILLED MEAT': 'เนื้อไก่ย่างขั้นต่ำ 120g',
       'TOMBIK CHICKEN DÖNER': 'แซนด์วิชทอมบิกไก่เคบับ',
       '100g Weighed Chicken • Toasted Sesame Bread': 'ชั่งเนื้อไก่ 100g • ขนมปังงาตุรกีย่างกรอบ',
       'CHICKEN DÖNER WRAP': 'เคบับไก่แรป',
