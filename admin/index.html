@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Yönetim Paneli — ISTANBUL EXPRESS</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="../logos/favicon_48.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #160B08; color: #F5F5F4; }
+    .font-display { font-family: 'Oswald', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ======================= GİRİŞ EKRANI (E-POSTA + ŞİFRE) ======================= -->
+  <main id="loginScreen" class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#24150E] border border-[#FACC15]/30 shadow-2xl p-7 sm:p-8">
+      <div class="flex flex-col items-center text-center mb-6">
+        <img src="../logos/istanbul_express_uzun_1000.png" alt="Istanbul Express" class="h-16 w-auto object-contain mb-3" />
+        <span class="px-3 py-0.5 rounded-full bg-[#D62828]/25 border border-[#D62828]/60 text-[#FCA5A5] text-[11px] font-extrabold uppercase tracking-wider">Güvenli Yönetici Girişi</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white mt-2">VİTRİN &amp; GÖRSEL PANELİ</h1>
+        <p class="text-xs text-stone-400 mt-1">Yetkili e-posta adresiniz ve şifrenizle giriş yapın.</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4" autocomplete="on">
+        <div>
+          <label for="admEmail" class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">E-posta Adresi (Mail)</label>
+          <input id="admEmail" name="email" type="email" required autocomplete="username" placeholder="ornek@gmail.com"
+            class="w-full px-4 py-3 rounded-xl bg-[#140A07] border border-white/15 focus:border-[#FACC15] focus:outline-none text-sm text-white placeholder-stone-500" />
+        </div>
+        <div>
+          <label for="admPass" class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">Şifre</label>
+          <div class="relative">
+            <input id="admPass" name="password" type="password" required autocomplete="current-password" placeholder="••••••••••"
+              class="w-full px-4 py-3 pr-16 rounded-xl bg-[#140A07] border border-white/15 focus:border-[#FACC15] focus:outline-none text-sm text-white placeholder-stone-500" />
+            <button type="button" id="togglePwBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-stone-200 cursor-pointer border-0">Göster</button>
+          </div>
+        </div>
+
+        <div id="loginErr" class="hidden px-3.5 py-2.5 rounded-xl bg-[#7F1D1D]/80 border border-[#EF4444]/60 text-xs font-semibold text-red-100"></div>
+
+        <button type="submit" id="loginBtn" class="w-full min-h-[48px] rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-sm uppercase tracking-wider cursor-pointer border-0 transition-colors shadow-lg">
+          Panele Giriş Yap
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-white/10 text-center">
+        <a href="../" class="text-xs font-bold text-[#FACC15] hover:underline no-underline">&larr; Ana Siteye Dön</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================= YÖNETİM PANELİ ======================= -->
+  <div id="adminApp" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 bg-[#24150E]/95 backdrop-blur border-b border-white/10 px-4 sm:px-6 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="../logos/istanbul_express_ikon_500.png" alt="" class="w-9 h-9 rounded-lg object-contain bg-[#140A07] p-1" />
+          <div>
+            <div class="font-display text-lg font-bold uppercase tracking-wide text-white leading-none">ISTANBUL EXPRESS • ADMIN</div>
+            <div id="modeBadge" class="text-[11px] text-[#FACC15] font-semibold mt-0.5">Oturum Açık</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="../" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold no-underline">Canlı Siteyi Gör &#8599;</a>
+          <button type="button" id="ghSyncOpenBtn" class="hidden px-3.5 py-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 text-xs font-extrabold cursor-pointer border-0">GitHub'da Herkese Yayınla</button>
+          <button type="button" id="logoutBtn" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold cursor-pointer border border-white/10">Çıkış</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8 flex-1">
+      <!-- Sekmeler -->
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+        <button type="button" id="tabBtnSlides" class="px-4 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0">1. Üst Vitrin (Slider) Görselleri</button>
+        <button type="button" id="tabBtnMenus" class="px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0">2. Menü Ürün Fotoğrafları</button>
+      </div>
+
+      <!-- SEKME 1: HERO SLIDER YÖNETİMİ -->
+      <section id="secSlides" class="space-y-6">
+        <div class="rounded-2xl bg-[#24150E] border border-white/10 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Yeni Vitrin Görseli Ekle</h2>
+              <p class="text-xs text-stone-300 mt-1">Eklediğin görseller ana sayfadaki sabit boyutlu tek çerçeveli görüntüleyiciye (<strong class="text-[#FACC15]">04, 05...</strong>) otomatik eklenir; sağ/sol oklar kaymaz.</p>
+            </div>
+            <label class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-lg shrink-0">
+              <span>+ Bilgisayardan / Telefondan Resim Seç</span>
+              <input id="newSlideFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-white/10">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-300 mb-1">Üst Başlık (İsteğe Bağlı — EN)</label>
+              <input id="newTitleEn" type="text" maxlength="90" placeholder="Örn: FRESH FROM THE SPIT" class="w-full px-3 py-2 rounded-lg bg-[#140A07] border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-300 mb-1">Üst Başlık (İsteğe Bağlı — ไทย)</label>
+              <input id="newTitleTh" type="text" maxlength="90" placeholder="Örn: ย่างสดใหม่จากเตา" class="w-full px-3 py-2 rounded-lg bg-[#140A07] border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-300 mb-1">Görsel Yerleşimi</label>
+              <select id="newFitMode" class="w-full px-3 py-2 rounded-lg bg-[#140A07] border border-white/15 text-xs text-white">
+                <option value="cover">Çerçeveyi Tam Doldur (Önerilen — Cover)</option>
+                <option value="contain">Kırpmadan Tam Sığdır (Contain)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Varsayılan 3 Ana Slayt Görsel Değiştirme + Eklenen Slaytlar -->
+        <div class="space-y-3">
+          <h3 class="font-display text-lg uppercase text-[#FACC15] tracking-wide">Aktif Vitrin Slaytları</h3>
+          <div id="slidesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- SEKME 2: MENÜ ÜRÜN FOTOĞRAFLARI -->
+      <section id="secMenus" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Menü Ürün Fotoğraflarını Değiştir</h2>
+            <p class="text-xs text-stone-300">İstediğin menü ürününün fotoğrafını tek tıkla yenileyebilir veya orijinaline döndürebilirsin.</p>
+          </div>
+          <input id="menuSearchInp" type="search" placeholder="Ürün ara (Tombik, Wrap, Ayran...)" class="px-4 py-2.5 rounded-xl bg-[#24150E] border border-white/15 text-xs text-white w-full sm:w-72" />
+        </div>
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- GITHUB CANLI YAYIN MODALI (Statik GitHub Pages Kipi İçin) -->
+  <div id="ghModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-[#24150E] border border-[#FACC15]/40 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold uppercase text-[#FACC15]">GitHub Pages'e Herkes İçin Yayınla</h3>
+        <button type="button" id="ghCloseBtn" class="w-8 h-8 rounded-full bg-white/10 text-white border-0 cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-stone-300 leading-relaxed">
+        Bu tarayıcıda yüklediğin görseller şu an <strong>anında kendi cihazında</strong> aktiftir. GitHub Pages statik bir sunucu olduğu için, yüklediğin yeni resimlerin <strong>diğer telefonlarda da</strong> görünmesi için GitHub Personal Access Token (`repo` yetkili) girerek tek tıkla depoya gönderebilirsin. *(Token asla sunucuya veya koda yazılmaz; yalnız bu sekmede geçici kullanılır).*
+      </p>
+      <div>
+        <label class="block text-xs font-bold text-stone-300 mb-1">GitHub Token (`ghp_...` veya `github_pat_...`)</label>
+        <input id="ghTokenInp" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-[#140A07] border border-white/20 text-xs text-white" />
+      </div>
+      <div id="ghStatusMsg" class="hidden px-3 py-2 rounded-xl bg-black/40 text-xs text-stone-200"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="ghPushBtn" class="px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-extrabold uppercase border-0 cursor-pointer">Şimdi GitHub'a Gönder</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="admToast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#15803D] text-white text-xs font-extrabold shadow-2xl"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Kriptografik PBKDF2-HMAC-SHA256 (600.000 tur) sabitleri — Düz metin e-posta ve şifre ASLA kodda tutulmaz! */
+      const PBKDF2_ITERS = 600000;
+      const EMAIL_SALT_HEX = '80c3e2658d346c67792b6a5d101518d9';
+      const EMAIL_HASH_HEX = '1b207ded44b178b96e0f1523138ff395f5b86bd7999ae1759fce959eedc04588';
+      const CRED_SALT_HEX  = 'b9631b205476aa6861c891d291c093c2';
+      const CRED_HASH_HEX  = 'c65099260fc3bc4d9e94abe6e5d8570fb2d576591e0bede30bf6d2046a245698';
+      const GH_REPO = 'yasaraydemir/istanbul-express';
+
+      const BUILTIN_SLIDES = [
+        { key: 'builtin_0', num: '01', name: 'Ana 4K Döner Sahnesi (Tombik • Dürüm • Burger)', defaultSrc: '../red_hero_stage_tombik_4k.jpg' },
+        { key: 'builtin_1', num: '02', name: 'Restoran Dış Cephe (Sukhumvit 21)', defaultSrc: '../logos/ie_40m2_dis_cephe_v5.jpg' },
+        { key: 'builtin_2', num: '03', name: '10-Dakika Gel-Al Kampanya Görseli', defaultSrc: '../menu_photos/menu-combo-ikili-durum.jpg' }
+      ];
+
+      const MENU_CATALOG = [
+        ['menu-c462bd08', 'Chicken Döner Wrap (120g)'],
+        ['menu-durum-kasarli', 'Cheese Chicken Döner Wrap'],
+        ['menu-durum-mega', 'Mega XL Chicken Döner Wrap (170g)'],
+        ['menu-tombik-klasik', 'Tombik Chicken Döner (100g)'],
+        ['menu-burger-klasik', 'Cheese Dönerburger (100g)'],
+        ['menu-1b361c0a', 'Chicken Döner & Butter Rice Box'],
+        ['menu-doner-box-patates', 'Chicken Döner & Fries Box'],
+        ['menu-gym-protein-box', 'Pure Protein Döner Box (250g)'],
+        ['menu-ede5b72a', 'Chicken Döner Wrap Meal'],
+        ['menu-combo-tombik-klasik', 'Tombik Chicken Döner Meal'],
+        ['menu-combo-burger-klasik', 'Cheese Dönerburger Meal'],
+        ['menu-combo-ikili-durum', 'Duo Döner Wrap Meal (For 2)'],
+        ['menu-kids-nugget-set', 'Kids Crispy Nugget Meal'],
+        ['menu-kids-pilav-doner', 'Kids Döner & Butter Rice Meal'],
+        ['menu-patates-yan', 'Golden Crispy Fries'],
+        ['menu-patates-cheddar', 'Cheesy Cheddar Fries'],
+        ['menu-pilav-yan', 'Turkish Butter Rice'],
+        ['menu-nugget-6', 'Crispy Chicken Nuggets (6 pcs)'],
+        ['menu-sogan-8', 'Crispy Onion Rings (8 pcs)'],
+        ['menu-sos-garlic', 'Istanbul Garlic Dip'],
+        ['menu-sos-spicy', 'Creamy Spicy Dip'],
+        ['menu-sos-ranch', 'Fresh Herb Ranch Dip'],
+        ['menu-sos-cheese', 'Cheddar Cheese Dip'],
+        ['menu-sos-sweetchili', 'Thai Sweet Chili Dip'],
+        ['menu-icecek-ayran', 'Traditional Ayran (250 ml)'],
+        ['menu-icecek-cola', 'Coca-Cola / Coke Zero'],
+        ['menu-icecek-fanta', 'Fanta Orange'],
+        ['menu-icecek-sprite', 'Schweppes Manao / Sprite'],
+        ['menu-icecek-lipton', 'Lipton Lemon Iced Tea'],
+        ['menu-icecek-yesilcay', 'Unsweetened Green Tea'],
+        ['menu-icecek-su', 'Drinking Water / Singha Soda']
+      ];
+
+      let serverMode = false;
+      let csrfToken = '';
+      let failCount = 0;
+      let lockedUntil = 0;
+      let state = { slides: [], menu_overrides: {} };
+      let pendingBlobs = {}; // local filename -> dataURL for optional GitHub push
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function toast(msg, isErr) {
+        const el = document.getElementById('admToast');
+        el.textContent = msg;
+        el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-white text-xs font-extrabold shadow-2xl ' + (isErr ? 'bg-[#B91C1C]' : 'bg-[#15803D]');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function hexToBytes(hex) {
+        const arr = new Uint8Array(hex.length / 2);
+        for (let i = 0; i < arr.length; i++) arr[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+        return arr;
+      }
+
+      function constantTimeEqualHex(aBytes, bHex) {
+        const bBytes = hexToBytes(bHex);
+        if (aBytes.length !== bBytes.length) return false;
+        let diff = 0;
+        for (let i = 0; i < aBytes.length; i++) diff |= (aBytes[i] ^ bBytes[i]);
+        return diff === 0;
+      }
+
+      async function pbkdf2Bytes(str, saltHex) {
+        const enc = new TextEncoder();
+        const key = await crypto.subtle.importKey('raw', enc.encode(str), { name: 'PBKDF2' }, false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: hexToBytes(saltHex), iterations: PBKDF2_ITERS, hash: 'SHA-256' }, key, 256);
+        return new Uint8Array(bits);
+      }
+
+      /* ---------- IndexedDB (Aynı tarayıcıda /istanbul-express/ ile ortak anlık depolama) ---------- */
+      function openIdb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open('ie_custom_media_db', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbGet(key) {
+        try {
+          const db = await openIdb();
+          return await new Promise((res, rej) => {
+            const tx = db.transaction('kv', 'readonly');
+            const r = tx.objectStore('kv').get(key);
+            r.onsuccess = () => res(r.result || null);
+            r.onerror = () => rej(r.error);
+          });
+        } catch (_e) { return null; }
+      }
+
+      async function idbSet(key, val) {
+        try {
+          const db = await openIdb();
+          await new Promise((res, rej) => {
+            const tx = db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put(val, key);
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch (_e) { /* ignore */ }
+      }
+
+      /* ---------- Görseli Tarayıcıda EXIF'ten Arındırıp Temiz Yüksek Çözünürlüklü JPEG Yap ---------- */
+      function sanitizeAndOptimizeImage(file, maxDim) {
+        return new Promise((resolve, reject) => {
+          if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+            return reject(new Error('Yalnızca JPG, PNG veya WebP görsel yüklenebilir.'));
+          }
+          if (file.size > 18 * 1024 * 1024) {
+            return reject(new Error('Görsel boyutu 18 MB sınırını aşıyor.'));
+          }
+          const url = URL.createObjectURL(file);
+          const im = new Image();
+          im.onload = () => {
+            URL.revokeObjectURL(url);
+            let w = im.naturalWidth, h = im.naturalHeight;
+            if (w < 32 || h < 32) return reject(new Error('Görsel çok küçük.'));
+            const lim = maxDim || 2560;
+            if (w > lim || h > lim) {
+              const r = Math.min(lim / w, lim / h);
+              w = Math.round(w * r);
+              h = Math.round(h * r);
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#24150E';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(im, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.91));
+          };
+          im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Geçersiz görsel dosyası.')); };
+          im.src = url;
+        });
+      }
+
+      function resolvePreviewSrc(src) {
+        if (!src) return '';
+        if (src.startsWith('data:image/') || src.startsWith('https://') || src.startsWith('../')) return src;
+        return '../' + src.replace(/^\/+/, '');
+      }
+
+      /* ---------- Durum Yükleme & Kaydetme ---------- */
+      async function loadMediaState() {
+        if (serverMode) {
+          const r = await fetch('../api/media', { cache: 'no-store' });
+          if (r.ok) state = await r.json();
+        } else {
+          const local = await idbGet('custom_media');
+          if (local && typeof local === 'object') {
+            state = { slides: Array.isArray(local.slides) ? local.slides : [], menu_overrides: local.menu_overrides || {} };
+          } else {
+            try {
+              const r = await fetch('../custom_media.json', { cache: 'no-store' });
+              if (r.ok) state = await r.json();
+            } catch (_e) { /* empty default */ }
+          }
+        }
+        if (!Array.isArray(state.slides)) state.slides = [];
+        if (!state.menu_overrides || typeof state.menu_overrides !== 'object') state.menu_overrides = {};
+      }
+
+      async function persistState() {
+        await idbSet('custom_media', state);
+        if (serverMode) {
+          const r = await fetch('../api/admin/media', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+            body: JSON.stringify(state)
+          });
+          if (!r.ok) throw new Error('Sunucu kaydı başarısız oldu.');
+          const out = await r.json();
+          state = out.media || state;
+        }
+      }
+
+      async function uploadImageAndGetUrl(file, maxDim) {
+        const dataUrl = await sanitizeAndOptimizeImage(file, maxDim);
+        if (serverMode) {
+          const r = await fetch('../api/admin/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+            body: JSON.stringify({ data: dataUrl, max_px: maxDim || 2560 })
+          });
+          if (!r.ok) throw new Error('Görsel sunucuya yüklenemedi.');
+          const out = await r.json();
+          return out.url;
+        }
+        const rnd = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+        const virtualPath = 'custom_uploads/adm_' + rnd + '.jpg';
+        pendingBlobs[virtualPath] = dataUrl;
+        await idbSet('blob:' + virtualPath, dataUrl);
+        return dataUrl;
+      }
+
+      /* ---------- Arayüz Çizimi ---------- */
+      function renderSlides() {
+        const box = document.getElementById('slidesList');
+        const builtinHtml = BUILTIN_SLIDES.map(b => {
+          const ov = state.menu_overrides[b.key];
+          const curSrc = ov ? resolvePreviewSrc(ov) : b.defaultSrc;
+          return `<div class="rounded-2xl bg-[#1C0F0A] border border-white/10 overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[16/9] bg-black/50 overflow-hidden">
+              <img src="${esc(curSrc)}" alt="${esc(b.name)}" class="w-full h-full object-cover block" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/75 text-[#FACC15] text-[11px] font-extrabold">SLAYT ${b.num} (ANA)</span>
+              ${ov ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold">ÖZEL GÖRSEL</span>' : ''}
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-stone-200">${esc(b.name)}</div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-extrabold cursor-pointer">
+                  Değiştir
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-builtin="${esc(b.key)}" class="hidden builtin-file-inp" />
+                </label>
+                ${ov ? `<button type="button" data-reset-builtin="${esc(b.key)}" class="px-2.5 py-1.5 rounded-lg bg-red-900/50 hover:bg-red-800 text-red-200 text-[11px] font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+
+        const customHtml = state.slides.map((s, idx) => {
+          const num = String(idx + 4).padStart(2, '0');
+          return `<div class="rounded-2xl bg-[#1C0F0A] border border-[#FACC15]/35 overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[16/9] bg-[#44040C] overflow-hidden">
+              <img src="${esc(resolvePreviewSrc(s.src))}" alt="" class="w-full h-full ${s.fit === 'contain' ? 'object-contain' : 'object-cover'} block ${s.active === false ? 'opacity-40' : ''}" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#D62828] text-white text-[11px] font-extrabold">SLAYT ${num} (EK)</span>
+              ${s.title_en ? `<div class="absolute bottom-2 left-2 right-2 px-3 py-1.5 rounded-lg bg-black/65 text-white text-xs font-bold truncate">${esc(s.title_en)}</div>` : ''}
+            </div>
+            <div class="p-4 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-stone-300">${s.fit === 'contain' ? 'Tam Sığdır (Contain)' : 'Tam Doldur (Cover)'}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-move="${idx}" data-dir="-1" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold border-0 cursor-pointer" ${idx === 0 ? 'disabled' : ''}>&uarr;</button>
+                <button type="button" data-move="${idx}" data-dir="1" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold border-0 cursor-pointer" ${idx === state.slides.length - 1 ? 'disabled' : ''}>&darr;</button>
+                <button type="button" data-toggle="${idx}" class="px-2.5 py-1 rounded-lg ${s.active === false ? 'bg-amber-700 text-white' : 'bg-emerald-800 text-emerald-100'} text-[11px] font-bold border-0 cursor-pointer">${s.active === false ? 'Gizli' : 'Aktif'}</button>
+                <button type="button" data-del="${idx}" class="px-2.5 py-1 rounded-lg bg-red-900/70 hover:bg-red-700 text-red-100 text-[11px] font-bold border-0 cursor-pointer">Sil</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+
+        box.innerHTML = builtinHtml + customHtml;
+
+        box.querySelectorAll('.builtin-file-inp').forEach(inp => {
+          inp.addEventListener('change', async e => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+              const u = await uploadImageAndGetUrl(f, 3840);
+              state.menu_overrides[inp.dataset.builtin] = u;
+              await persistState();
+              renderSlides();
+              toast('Ana slayt görseli güncellendi!');
+            } catch (err) { toast(err.message || 'Hata oluştu', true); }
+          });
+        });
+        box.querySelectorAll('[data-reset-builtin]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            delete state.menu_overrides[btn.dataset.resetBuiltin];
+            await persistState();
+            renderSlides();
+            toast('Varsayılan görsele dönüldü.');
+          });
+        });
+        box.querySelectorAll('[data-move]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const i = Number(btn.dataset.move), d = Number(btn.dataset.dir), j = i + d;
+            if (j < 0 || j >= state.slides.length) return;
+            const tmp = state.slides[i]; state.slides[i] = state.slides[j]; state.slides[j] = tmp;
+            await persistState();
+            renderSlides();
+          });
+        });
+        box.querySelectorAll('[data-toggle]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const i = Number(btn.dataset.toggle);
+            state.slides[i].active = state.slides[i].active === false;
+            await persistState();
+            renderSlides();
+          });
+        });
+        box.querySelectorAll('[data-del]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const i = Number(btn.dataset.del);
+            state.slides.splice(i, 1);
+            await persistState();
+            renderSlides();
+            toast('Slayt silindi.');
+          });
+        });
+      }
+
+      function renderMenus() {
+        const q = (document.getElementById('menuSearchInp').value || '').trim().toLowerCase();
+        const grid = document.getElementById('menuGrid');
+        const list = MENU_CATALOG.filter(([id, nm]) => !q || nm.toLowerCase().includes(q) || id.includes(q));
+        grid.innerHTML = list.map(([id, nm]) => {
+          const ov = state.menu_overrides[id];
+          const src = ov ? resolvePreviewSrc(ov) : `../menu_photos/${id}.jpg`;
+          return `<div class="rounded-2xl bg-[#24150E] border ${ov ? 'border-[#16A34A]' : 'border-white/10'} overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[4/3] bg-black/40 overflow-hidden">
+              <img src="${esc(src)}" alt="${esc(nm)}" loading="lazy" class="w-full h-full object-cover block" />
+              ${ov ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold">GÜNCELLENDİ</span>' : ''}
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-white leading-snug">${esc(nm)}</div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <label class="px-3 py-1.5 rounded-lg bg-[#D62828] hover:bg-[#B91C1C] text-white text-[11px] font-extrabold cursor-pointer">
+                  Yükle
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-mid="${esc(id)}" class="hidden menu-file-inp" />
+                </label>
+                ${ov ? `<button type="button" data-reset-mid="${esc(id)}" class="px-2 py-1.5 rounded-lg bg-white/10 text-stone-300 text-[11px] font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+
+        grid.querySelectorAll('.menu-file-inp').forEach(inp => {
+          inp.addEventListener('change', async e => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+              const u = await uploadImageAndGetUrl(f, 2400);
+              state.menu_overrides[inp.dataset.mid] = u;
+              await persistState();
+              renderMenus();
+              toast('Ürün fotoğrafı güncellendi!');
+            } catch (err) { toast(err.message || 'Yükleme hatası', true); }
+          });
+        });
+        grid.querySelectorAll('[data-reset-mid]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            delete state.menu_overrides[btn.dataset.resetMid];
+            await persistState();
+            renderMenus();
+            toast('Orijinal ürün fotoğrafına dönüldü.');
+          });
+        });
+      }
+
+      async function enterDashboard() {
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('adminApp').classList.remove('hidden');
+        document.getElementById('modeBadge').textContent = serverMode
+          ? 'Canlı Sunucu Bağlantısı Aktif'
+          : 'Statik Yayın Modu (Tarayıcı Önizleme + GitHub Yayın)';
+        document.getElementById('ghSyncOpenBtn').classList.toggle('hidden', serverMode);
+        await loadMediaState();
+        renderSlides();
+        renderMenus();
+      }
+
+      /* ---------- Yeni Slayt Ekleme ---------- */
+      document.getElementById('newSlideFile').addEventListener('change', async e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          const url = await uploadImageAndGetUrl(f, 3840);
+          const titleEn = document.getElementById('newTitleEn').value.trim();
+          const titleTh = document.getElementById('newTitleTh').value.trim();
+          const fit = document.getElementById('newFitMode').value === 'contain' ? 'contain' : 'cover';
+          state.slides.push({
+            id: 'sl_' + Date.now().toString(36),
+            src: url,
+            fit,
+            active: true,
+            title_en: titleEn,
+            title_th: titleTh
+          });
+          document.getElementById('newTitleEn').value = '';
+          document.getElementById('newTitleTh').value = '';
+          e.target.value = '';
+          await persistState();
+          renderSlides();
+          toast('Yeni vitrin görseli eklendi!');
+        } catch (err) {
+          toast(err.message || 'Görsel eklenemedi', true);
+        }
+      });
+
+      /* ---------- Sekme Geçişleri ---------- */
+      document.getElementById('tabBtnSlides').addEventListener('click', () => {
+        document.getElementById('secSlides').classList.remove('hidden');
+        document.getElementById('secMenus').classList.add('hidden');
+        document.getElementById('tabBtnSlides').className = 'px-4 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
+        document.getElementById('tabBtnMenus').className = 'px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
+      });
+      document.getElementById('tabBtnMenus').addEventListener('click', () => {
+        document.getElementById('secMenus').classList.remove('hidden');
+        document.getElementById('secSlides').classList.add('hidden');
+        document.getElementById('tabBtnMenus').className = 'px-4 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
+        document.getElementById('tabBtnSlides').className = 'px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
+      });
+      document.getElementById('menuSearchInp').addEventListener('input', renderMenus);
+
+      /* ---------- Şifre Göster / Gizle ---------- */
+      document.getElementById('togglePwBtn').addEventListener('click', () => {
+        const inp = document.getElementById('admPass');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        document.getElementById('togglePwBtn').textContent = show ? 'Gizle' : 'Göster';
+      });
+
+      /* ---------- Giriş Formu Doğrulaması ---------- */
+      document.getElementById('loginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const errEl = document.getElementById('loginErr');
+        const btn = document.getElementById('loginBtn');
+        errEl.classList.add('hidden');
+
+        if (Date.now() < lockedUntil) {
+          const sec = Math.ceil((lockedUntil - Date.now()) / 1000);
+          errEl.textContent = `Çok fazla hatalı deneme yapıldı. Lütfen ${sec} saniye bekleyin.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const email = document.getElementById('admEmail').value.trim().toLowerCase();
+        const pass  = document.getElementById('admPass').value;
+        btn.disabled = true;
+        btn.textContent = 'Doğrulanıyor...';
+
+        try {
+          /* 1. Önce canlı arka uç sunucusunu (/qr/api/admin/login) dene */
+          let apiHandled = false;
+          try {
+            const res = await fetch('../api/admin/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email, password: pass })
+            });
+            if (res.status === 200 || res.status === 401 || res.status === 429) {
+              apiHandled = true;
+              if (res.status === 429) throw new Error('Çok fazla hatalı giriş denemesi. 15 dakika kilitlendi.');
+              if (res.status !== 200) throw new Error('E-posta adresi veya şifre hatalı.');
+              const out = await res.json();
+              serverMode = true;
+              csrfToken = out.csrf_token || '';
+              await enterDashboard();
+              return;
+            }
+          } catch (netErr) {
+            if (apiHandled) throw netErr;
+          }
+
+          /* 2. Statik GitHub Pages Kipi: 600.000 turlu PBKDF2-HMAC-SHA256 + sabit zamanlı doğrulama */
+          const [emBits, crBits] = await Promise.all([
+            pbkdf2Bytes(email, EMAIL_SALT_HEX),
+            pbkdf2Bytes(email + ':' + pass, CRED_SALT_HEX)
+          ]);
+          const okEm = constantTimeEqualHex(emBits, EMAIL_HASH_HEX);
+          const okCr = constantTimeEqualHex(crBits, CRED_HASH_HEX);
+          if (!okEm || !okCr) {
+            failCount += 1;
+            if (failCount >= 5) lockedUntil = Date.now() + 60000;
+            throw new Error('E-posta adresi veya şifre hatalı.');
+          }
+          failCount = 0;
+          sessionStorage.setItem('ie_static_admin_ok', '1');
+          await enterDashboard();
+        } catch (err) {
+          errEl.textContent = err.message || 'Giriş başarısız.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Panele Giriş Yap';
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        sessionStorage.removeItem('ie_static_admin_ok');
+        if (serverMode) {
+          try { await fetch('../api/admin/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch (_e) {}
+        }
+        window.location.reload();
+      });
+
+      /* ---------- GitHub API ile Herkese Canlı Yayınlama ---------- */
+      document.getElementById('ghSyncOpenBtn').addEventListener('click', () => {
+        document.getElementById('ghModal').classList.remove('hidden');
+      });
+      document.getElementById('ghCloseBtn').addEventListener('click', () => {
+        document.getElementById('ghModal').classList.add('hidden');
+      });
+
+      async function ghPutFile(token, repoPath, base64Content, msg) {
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${repoPath}`;
+        const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) {
+          const cur = await getRes.json();
+          sha = cur.sha;
+        }
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({ message: msg, content: base64Content, ...(sha ? { sha } : {}) })
+        });
+        if (!putRes.ok) throw new Error(`GitHub yükleme hatası (${putRes.status})`);
+      }
+
+      document.getElementById('ghPushBtn').addEventListener('click', async () => {
+        const token = document.getElementById('ghTokenInp').value.trim();
+        const stEl = document.getElementById('ghStatusMsg');
+        if (!token) return toast('Lütfen GitHub Token girin.', true);
+        stEl.classList.remove('hidden');
+        stEl.textContent = 'Görseller GitHub Pages deposuna yükleniyor...';
+        try {
+          const exportState = JSON.parse(JSON.stringify(state));
+          for (const sl of exportState.slides) {
+            if (sl.src && sl.src.startsWith('data:image/')) {
+              const b64 = sl.src.split(',')[1];
+              const rnd = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+              const path = `custom_uploads/adm_${rnd}.jpg`;
+              await ghPutFile(token, path, b64, `Upload custom slide ${path}`);
+              sl.src = path;
+            }
+          }
+          for (const [k, v] of Object.entries(exportState.menu_overrides)) {
+            if (v && v.startsWith('data:image/')) {
+              const b64 = v.split(',')[1];
+              const rnd = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+              const path = `custom_uploads/adm_${rnd}.jpg`;
+              await ghPutFile(token, path, b64, `Upload custom photo ${path}`);
+              exportState.menu_overrides[k] = path;
+            }
+          }
+          const jsonB64 = btoa(unescape(encodeURIComponent(JSON.stringify(exportState, null, 2))));
+          await ghPutFile(token, 'custom_media.json', jsonB64, 'Update custom_media.json from Admin Panel');
+          state = exportState;
+          await idbSet('custom_media', state);
+          stEl.textContent = 'Başarıyla yayınlandı! 20 saniye içinde tüm cihazlarda aktif olacak.';
+          toast('GitHub Pages yayını güncellendi!');
+        } catch (err) {
+          stEl.textContent = 'Hata: ' + (err.message || 'Yayınlanamadı');
+          toast(err.message || 'GitHub hatası', true);
+        }
+      });
+
+      /* ---------- Açılışta Aktif Oturum Kontrolü ---------- */
+      (async () => {
+        try {
+          const r = await fetch('../api/admin/session', { cache: 'no-store' });
+          if (r.ok) {
+            const s = await r.json();
+            if (s && s.authenticated) {
+              serverMode = true;
+              csrfToken = s.csrf_token || '';
+              await enterDashboard();
+              return;
+            }
+          }
+        } catch (_e) {}
+        if (sessionStorage.getItem('ie_static_admin_ok') === '1') {
+          await enterDashboard();
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
