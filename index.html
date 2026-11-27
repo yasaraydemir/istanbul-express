@@ -114,7 +114,7 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Top-Left Brand Lockup -->
       <button type="button" onclick="openHomeSection('top')" aria-label="Istanbul Express Home" class="shrink min-w-0 flex items-center py-1 bg-transparent border-0 cursor-pointer">
-        <img id="navLogo" src="logos/istanbul_express_navbar_1000.png" alt="Istanbul Express" class="h-7 sm:h-11 md:h-12 w-auto max-w-[148px] sm:max-w-none object-contain" />
+        <img id="navLogo" data-cms-img="logo_navbar" data-w="1000" data-h="280" data-alpha="1" src="logos/istanbul_express_navbar_1000.png" alt="Istanbul Express" class="h-7 sm:h-11 md:h-12 w-auto max-w-[148px] sm:max-w-none object-contain" />
       </button>
 
       <!-- Clean 4-Link Navigation -->
@@ -171,6 +171,7 @@
         <!-- Wide Single-Line Fascia Banner on Tablet/Desktop (≥640px) -->
         <img
           id="heroWideBannerLogo"
+          data-cms-img="logo_banner" data-w="2000" data-h="320" data-alpha="1"
           src="logos/istanbul_express_tek_satir_2000.png"
           alt="Istanbul Express — Döner Kebap Original"
           class="hidden sm:block w-full max-w-[720px] md:max-w-[860px] lg:max-w-[980px] h-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
@@ -178,6 +179,7 @@
         <!-- Crisp 2-Line Banner Lockup on Narrow Phones (<640px) -->
         <img
           id="heroCenterLogo"
+          data-cms-img="logo_wide" data-w="1000" data-h="420" data-alpha="1"
           src="logos/istanbul_express_uzun_1000.png"
           alt="Istanbul Express — Döner Kebap Original"
           class="sm:hidden w-full max-w-[300px] h-auto object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
@@ -188,8 +190,8 @@
     <!-- Slim Red LINE Pickup Reward Strip Integrated Under the Brand Banner -->
     <div class="bg-[#DC2626] text-white py-2 px-4 border-t border-[#F7B500]/35">
       <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap text-xs sm:text-sm font-bold text-center">
-        <span id="stripText">SKIP APP MARKUPS &amp; QUEUES — Order ahead for <strong class="underline decoration-[#FACC15] decoration-2">Pickup</strong> &amp; get a FREE Signature Dip!</span>
-        <button type="button" onclick="openMenuPage('all')" class="px-3.5 py-1 rounded-full bg-[#24150E] hover:bg-stone-800 text-[#FACC15] text-xs font-extrabold cursor-pointer border border-[#F7B500]/40 transition-colors">
+        <span id="stripText" data-cms="strip_custom">SKIP APP MARKUPS &amp; QUEUES — Order ahead for <strong class="underline decoration-[#FACC15] decoration-2">Pickup</strong> &amp; get a FREE Signature Dip!</span>
+        <button type="button" onclick="openMenuPage('all')" data-cms="strip_btn" class="px-3.5 py-1 rounded-full bg-[#24150E] hover:bg-stone-800 text-[#FACC15] text-xs font-extrabold cursor-pointer border border-[#F7B500]/40 transition-colors">
           Order Pickup &rarr;
         </button>
       </div>
@@ -212,14 +214,14 @@
           <div class="slide0-ui md:hidden relative z-20 w-full bg-[#44040C] pt-12 pb-1.5 px-4 text-center">
             <div class="max-w-xl mx-auto">
               <h1 class="font-display text-3xl sm:text-[38px] font-bold uppercase tracking-[0.015em] leading-[0.95] hero-text-shadow">
-                <span class="text-white">AUTHENTIC DÖNER</span>
-                <span class="text-[#FACC15]"> FROM TÜRKİYE</span>
+                <span data-cms="s0_h1_white" class="text-white">AUTHENTIC DÖNER</span>
+                <span class="text-[#FACC15]"> <span data-cms="s0_h1_gold">FROM TÜRKİYE</span></span>
               </h1>
               <p class="text-[11px] sm:text-[12px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-1 hero-text-shadow">
-                Fire-Carved Chicken Döner <span class="text-[#FACC15] mx-1">&bull;</span> <span>Stone-Oven Turkish Tombik</span> <span class="text-[#FACC15] mx-1">&bull;</span> Fresh Daily House Sauces
+                <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_mid">Stone-Oven Turkish Tombik</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_right">Fresh Daily House Sauces</span>
               </p>
               <div class="mt-1">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10px] font-extrabold uppercase tracking-wider text-[#FDE047]">
+                <span data-cms="s0_zero_badge" class="inline-flex items-center px-3 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10px] font-extrabold uppercase tracking-wider text-[#FDE047]">
                   0% Service Charge &bull; Store Prices Direct
                 </span>
               </div>
@@ -233,14 +235,14 @@
               <div class="slide0-ui hidden md:block absolute top-2.5 lg:top-3.5 inset-x-0 z-20 px-4 text-center pointer-events-none">
                 <div class="max-w-3xl mx-auto">
                   <div aria-hidden="true" class="font-display md:text-[34px] lg:text-[46px] xl:text-[54px] font-bold uppercase tracking-[0.015em] leading-[0.95] whitespace-nowrap hero-text-shadow">
-                    <span class="text-white">AUTHENTIC DÖNER</span>
-                    <span class="text-[#FACC15]"> FROM TÜRKİYE</span>
+                    <span data-cms="s0_h1_white" class="text-white">AUTHENTIC DÖNER</span>
+                    <span class="text-[#FACC15]"> <span data-cms="s0_h1_gold">FROM TÜRKİYE</span></span>
                   </div>
                   <p class="text-[12px] lg:text-[12.5px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-1 max-w-xl mx-auto hero-text-shadow">
-                    Fire-Carved Chicken Döner <span class="text-[#FACC15] mx-1.5">&bull;</span> <span id="heroTagMid" data-no-i18n>Stone-Oven Turkish Tombik</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> Fresh Daily House Sauces
+                    <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span id="heroTagMid" data-cms="s0_sub_mid" data-no-i18n>Stone-Oven Turkish Tombik</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span data-cms="s0_sub_right">Fresh Daily House Sauces</span>
                   </p>
                   <div class="mt-1">
-                    <span class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10.5px] lg:text-[11px] font-extrabold uppercase tracking-wider text-[#FDE047] shadow-xs">
+                    <span data-cms="s0_zero_badge" class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10.5px] lg:text-[11px] font-extrabold uppercase tracking-wider text-[#FDE047] shadow-xs">
                       0% Service Charge &bull; Store Prices Direct
                     </span>
                   </div>
@@ -249,6 +251,7 @@
 
               <img
                 id="heroRedImg"
+                data-cms-img="builtin_0" data-w="3840" data-h="1940"
                 src="red_hero_stage_tombik_4k.jpg"
                 width="3840"
                 height="1940"
@@ -260,13 +263,13 @@
 
               <!-- Direct Grilled-Meat Weight Badges Positioned Directly Over Tombik, Dürüm & Burger -->
               <button type="button" onclick="heroPillGo(0)" class="slide0-ui absolute left-[14.8%] top-[48.5%] md:top-[47.5%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
-                <span>MIN. 100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
+                <span data-cms-single="s0_w0_en">MIN. 100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
               </button>
               <button type="button" onclick="heroPillGo(1)" class="slide0-ui absolute left-1/2 top-[41.8%] md:top-[41.2%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
-                <span>MIN. 120G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
+                <span data-cms-single="s0_w1_en">MIN. 120G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
               </button>
               <button type="button" onclick="heroPillGo(2)" class="slide0-ui absolute left-[84.0%] top-[50.5%] md:top-[49.2%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
-                <span>MIN. 100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
+                <span data-cms-single="s0_w2_en">MIN. 100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
               </button>
             </div>
           </div>
@@ -278,30 +281,30 @@
                 <div class="flex justify-center">
                   <button type="button" onclick="heroPillGo(0)" data-no-i18n class="sticker-pill group w-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
                     <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-none tracking-wide inline-flex items-center gap-1.5">
-                      <span id="heroPillLabel0" class="text-white">TOMBIK CHICKEN DÖNER</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+                      <span id="heroPillLabel0" data-cms="s0_pill0" class="text-white">TOMBIK CHICKEN DÖNER</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
                     </span>
                     <span class="text-[10.5px] font-body font-semibold text-[#FDE68A]/90 tracking-normal normal-case mt-1">
-                      <span id="heroPillSub0">Min. 100g Weighed Chicken &bull; Toasted Sesame Bread</span>
+                      <span id="heroPillSub0" data-cms="s0_pill0_sub">Min. 100g Weighed Chicken &bull; Toasted Sesame Bread</span>
                     </span>
                   </button>
                 </div>
                 <div class="flex justify-center">
                   <button type="button" onclick="heroPillGo(1)" data-no-i18n class="sticker-pill group w-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
                     <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-none tracking-wide inline-flex items-center gap-1.5">
-                      <span id="heroPillLabel1" class="text-white">CHICKEN DÖNER WRAP</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+                      <span id="heroPillLabel1" data-cms="s0_pill1" class="text-white">CHICKEN DÖNER WRAP</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
                     </span>
                     <span class="text-[10.5px] font-body font-semibold text-[#FDE68A]/90 tracking-normal normal-case mt-1">
-                      <span id="heroPillSub1">Min. 120g Weighed Meat &bull; Classic, Cheese &amp; Mega XL</span>
+                      <span id="heroPillSub1" data-cms="s0_pill1_sub">Min. 120g Weighed Meat &bull; Classic, Cheese &amp; Mega XL</span>
                     </span>
                   </button>
                 </div>
                 <div class="flex justify-center">
                   <button type="button" onclick="heroPillGo(2)" data-no-i18n class="sticker-pill group w-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
                     <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-none tracking-wide inline-flex items-center gap-1.5">
-                      <span id="heroPillLabel2" class="text-white">CHEESE DÖNERBURGER</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+                      <span id="heroPillLabel2" data-cms="s0_pill2" class="text-white">CHEESE DÖNERBURGER</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
                     </span>
                     <span class="text-[10.5px] font-body font-semibold text-[#FDE68A]/90 tracking-normal normal-case mt-1">
-                      <span id="heroPillSub2">Min. 100g Weighed Chicken &bull; Potato Bun &amp; Cheddar</span>
+                      <span id="heroPillSub2" data-cms="s0_pill2_sub">Min. 100g Weighed Chicken &bull; Potato Bun &amp; Cheddar</span>
                     </span>
                   </button>
                 </div>
@@ -310,20 +313,20 @@
           </div>
 
           <!-- Clean Full-Frame Override Image When Slide 01 Is Replaced in /admin (No Leftover Tombik Text!) -->
-          <img id="slide0OverrideImg" src="" alt="Istanbul Express" class="hidden absolute inset-0 z-25 w-full h-full object-cover object-center" />
+          <img id="slide0OverrideImg" data-cms-img="builtin_0" data-w="3840" data-h="2140" src="" alt="Istanbul Express" class="hidden absolute inset-0 z-25 w-full h-full object-cover object-center" />
         </div>
 
         <!-- SLIDE 02: Real Storefront (Expanded Larger to Fill 100% of Full Viewer Height — Zero Tombik Bar Underneath!) -->
         <div id="slide_1" class="hero-slide-item hidden absolute inset-0 z-20 w-full h-full items-end bg-[#180706]">
-          <img id="heroStoreImg" src="logos/ie_40m2_dis_cephe_v5.jpg" alt="Istanbul Express Restaurant" class="absolute inset-0 w-full h-full object-cover object-center" />
+          <img id="heroStoreImg" data-cms-img="builtin_1" data-w="3840" data-h="2140" src="logos/ie_40m2_dis_cephe_v5.jpg" alt="Istanbul Express Restaurant" class="absolute inset-0 w-full h-full object-cover object-center" />
           <div id="slide1Grad" class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 pointer-events-none"></div>
           <div id="slide1Copy" class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-14 pb-6 sm:pb-12 lg:pb-16 text-white">
             <span id="slide2Badge" data-no-i18n class="px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FACC15] text-stone-950 text-[10px] sm:text-xs font-extrabold uppercase">BANGKOK &bull; SUKHUMVIT 21</span>
-            <h2 class="font-display text-xl sm:text-4xl lg:text-6xl font-black uppercase mt-1.5 sm:mt-2.5 hero-text-shadow leading-none">3 MINUTES FROM BTS ASOK &amp; MRT SUKHUMVIT</h2>
-            <p id="slide2Desc" data-no-i18n class="hidden sm:block text-xs sm:text-base text-stone-200 max-w-2xl mt-2">Open Daily 11:30 – 23:00 • Freshly carved chicken döner, value combo meals &amp; 10-minute LINE Pickup.</p>
+            <h2 data-cms="s1_title" class="font-display text-xl sm:text-4xl lg:text-6xl font-black uppercase mt-1.5 sm:mt-2.5 hero-text-shadow leading-none">3 MINUTES FROM BTS ASOK &amp; MRT SUKHUMVIT</h2>
+            <p id="slide2Desc" data-cms="s1_desc" data-no-i18n class="hidden sm:block text-xs sm:text-base text-stone-200 max-w-2xl mt-2">Open Daily 11:30 – 23:00 • Freshly carved chicken döner, value combo meals &amp; 10-minute LINE Pickup.</p>
             <div class="mt-3 sm:mt-5 flex flex-wrap gap-2.5 sm:gap-3">
-              <button type="button" onclick="scrollToContact()" class="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">Get Directions</button>
-              <button type="button" onclick="openMenuPage('all')" class="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-white hover:bg-stone-100 text-stone-950 font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">View Menu</button>
+              <button type="button" onclick="scrollToContact()" data-cms="s1_btn1" class="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">Get Directions</button>
+              <button type="button" onclick="openMenuPage('all')" data-cms="s1_btn2" class="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-white hover:bg-stone-100 text-stone-950 font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">View Menu</button>
             </div>
           </div>
         </div>
@@ -332,21 +335,21 @@
         <div id="slide_2" class="hero-slide-item hidden absolute inset-0 z-20 w-full h-full bg-gradient-to-br from-[#24150E] via-[#581612] to-[#991B1B] items-center">
           <div id="slide2Copy" class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-14 grid grid-cols-12 gap-4 sm:gap-8 items-center text-white">
             <div class="col-span-7 space-y-1.5 sm:space-y-4">
-              <span class="inline-block px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FACC15] text-stone-950 text-[9px] sm:text-xs font-black uppercase">10-MIN PICKUP PERK</span>
-              <h2 class="font-display text-lg sm:text-4xl lg:text-6xl font-black uppercase leading-none">SKIP THE LINE, PAY STORE PRICES + FREE SIGNATURE DIP!</h2>
-              <p id="slide3Desc" data-no-i18n class="hidden sm:block text-xs lg:text-base text-stone-200 leading-relaxed">
+              <span data-cms="s2_badge" class="inline-block px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FACC15] text-stone-950 text-[9px] sm:text-xs font-black uppercase">10-MIN PICKUP PERK</span>
+              <h2 data-cms="s2_title" class="font-display text-lg sm:text-4xl lg:text-6xl font-black uppercase leading-none">SKIP THE LINE, PAY STORE PRICES + FREE SIGNATURE DIP!</h2>
+              <p id="slide3Desc" data-cms="s2_desc" data-no-i18n class="hidden sm:block text-xs lg:text-base text-stone-200 leading-relaxed">
                 Build your pickup bag right here at true store prices and send it straight to our kitchen. No codes, no app markups — 1 FREE house signature dip cup is automatically included!
               </p>
               <div class="flex flex-wrap gap-2 sm:gap-3 pt-1">
-                <button type="button" onclick="openMenuPage('all')" class="px-3.5 py-1.5 sm:px-6 sm:py-3 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">Start Pickup Order</button>
-                <button type="button" onclick="openMenuPage('combo')" class="hidden sm:inline-block px-5 py-3 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 font-extrabold text-xs uppercase cursor-pointer border-0 transition-colors">See Combo Meals</button>
+                <button type="button" onclick="openMenuPage('all')" data-cms="s2_btn1" class="px-3.5 py-1.5 sm:px-6 sm:py-3 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">Start Pickup Order</button>
+                <button type="button" onclick="openMenuPage('combo')" data-cms="s2_btn2" class="hidden sm:inline-block px-5 py-3 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 font-extrabold text-xs uppercase cursor-pointer border-0 transition-colors">See Combo Meals</button>
               </div>
             </div>
             <div class="col-span-5">
-              <img id="slideComboImg" src="" alt="Duo Wrap Meal" class="w-full max-h-[80%] rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-[#F7B500]/40 shadow-2xl object-cover aspect-[4/3]" />
+              <img id="slideComboImg" data-cms-img="slide2_card" data-w="1600" data-h="1200" src="" alt="Duo Wrap Meal" class="w-full max-h-[80%] rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-[#F7B500]/40 shadow-2xl object-cover aspect-[4/3]" />
             </div>
           </div>
-          <img id="slide2OverrideImg" src="" alt="Istanbul Express" class="hidden absolute inset-0 z-20 w-full h-full object-cover object-center" />
+          <img id="slide2OverrideImg" data-cms-img="builtin_2" data-w="3840" data-h="2140" src="" alt="Istanbul Express" class="hidden absolute inset-0 z-20 w-full h-full object-cover object-center" />
         </div>
 
         <!-- Dynamic Custom Slides Mount (Each Fills 100% of Full Viewer Height!) -->
@@ -372,7 +375,7 @@
           <span class="w-4 h-4 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0">
             <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
-          <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FACC15]">100% HALAL CHICKEN &bull; NO PORK &bull; NO ALCOHOL</span>
+          <span data-cms="halal_badge" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FACC15]">100% HALAL CHICKEN &bull; NO PORK &bull; NO ALCOHOL</span>
         </div>
       </div>
     </section>
@@ -383,8 +386,8 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#D62828]">MADE FRESH TO ORDER</span>
-          <h2 class="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-stone-900 mt-0.5">
+          <span data-cms="sig_kicker" class="text-xs font-extrabold uppercase tracking-widest text-[#D62828]">MADE FRESH TO ORDER</span>
+          <h2 data-cms="sig_title" class="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-stone-900 mt-0.5">
             OUR SIGNATURES
           </h2>
         </div>
@@ -399,13 +402,13 @@
         <!-- Pillar 1: Value Combo Meals -->
         <button type="button" id="pillarCombo" onclick="openMenuPage('combo')" class="group rounded-2xl bg-[#FBF7F0] hover:bg-[#F6E6C8]/65 p-5 flex flex-col justify-between text-left cursor-pointer border border-stone-200/90 transition-colors">
           <div id="pillarComboFrame" class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-white shadow-xs">
-            <img id="bento_combo" src="" alt="Value Combo Meals" class="w-full h-full object-cover block" />
+            <img id="bento_combo" data-cms-img="bento_combo" data-w="1920" data-h="1200" src="" alt="Value Combo Meals" class="w-full h-full object-cover block" />
           </div>
           <div class="pt-4 flex items-end justify-between gap-3 w-full">
             <div>
-              <span id="comboFromBadge" data-no-i18n class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[11px] font-extrabold uppercase">Best Value Direct &bull; Complete Meals</span>
-              <div class="font-display text-2xl sm:text-3xl font-black uppercase text-stone-900 mt-1.5">VALUE COMBO MEALS</div>
-              <p class="text-xs text-stone-600 mt-0.5">Complete meals served with golden crispy fries &amp; cold Ayran or soda.</p>
+              <span id="comboFromBadge" data-cms="bento_combo_badge" data-no-i18n class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[11px] font-extrabold uppercase">Best Value Direct &bull; Complete Meals</span>
+              <div data-cms="bento_combo_title" class="font-display text-2xl sm:text-3xl font-black uppercase text-stone-900 mt-1.5">VALUE COMBO MEALS</div>
+              <p data-cms="bento_combo_desc" class="text-xs text-stone-600 mt-0.5">Complete meals served with golden crispy fries &amp; cold Ayran or soda.</p>
             </div>
             <span class="w-10 h-10 rounded-full bg-[#D62828] group-hover:bg-[#24150E] text-white flex items-center justify-center shrink-0 transition-colors">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -416,13 +419,13 @@
         <!-- Pillar 2: Standalone Sultan 100% Beef Köfte -->
         <button type="button" id="pillarKofte" onclick="openMenuPage('kofte')" class="group rounded-2xl bg-[#24150E] hover:bg-[#311D13] p-5 hidden flex-col justify-between text-left cursor-pointer border border-[#F7B500]/35 transition-colors text-white">
           <div class="w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/40 shadow-xs">
-            <img id="bento_kofte" src="" alt="Sultan 100% Beef Köfte" class="w-full h-full object-cover block" />
+            <img id="bento_kofte" data-cms-img="bento_kofte" data-w="1920" data-h="1200" src="" alt="Sultan 100% Beef Köfte" class="w-full h-full object-cover block" />
           </div>
           <div class="pt-4 flex items-end justify-between gap-3 w-full">
             <div>
-              <span id="kofteFromBadge" data-no-i18n class="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-stone-950 text-[11px] font-extrabold uppercase">100% Pure Griddle-Seared Beef</span>
-              <div class="font-display text-2xl sm:text-3xl font-black uppercase text-white mt-1.5">SULTAN BEEF KÖFTE</div>
-              <p class="text-xs text-[#F6E6C8]/85 mt-0.5">Handcrafted 100% beef meatballs — Sesame Tombik, 3-Section Grill Platter &amp; Gourmet Köfteburger.</p>
+              <span id="kofteFromBadge" data-cms="bento_kofte_badge" data-no-i18n class="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-stone-950 text-[11px] font-extrabold uppercase">100% Pure Griddle-Seared Beef</span>
+              <div data-cms="bento_kofte_title" class="font-display text-2xl sm:text-3xl font-black uppercase text-white mt-1.5">SULTAN BEEF KÖFTE</div>
+              <p data-cms="bento_kofte_desc" class="text-xs text-[#F6E6C8]/85 mt-0.5">Handcrafted 100% beef meatballs — Sesame Tombik, 3-Section Grill Platter &amp; Gourmet Köfteburger.</p>
             </div>
             <span class="w-10 h-10 rounded-full bg-[#FACC15] group-hover:bg-[#D62828] text-stone-950 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -435,44 +438,44 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         <button type="button" onclick="openMenuPage('wrap')" class="group rounded-2xl bg-[#F8F8F8] hover:bg-[#F6E6C8]/55 p-3.5 flex flex-col items-center text-center cursor-pointer border border-stone-200/80 transition-colors">
           <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white mb-2.5">
-            <img id="bento_wrap" src="" alt="Döner Wraps" class="w-full h-full object-cover block" />
+            <img id="bento_wrap" data-cms-img="bento_wrap" data-w="1600" data-h="1200" src="" alt="Döner Wraps" class="w-full h-full object-cover block" />
           </div>
-          <span class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">DÖNER WRAPS</span>
+          <span data-cms="bento_wrap_title" class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">DÖNER WRAPS</span>
         </button>
 
         <button type="button" onclick="openMenuPage('tombik')" class="group rounded-2xl bg-[#F8F8F8] hover:bg-[#F6E6C8]/55 p-3.5 flex flex-col items-center text-center cursor-pointer border border-stone-200/80 transition-colors">
           <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white mb-2.5">
-            <img id="bento_tombik" src="" alt="Sesame Tombik sandwiches" class="w-full h-full object-cover block" />
+            <img id="bento_tombik" data-cms-img="bento_tombik" data-w="1600" data-h="1200" src="" alt="Sesame Tombik sandwiches" class="w-full h-full object-cover block" />
           </div>
-          <span class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">SESAME TOMBIK</span>
+          <span data-cms="bento_tombik_title" class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">SESAME TOMBIK</span>
         </button>
 
         <button type="button" onclick="openMenuPage('burger')" class="group rounded-2xl bg-[#F8F8F8] hover:bg-[#F6E6C8]/55 p-3.5 flex flex-col items-center text-center cursor-pointer border border-stone-200/80 transition-colors">
           <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white mb-2.5">
-            <img id="bento_burger" src="" alt="Cheese Dönerburgers" class="w-full h-full object-cover block" />
+            <img id="bento_burger" data-cms-img="bento_burger" data-w="1600" data-h="1200" src="" alt="Cheese Dönerburgers" class="w-full h-full object-cover block" />
           </div>
-          <span class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">DÖNERBURGERS</span>
+          <span data-cms="bento_burger_title" class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">DÖNERBURGERS</span>
         </button>
 
         <button type="button" onclick="openMenuPage('box')" class="group rounded-2xl bg-[#F8F8F8] hover:bg-[#F6E6C8]/55 p-3.5 flex flex-col items-center text-center cursor-pointer border border-stone-200/80 transition-colors">
           <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white mb-2.5">
-            <img id="bento_box" src="" alt="Döner & Rice Boxes" class="w-full h-full object-cover block" />
+            <img id="bento_box" data-cms-img="bento_box" data-w="1600" data-h="1200" src="" alt="Döner & Rice Boxes" class="w-full h-full object-cover block" />
           </div>
-          <span class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">DÖNER &amp; RICE BOXES</span>
+          <span data-cms="bento_box_title" class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">DÖNER &amp; RICE BOXES</span>
         </button>
 
         <button type="button" onclick="openMenuPage('side')" class="group rounded-2xl bg-[#F8F8F8] hover:bg-[#F6E6C8]/55 p-3.5 flex flex-col items-center text-center cursor-pointer border border-stone-200/80 transition-colors">
           <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white mb-2.5">
-            <img id="bento_side" src="" alt="Crispy Sides" class="w-full h-full object-cover block" />
+            <img id="bento_side" data-cms-img="bento_side" data-w="1600" data-h="1200" src="" alt="Crispy Sides" class="w-full h-full object-cover block" />
           </div>
-          <span class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">CRISPY SIDES</span>
+          <span data-cms="bento_side_title" class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">CRISPY SIDES</span>
         </button>
 
         <button type="button" onclick="openMenuPage('drink')" class="group rounded-2xl bg-[#F8F8F8] hover:bg-[#F6E6C8]/55 p-3.5 flex flex-col items-center text-center cursor-pointer border border-stone-200/80 transition-colors">
           <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-white mb-2.5">
-            <img id="bento_drink" src="" alt="Ayran & Cold Drinks" class="w-full h-full object-cover block" />
+            <img id="bento_drink" data-cms-img="bento_drink" data-w="1600" data-h="1200" src="" alt="Ayran & Cold Drinks" class="w-full h-full object-cover block" />
           </div>
-          <span class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">AYRAN &amp; DRINKS</span>
+          <span data-cms="bento_drink_title" class="font-display text-base sm:text-lg font-black uppercase text-stone-900 group-hover:text-[#D62828] transition-colors leading-tight">AYRAN &amp; DRINKS</span>
         </button>
       </div>
     </section>
@@ -486,10 +489,10 @@
         <!-- Left Vertical Spit Photo -->
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden border-2 border-[#F7B500]/35 shadow-2xl bg-black/40 aspect-[4/3]">
-            <img id="spitHeritageImg" src="spit_heritage.jpg" alt="Authentic Vertical Döner Spit from Türkiye" class="w-full h-full object-cover block" />
+            <img id="spitHeritageImg" data-cms-img="spit_heritage" data-w="1600" data-h="1200" src="spit_heritage.jpg" alt="Authentic Vertical Döner Spit from Türkiye" class="w-full h-full object-cover block" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#24150E] via-[#24150E]/75 to-transparent p-4 pt-12">
-              <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#F7B500]">THE ORIGIN OF DÖNER</div>
-              <div class="font-display text-2xl font-black uppercase text-white tracking-wide mt-0.5">
+              <div data-cms="story_img_kicker" class="text-[11px] font-extrabold uppercase tracking-widest text-[#F7B500]">THE ORIGIN OF DÖNER</div>
+              <div data-cms="story_img_caption" class="font-display text-2xl font-black uppercase text-white tracking-wide mt-0.5">
                 DÖNER (TURKISH) = "ROTATING / TURNING"
               </div>
             </div>
@@ -498,34 +501,34 @@
 
         <!-- Right Concise Origin & Meat-First Philosophy (Zero Recipe Formulas) -->
         <div class="lg:col-span-7 space-y-5">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider">
+          <span data-cms="story_badge" class="inline-block px-3.5 py-1 rounded-full bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider">
             ORIGIN OF DÖNER &bull; BORN IN 19TH-CENTURY OTTOMAN TÜRKİYE
           </span>
 
-          <h2 class="font-display text-4xl sm:text-5xl font-black uppercase text-white leading-[0.98]">
+          <h2 data-cms="story_title" class="font-display text-4xl sm:text-5xl font-black uppercase text-white leading-[0.98]">
             WE TRUST OUR ROAST — SO WE PACK THE MEAT, NEVER STUFF WITH SALAD.
           </h2>
 
-          <p data-i18n-html="story1" class="text-sm sm:text-base text-[#F6E6C8]/90 leading-relaxed">
+          <p data-i18n-html="story1" data-cms="story_p1" class="text-sm sm:text-base text-[#F6E6C8]/90 leading-relaxed">
             Long before modern street wraps existed, master chefs in <strong>19th-century Ottoman Türkiye</strong> stood the roasting spit upright and named it <strong>Döner Kebap</strong> — <strong>Döner</strong> literally meaning <em>"rotating"</em> or <em>"that which turns"</em> in Turkish. Roasting vertically lets natural juices baste downward across every thin-carved slice, an iconic culinary invention from <strong>Türkiye</strong> that later inspired both <em>shawarma</em> and <em>gyros</em>.
           </p>
 
-          <p data-i18n-html="story2" class="text-sm sm:text-base text-[#F6E6C8]/90 leading-relaxed">
+          <p data-i18n-html="story2" data-cms="story_p2" class="text-sm sm:text-base text-[#F6E6C8]/90 leading-relaxed">
             Too many kebab stalls bury a few scraps of meat under mountains of cheap shredded salad just to make the bread look full. At <strong>Istanbul Express</strong>, we trust our meat — so <strong>meat leads every bite</strong>. We pack generous fire-carved whole chicken cuts (never minced paste) and juicy griddle-seared 100% beef <em>Sultan Köfte</em>, finished with crisp Iceberg lettuce, tangy pickles, and fresh daily house sauces strictly for crunch and balance — never to pad the roll.
           </p>
 
           <div class="grid grid-cols-3 gap-3 pt-2">
             <div class="p-3.5 rounded-2xl bg-white/5 border border-[#F6E6C8]/15">
-              <div data-no-i18n class="font-display text-2xl sm:text-3xl font-black text-[#F7B500]">TÜRKİYE</div>
-              <div class="text-[11px] text-[#F6E6C8]/80 mt-0.5">19th-century birthplace of the vertical spit</div>
+              <div data-no-i18n data-cms-single="story_stat1_h" class="font-display text-2xl sm:text-3xl font-black text-[#F7B500]">TÜRKİYE</div>
+              <div data-cms="story_stat1_p" class="text-[11px] text-[#F6E6C8]/80 mt-0.5">19th-century birthplace of the vertical spit</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-white/5 border border-[#F6E6C8]/15">
-              <div class="font-display text-2xl sm:text-3xl font-black text-[#F7B500]">MEAT-FIRST</div>
-              <div class="text-[11px] text-[#F6E6C8]/80 mt-0.5">Generous roast — crisp greens for balance, not filler</div>
+              <div data-cms-single="story_stat2_h" class="font-display text-2xl sm:text-3xl font-black text-[#F7B500]">MEAT-FIRST</div>
+              <div data-cms="story_stat2_p" class="text-[11px] text-[#F6E6C8]/80 mt-0.5">Generous roast — crisp greens for balance, not filler</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-white/5 border border-[#F6E6C8]/15">
-              <div class="font-display text-2xl sm:text-3xl font-black text-[#F7B500]">HALAL CHICKEN</div>
-              <div class="text-[11px] text-[#F6E6C8]/80 mt-0.5">CICOT-certified suppliers &bull; No pork, no alcohol</div>
+              <div data-cms-single="story_stat3_h" class="font-display text-2xl sm:text-3xl font-black text-[#F7B500]">HALAL CHICKEN</div>
+              <div data-cms="story_stat3_p" class="text-[11px] text-[#F6E6C8]/80 mt-0.5">CICOT-certified suppliers &bull; No pork, no alcohol</div>
             </div>
           </div>
         </div>
@@ -542,8 +545,8 @@
         <div id="lineCard" class="rounded-3xl bg-[#D62828] text-white p-7 sm:p-8 flex flex-col justify-between gap-5 shadow-md md:col-span-2">
           <div>
             <span id="lineCardBadge" data-no-i18n class="px-3 py-1 rounded-full bg-[#FACC15] text-stone-950 text-xs font-black uppercase">PICKUP PERK</span>
-            <h3 class="font-display text-3xl sm:text-4xl font-black uppercase mt-3 leading-none">ORDER AHEAD &amp; GET A FREE SIGNATURE DIP</h3>
-            <p id="lineCardDesc" data-no-i18n class="text-xs sm:text-sm text-red-100 mt-2.5 leading-relaxed max-w-3xl">
+            <h3 data-cms="line_card_title" class="font-display text-3xl sm:text-4xl font-black uppercase mt-3 leading-none">ORDER AHEAD &amp; GET A FREE SIGNATURE DIP</h3>
+            <p id="lineCardDesc" data-cms="line_card_desc" data-no-i18n class="text-xs sm:text-sm text-red-100 mt-2.5 leading-relaxed max-w-3xl">
               Add your items on our menu at true store prices and send your order straight to our kitchen — ready hot in 10 minutes!
             </p>
           </div>
@@ -578,8 +581,8 @@
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
               </div>
             </div>
-            <h3 class="font-display text-3xl sm:text-4xl font-black uppercase text-stone-900 mt-3 leading-none">ENJOYED YOUR MEAL? RATE US ON GOOGLE</h3>
-            <p class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
+            <h3 data-cms="rev_card_title" class="font-display text-3xl sm:text-4xl font-black uppercase text-stone-900 mt-3 leading-none">ENJOYED YOUR MEAL? RATE US ON GOOGLE</h3>
+            <p data-cms="rev_card_desc" class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
               Your honest review helps fellow food lovers in Bangkok discover authentic, meat-packed Döner from Türkiye.
             </p>
           </div>
@@ -604,8 +607,8 @@
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             <span>Back to Home</span>
           </button>
-          <h2 class="font-display text-3xl sm:text-5xl font-black uppercase leading-none">MENU &amp; PICKUP</h2>
-          <p class="text-xs sm:text-sm text-[#F6E6C8]/85 mt-1.5">120g Weighed Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.</p>
+          <h2 data-cms="menu_hdr_title" class="font-display text-3xl sm:text-5xl font-black uppercase leading-none">MENU &amp; PICKUP</h2>
+          <p data-cms="menu_hdr_sub" class="text-xs sm:text-sm text-[#F6E6C8]/85 mt-1.5">120g Weighed Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.</p>
         </div>
         <button type="button" onclick="openDrawer()" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-[#F7B500]/40 text-left cursor-pointer transition-colors">
           <div id="perkMini" data-no-i18n class="text-[10px] font-extrabold uppercase text-[#F7B500]">PICKUP PERK</div>
@@ -628,7 +631,7 @@
       </div>
 
       <div id="menuStatus" role="status" data-no-i18n class="hidden rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 p-5 text-sm font-bold mb-6"></div>
-      <p class="text-xs text-stone-600 leading-relaxed mb-8 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200">Allergy info: our kitchen handles wheat (gluten), egg, milk and sesame. Please tell our team about any allergy before you order.</p>
+      <p data-cms="allergy_note" class="text-xs text-stone-600 leading-relaxed mb-8 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200">Allergy info: our kitchen handles wheat (gluten), egg, milk and sesame. Please tell our team about any allergy before you order.</p>
       <div id="menuSections" class="space-y-11"></div>
     </div>
   </section>
@@ -640,8 +643,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
         <div class="space-y-4">
-          <img id="footerLogo" src="logos/istanbul_express_uzun_1000.png" alt="Istanbul Express — Döner Kebap" class="h-16 w-auto min-w-[210px] object-contain" />
-          <h2 class="font-display text-3xl font-black uppercase text-white">LOCATION &amp; HOURS</h2>
+          <img id="footerLogo" data-cms-img="logo_wide" data-w="1000" data-h="420" data-alpha="1" src="logos/istanbul_express_uzun_1000.png" alt="Istanbul Express — Döner Kebap" class="h-16 w-auto min-w-[210px] object-contain" />
+          <h2 data-cms="footer_title" class="font-display text-3xl font-black uppercase text-white">LOCATION &amp; HOURS</h2>
 
           <div class="space-y-3 text-sm text-stone-300">
             <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
@@ -987,6 +990,7 @@
       pickupMin: 139,
       giftValue: 25
     };
+    const BASE_CONFIG = { ...CONFIG };
 
     const API_BASE = String(CONFIG.apiBase || '').replace(/\/+$/, '');
     const HAS_API = IS_HOSTED_QR || Boolean(API_BASE);
@@ -1132,8 +1136,8 @@
     /* ---------- Phase switch: Sultan Köfte ---------- */
     /* When every köfte product is marked "sold out" in the POS (opening phase), the page stops promoting köfte: */
     /* the hero swaps to the all-chicken stage, the köfte pillar and section disappear, köfte meals are not listed. */
-    const kofteOn = () => MENU.some(m => m.cat === 'kofte' && !m.sold_out);
-    const isHidden = m => Boolean(m.sold_out) && /kofte/.test(String(m.id)) && !kofteOn();
+    const kofteOn = () => MENU.some(m => m.cat === 'kofte' && !m.sold_out && !m.cms_hidden);
+    const isHidden = m => Boolean(m.cms_hidden) || (Boolean(m.sold_out) && /kofte/.test(String(m.id)) && !kofteOn());
     const visibleMenu = () => MENU.filter(m => !isHidden(m));
     const visibleSections = () => SECTIONS.filter(sec => visibleMenu().some(m => m.cat === sec.id && !m.sold_out));
     const HERO_BREAD_STAGE = [
@@ -1270,7 +1274,14 @@
 
     const _origText = new WeakMap();
     const _origHtml = new Map();
+    function restoreCmsDefaults() {
+      document.querySelectorAll('[data-cms],[data-cms-single]').forEach(el => {
+        if (el._cmsOrigHtml === undefined) el._cmsOrigHtml = el.innerHTML;
+        else if (!el.hasAttribute('data-no-i18n') && !el.hasAttribute('data-i18n-html')) el.innerHTML = el._cmsOrigHtml;
+      });
+    }
     function translateStatic() {
+      restoreCmsDefaults();
       document.querySelectorAll('[data-i18n-html]').forEach(el => {
         const key = el.getAttribute('data-i18n-html');
         if (!_origHtml.has(key)) _origHtml.set(key, el.innerHTML);
@@ -1424,7 +1435,10 @@
       /* Hero stage: 3-Bread Chicken Döner Trio (Left: Tombik, Center: Cheese Spicy Wrap, Right: Cheese Dönerburger). */
       const heroSet = withKofte ? HERO.kofte : HERO.chicken;
       const ov0 = CUSTOM_MEDIA.menu_overrides && safeImgUrl(CUSTOM_MEDIA.menu_overrides.builtin_0);
-      const stage = ASSETS.red_stage;
+      const showS0Ui = (CUSTOM_MEDIA.slide_flags && CUSTOM_MEDIA.slide_flags.show_slide0_ui !== undefined)
+        ? Boolean(CUSTOM_MEDIA.slide_flags.show_slide0_ui)
+        : !Boolean(ov0);
+      const stage = (ov0 && showS0Ui) ? ov0 : ASSETS.red_stage;
       const stageAlt = 'Toasted Turkish sesame Tombik chicken döner, stacked cheese chicken döner wrap, potato-bun cheese dönerburger, 5 signature dips, crispy sides and cold drinks';
       ['heroRedImg', 'heroRedImgMobile'].forEach(id => {
         const img = document.getElementById(id);
@@ -1432,13 +1446,14 @@
         if (img) img.alt = stageAlt;
       });
       const ov0Img = document.getElementById('slide0OverrideImg');
+      const useFullBleedS0 = Boolean(ov0 && !showS0Ui);
       if (ov0Img) {
-        if (ov0) ov0Img.src = ov0;
-        ov0Img.classList.toggle('hidden', !ov0);
+        if (useFullBleedS0) ov0Img.src = ov0;
+        ov0Img.classList.toggle('hidden', !useFullBleedS0);
       }
       document.querySelectorAll('#slide_0 .slide0-ui').forEach(el => {
-        el.style.visibility = ov0 ? 'hidden' : '';
-        el.style.pointerEvents = ov0 ? 'none' : '';
+        el.style.visibility = showS0Ui ? '' : 'hidden';
+        el.style.pointerEvents = showS0Ui ? '' : 'none';
       });
       const searchInp = document.getElementById('menuSearchInput');
       if (searchInp) searchInp.placeholder = T('Search wraps, tombik, cheese, ayran...', 'ค้นหา แรป ทอมบิก ชีส ไอยรัน...');
@@ -1498,6 +1513,26 @@
       if (rLink) rLink.href = reviewUrl;
       const lineCard = document.getElementById('lineCard');
       if (lineCard) lineCard.classList.toggle('md:col-span-2', !hasReview);
+      applyCmsTexts();
+    }
+
+    function applyCmsTexts() {
+      const tx = CUSTOM_MEDIA.text_overrides || {};
+      document.querySelectorAll('[data-cms]').forEach(el => {
+        const baseKey = el.getAttribute('data-cms');
+        const customEn = tx[baseKey + '_en'];
+        const customTh = tx[baseKey + '_th'];
+        const picked = LANG === 'th' ? (customTh || customEn) : customEn;
+        if (picked && String(picked).trim()) {
+          el.textContent = String(picked).trim();
+        }
+      });
+      document.querySelectorAll('[data-cms-single]').forEach(el => {
+        const k = el.getAttribute('data-cms-single');
+        if (tx[k] && String(tx[k]).trim()) {
+          el.textContent = String(tx[k]).trim();
+        }
+      });
     }
 
     function syncHeroAndCounts() {
@@ -1517,11 +1552,19 @@
       return t.split(/\s*[(:]|\s+\+\s+|\s+—\s+/)[0].trim();
     }
 
+    let _lastCatalogFeed = null;
+    let _lastCatalogLive = false;
+
     /* Fills MENU / GROUPS / SHOP from a menu feed: the live POS feed, or the embedded SNAPSHOT. */
     function applyCatalog(feed, live) {
+      _lastCatalogFeed = feed;
+      _lastCatalogLive = Boolean(live);
+      const itemOvMap = (CUSTOM_MEDIA && CUSTOM_MEDIA.menu_item_overrides) || {};
+      const secOvMap = (CUSTOM_MEDIA && CUSTOM_MEDIA.section_overrides) || {};
       const extraSecs = [];
       const mapped = (feed.items || []).map((r, idx) => {
         const base = TEXT_BY_ID[r.id] || {};
+        const ov = itemOvMap[r.id] || {};
         let catId = CATEGORY_TO_ID[r.category] || base.cat;
         if (!catId) {
           const rawCat = String(r.category || 'Specials').trim();
@@ -1530,8 +1573,10 @@
             extraSecs.push({ id: catId, label: rawCat });
           }
         }
-        const sPrice = Number(r.price_thb ?? 0);
-        const aPrice = Number(r.delivery_price_thb ?? sPrice);
+        /* In static/LINE mode, admin price overrides apply directly; when live POS is connected, POS prices rule. */
+        const sPrice = (!live && ov.s !== undefined) ? Number(ov.s) : Number(r.price_thb ?? 0);
+        const aPrice = (!live && ov.a !== undefined) ? Number(ov.a) : Number(r.delivery_price_thb ?? sPrice);
+        const soldOut = (!live && ov.sold_out !== undefined) ? Boolean(ov.sold_out) : Boolean(r.sold_out);
         return {
           id: r.id,
           cat: catId,
@@ -1539,12 +1584,13 @@
           s: sPrice,
           a: aPrice,
           save: Math.max(0, aPrice - sPrice),
-          en: (r.name_en && String(r.name_en).trim()) || base.en || (r.name && String(r.name).trim()) || 'Menu Item',
-          th: base.th || shortThai(r.thai_name),
+          en: ov.en || (r.name_en && String(r.name_en).trim()) || base.en || (r.name && String(r.name).trim()) || 'Menu Item',
+          th: ov.th || base.th || shortThai(r.thai_name),
           /* Never print the internal kitchen spec on the public page. */
-          en_d: r.desc_en || base.en_d || 'Freshly prepared to order at Istanbul Express.',
-          th_d: r.desc_th || base.th_d || 'ปรุงสดใหม่ทุกออเดอร์ที่ Istanbul Express',
-          sold_out: Boolean(r.sold_out),
+          en_d: ov.en_d || r.desc_en || base.en_d || 'Freshly prepared to order at Istanbul Express.',
+          th_d: ov.th_d || r.desc_th || base.th_d || 'ปรุงสดใหม่ทุกออเดอร์ที่ Istanbul Express',
+          sold_out: soldOut,
+          cms_hidden: Boolean(ov.hidden),
           g: Array.isArray(r.g) ? r.g : [],
           al: Array.isArray(r.allergens) ? r.allergens : [],
           alu: r.allergens_unknown !== false,
@@ -1552,10 +1598,40 @@
           img: (live && r.img) ? API_BASE + r.img : (ASSETS[r.id] || `menu_photos/${r.id}.jpg`)
         };
       });
+
+      if (!live && Array.isArray(CUSTOM_MEDIA && CUSTOM_MEDIA.custom_menu_items)) {
+        CUSTOM_MEDIA.custom_menu_items.forEach((ci, cIdx) => {
+          if (!ci || !ci.en) return;
+          const cs = Number(ci.s || 99);
+          const ca = Number(ci.a || cs);
+          mapped.push({
+            id: ci.id || ('menu-custom-' + cIdx),
+            cat: ci.cat || 'wrap',
+            sort: 900 + cIdx,
+            s: cs,
+            a: ca,
+            save: Math.max(0, ca - cs),
+            en: ci.en,
+            th: ci.th || ci.en,
+            en_d: ci.en_d || 'Freshly prepared to order at Istanbul Express.',
+            th_d: ci.th_d || 'ปรุงสดใหม่ทุกออเดอร์ที่ Istanbul Express',
+            sold_out: Boolean(ci.sold_out),
+            cms_hidden: false,
+            g: [],
+            al: [],
+            alu: true,
+            img: safeImgUrl(ci.img) || PLACEHOLDER_IMG
+          });
+        });
+      }
+
       mapped.sort((x, y) => x.sort - y.sort);
       MENU = mapped;
       GROUPS = feed.groups || {};
-      SECTIONS = [...BASE_SECTIONS, ...extraSecs].filter(sec => MENU.some(m => m.cat === sec.id));
+      SECTIONS = [...BASE_SECTIONS, ...extraSecs].filter(sec => MENU.some(m => m.cat === sec.id)).map(sec => {
+        const so = secOvMap[sec.id];
+        return so ? { ...sec, ...so } : sec;
+      });
       LIVE = Boolean(live);
       SHOP = (live && feed.shop) ? { ...SHOP_OFF, ...feed.shop } : { ...SHOP_OFF };
     }
@@ -1745,17 +1821,39 @@
     }
 
     function applyCustomMediaUI() {
+      Object.assign(CONFIG, BASE_CONFIG, (CUSTOM_MEDIA && CUSTOM_MEDIA.config_overrides) || {});
+      if (_lastCatalogFeed) {
+        applyCatalog(_lastCatalogFeed, _lastCatalogLive);
+      }
+
       const ov = CUSTOM_MEDIA.menu_overrides || {};
+      const flags = CUSTOM_MEDIA.slide_flags || {};
+
+      /* Brand Logos & Heritage Spit */
+      const navLg = document.getElementById('navLogo');
+      if (navLg) navLg.src = safeImgUrl(ov.logo_navbar) || ASSETS.logo_navbar;
+      const banLg = document.getElementById('heroWideBannerLogo');
+      if (banLg) banLg.src = safeImgUrl(ov.logo_banner) || ASSETS.logo_banner;
+      const wideU = safeImgUrl(ov.logo_wide) || ASSETS.logo_wide;
+      ['heroCenterLogo', 'footerLogo'].forEach(id => { const el = document.getElementById(id); if (el) el.src = wideU; });
+      const iconU = safeImgUrl(ov.logo_icon) || ASSETS.logo_icon;
+      ['drawerLogo', 'copyIcon'].forEach(id => { const el = document.getElementById(id); if (el) el.src = iconU; });
+      const spitEl = document.getElementById('spitHeritageImg');
+      if (spitEl) spitEl.src = safeImgUrl(ov.spit_heritage) || ASSETS.spit_heritage;
+
+      /* Slide 02 & Slide 03 */
       const ov1 = safeImgUrl(ov.builtin_1);
       const ov2 = safeImgUrl(ov.builtin_2);
+      const ov2Card = safeImgUrl(ov.slide2_card);
+      const showS1Ui = flags.show_slide1_ui !== undefined ? Boolean(flags.show_slide1_ui) : !Boolean(ov1);
       const storeEl = document.getElementById('heroStoreImg');
       if (storeEl) storeEl.src = ov1 || ASSETS.storefront;
       ['slide1Grad', 'slide1Copy'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.classList.toggle('hidden', Boolean(ov1));
+        if (el) el.classList.toggle('hidden', !showS1Ui);
       });
       const comboEl = document.getElementById('slideComboImg');
-      if (comboEl) comboEl.src = ASSETS['menu-combo-ikili-durum'];
+      if (comboEl) comboEl.src = ov2Card || ASSETS['menu-combo-ikili-durum'];
       const ov2Img = document.getElementById('slide2OverrideImg');
       if (ov2Img) {
         if (ov2) ov2Img.src = ov2;
@@ -1764,6 +1862,7 @@
       const s2Copy = document.getElementById('slide2Copy');
       if (s2Copy) s2Copy.classList.toggle('hidden', Boolean(ov2));
 
+      /* Home Bento Cards (Prefer dedicated bento_* override, else menu item override, else default) */
       const bentoMap = [
         ['bento_combo', 'menu-combo-ikili-durum'],
         ['bento_kofte', 'menu-kofte-pilav-box'],
@@ -1776,7 +1875,7 @@
       ];
       bentoMap.forEach(([elId, mId]) => {
         const el = document.getElementById(elId);
-        const customU = safeImgUrl(ov[mId]);
+        const customU = safeImgUrl(ov[elId]) || safeImgUrl(ov[mId]);
         if (el) el.src = customU || ASSETS[mId];
       });
 
@@ -1789,43 +1888,74 @@
           const fitCls = s.fit === 'contain' ? 'object-contain bg-[#2C0205]' : 'object-cover';
           const titleTxt = T(s.title_en || '', s.title_th || s.title_en || '');
           const subTxt = T(s.sub_en || '', s.sub_th || s.sub_en || '');
+          const ctaTxt = T(s.cta_en || '', s.cta_th || s.cta_en || '');
+          const ctaCat = jsId(s.cta_cat || 'all') || 'all';
           return `<div id="slide_${slideIdx}" class="hero-slide-item hidden absolute inset-0 z-20 w-full h-full items-end bg-[#2C0205]">
             <img src="${escapeHtml(src)}" alt="${escapeHtml(titleTxt || 'Istanbul Express')}" class="absolute inset-0 w-full h-full ${fitCls} object-center block" />
-            ${(titleTxt || subTxt) ? `<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-12 pb-6 px-6 sm:px-14 pointer-events-none">
+            ${(titleTxt || subTxt || ctaTxt) ? `<div class="relative z-10 w-full bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-12 pb-6 sm:pb-10 px-6 sm:px-14">
               ${titleTxt ? `<h2 class="font-display text-xl sm:text-4xl lg:text-5xl font-black uppercase text-white hero-text-shadow leading-none">${escapeHtml(titleTxt)}</h2>` : ''}
               ${subTxt ? `<p class="text-xs sm:text-base text-stone-200 mt-1.5 max-w-2xl">${escapeHtml(subTxt)}</p>` : ''}
+              ${ctaTxt ? `<button type="button" onclick="openMenuPage('${ctaCat}')" class="mt-3 px-5 py-2.5 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-extrabold uppercase border-0 cursor-pointer">${escapeHtml(ctaTxt)}</button>` : ''}
             </div>` : ''}
           </div>`;
         }).join('');
       }
       if (curSlide >= getTotalSlideCount()) curSlide = 0;
-      renderCopy();
+      syncHeroAndCounts();
       showSlide(curSlide);
+      renderQuickTags();
+      renderCatBar();
       renderMenu();
       syncCartUI();
     }
 
-    function readAdminIdbMedia() {
-      return new Promise(resolve => {
-        try {
-          if (!window.indexedDB) return resolve(null);
-          const req = indexedDB.open('ie_custom_media_db', 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
-          };
-          req.onsuccess = () => {
-            try {
-              const db = req.result;
-              const tx = db.transaction('kv', 'readonly');
-              const r = tx.objectStore('kv').get('custom_media');
-              r.onsuccess = () => resolve(r.result || null);
-              r.onerror = () => resolve(null);
-            } catch (_e) { resolve(null); }
-          };
-          req.onerror = () => resolve(null);
-        } catch (_e) { resolve(null); }
+    function openAdminIdb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('no_idb'));
+        const req = indexedDB.open('ie_custom_media_db', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
+    }
+
+    function readAdminIdbMedia() {
+      return openAdminIdb().then(db => new Promise(resolve => {
+        try {
+          const tx = db.transaction('kv', 'readonly');
+          const r = tx.objectStore('kv').get('custom_media');
+          r.onsuccess = () => resolve(r.result || null);
+          r.onerror = () => resolve(null);
+        } catch (_e) { resolve(null); }
+      })).catch(() => null);
+    }
+
+    function writeAdminIdbMedia(val) {
+      return openAdminIdb().then(db => new Promise(resolve => {
+        try {
+          const tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(val, 'custom_media');
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_e) { resolve(false); }
+      })).catch(() => false);
+    }
+
+    function hasAnyCmsData(d) {
+      if (!d || typeof d !== 'object') return false;
+      return Boolean(
+        (Array.isArray(d.slides) && d.slides.length) ||
+        (d.menu_overrides && Object.keys(d.menu_overrides).length) ||
+        (d.slide_flags && Object.keys(d.slide_flags).length) ||
+        (d.text_overrides && Object.keys(d.text_overrides).length) ||
+        (d.config_overrides && Object.keys(d.config_overrides).length) ||
+        (d.menu_item_overrides && Object.keys(d.menu_item_overrides).length) ||
+        (Array.isArray(d.custom_menu_items) && d.custom_menu_items.length) ||
+        (d.section_overrides && Object.keys(d.section_overrides).length)
+      );
     }
 
     async function loadCustomMedia() {
@@ -1838,7 +1968,7 @@
       }
       if (!loaded) {
         const idbData = await readAdminIdbMedia();
-        if (idbData && typeof idbData === 'object' && ((Array.isArray(idbData.slides) && idbData.slides.length) || (idbData.menu_overrides && Object.keys(idbData.menu_overrides).length))) {
+        if (hasAnyCmsData(idbData)) {
           loaded = idbData;
         } else {
           try {
@@ -1850,10 +1980,113 @@
       if (loaded && typeof loaded === 'object') {
         CUSTOM_MEDIA = {
           slides: Array.isArray(loaded.slides) ? loaded.slides : [],
-          menu_overrides: (loaded.menu_overrides && typeof loaded.menu_overrides === 'object') ? loaded.menu_overrides : {}
+          menu_overrides: (loaded.menu_overrides && typeof loaded.menu_overrides === 'object') ? loaded.menu_overrides : {},
+          slide_flags: (loaded.slide_flags && typeof loaded.slide_flags === 'object') ? loaded.slide_flags : {},
+          text_overrides: (loaded.text_overrides && typeof loaded.text_overrides === 'object') ? loaded.text_overrides : {},
+          config_overrides: (loaded.config_overrides && typeof loaded.config_overrides === 'object') ? loaded.config_overrides : {},
+          menu_item_overrides: (loaded.menu_item_overrides && typeof loaded.menu_item_overrides === 'object') ? loaded.menu_item_overrides : {},
+          custom_menu_items: Array.isArray(loaded.custom_menu_items) ? loaded.custom_menu_items : [],
+          section_overrides: (loaded.section_overrides && typeof loaded.section_overrides === 'object') ? loaded.section_overrides : {}
         };
         applyCustomMediaUI();
       }
+      initLiveEditModeIfAuthorized();
+    }
+
+    /* ---------- Canlı Tıkla-Düzenle Modu (?edit=1 ve yönetici oturumu açıkken) ---------- */
+    let _liveEditInitialized = false;
+    function initLiveEditModeIfAuthorized() {
+      if (_liveEditInitialized) return;
+      try {
+        const qs = new URLSearchParams(window.location.search);
+        if (qs.get('edit') !== '1' || sessionStorage.getItem('ie_static_admin_ok') !== '1') return;
+      } catch (_e) { return; }
+      _liveEditInitialized = true;
+
+      const style = document.createElement('style');
+      style.textContent = `
+        [data-cms]:hover, [data-cms-single]:hover, .menu-name:hover { outline: 2px dashed #FACC15 !important; outline-offset: 3px; cursor: pointer !important; }
+        [data-cms-img]:hover, .menu-card img:hover { outline: 3px solid #22C55E !important; outline-offset: -3px; cursor: pointer !important; }
+      `;
+      document.head.appendChild(style);
+
+      const bar = document.createElement('div');
+      bar.setAttribute('data-no-i18n', '');
+      bar.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#24150E] border-2 border-[#FACC15] text-white text-xs font-extrabold shadow-2xl flex items-center gap-3';
+      bar.innerHTML = `<span class="text-[#FACC15]">✏️ Canlı Düzenleme Aktif:</span><span class="hidden sm:inline">Herhangi bir yazıya veya resme tıklayıp değiştirin</span><a href="admin/" class="px-3 py-1 rounded-full bg-[#D62828] text-white no-underline">Yönetim Paneline Dön</a>`;
+      document.body.appendChild(bar);
+
+      const fileInp = document.createElement('input');
+      fileInp.type = 'file';
+      fileInp.accept = 'image/jpeg,image/png,image/webp';
+      fileInp.className = 'hidden';
+      document.body.appendChild(fileInp);
+
+      let pendingImgTarget = null;
+      fileInp.addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        fileInp.value = '';
+        if (!f || !pendingImgTarget) return;
+        const { slot, w, h, alpha } = pendingImgTarget;
+        const url = URL.createObjectURL(f);
+        const im = new Image();
+        im.onload = async () => {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(1, 2400 / Math.max(w, h));
+          const tw = Math.round(w * scale), th = Math.round(h * scale);
+          const c = document.createElement('canvas');
+          c.width = tw; c.height = th;
+          const ctx = c.getContext('2d');
+          if (!alpha) { ctx.fillStyle = '#24150E'; ctx.fillRect(0, 0, tw, th); }
+          const r = alpha ? Math.min(tw / im.naturalWidth, th / im.naturalHeight) : Math.max(tw / im.naturalWidth, th / im.naturalHeight);
+          const dw = im.naturalWidth * r, dh = im.naturalHeight * r;
+          ctx.drawImage(im, (tw - dw) / 2, (th - dh) / 2, dw, dh);
+          const dataUrl = alpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.90);
+          if (!CUSTOM_MEDIA.menu_overrides) CUSTOM_MEDIA.menu_overrides = {};
+          CUSTOM_MEDIA.menu_overrides[slot] = dataUrl;
+          await writeAdminIdbMedia(CUSTOM_MEDIA);
+          applyCustomMediaUI();
+          toast('Görsel otomatik ' + w + '×' + h + ' ölçüsüne uydurulup güncellendi!');
+        };
+        im.src = url;
+      });
+
+      document.addEventListener('click', async ev => {
+        const imgEl = ev.target.closest('[data-cms-img], .menu-card img');
+        if (imgEl) {
+          ev.preventDefault(); ev.stopPropagation();
+          let slot = imgEl.getAttribute('data-cms-img');
+          let w = Number(imgEl.getAttribute('data-w')) || 2400;
+          let h = Number(imgEl.getAttribute('data-h')) || 1800;
+          const alpha = imgEl.getAttribute('data-alpha') === '1';
+          if (!slot) {
+            const card = imgEl.closest('.menu-card');
+            const h3 = card && card.querySelector('.menu-name');
+            const m = h3 && MENU.find(x => nameOf(x) === h3.textContent.trim());
+            if (m) slot = m.id;
+          }
+          if (slot) {
+            pendingImgTarget = { slot, w, h, alpha };
+            fileInp.click();
+          }
+          return;
+        }
+        const txtEl = ev.target.closest('[data-cms],[data-cms-single]');
+        if (txtEl) {
+          ev.preventDefault(); ev.stopPropagation();
+          const singleKey = txtEl.getAttribute('data-cms-single');
+          const baseKey = txtEl.getAttribute('data-cms');
+          const targetKey = singleKey || (baseKey + (LANG === 'th' ? '_th' : '_en'));
+          const next = window.prompt('Yeni metni girin (Varsayılana dönmek için boş bırakın):', txtEl.textContent.trim());
+          if (next === null) return;
+          if (!CUSTOM_MEDIA.text_overrides) CUSTOM_MEDIA.text_overrides = {};
+          if (!next.trim()) delete CUSTOM_MEDIA.text_overrides[targetKey];
+          else CUSTOM_MEDIA.text_overrides[targetKey] = next.trim();
+          await writeAdminIdbMedia(CUSTOM_MEDIA);
+          applyCustomMediaUI();
+          toast('Metin güncellendi!');
+        }
+      }, true);
     }
 
     const QUICK_TAGS = [

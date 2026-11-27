@@ -6,13 +6,17 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self';" />
   <meta name="referrer" content="no-referrer" />
-  <title>Yönetim Paneli — ISTANBUL EXPRESS</title>
+  <title>Tam Site Yönetim Paneli — ISTANBUL EXPRESS</title>
   <link rel="icon" type="image/png" sizes="48x48" href="../logos/favicon_48.png" />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #160B08; color: #F5F5F4; }
     .font-display { font-family: 'Oswald', sans-serif; }
+    .adm-inp { width: 100%; padding: 0.55rem 0.75rem; border-radius: 0.65rem; background: #120906; border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 0.78rem; }
+    .adm-inp:focus { outline: none; border-color: #FACC15; }
+    .adm-lbl { display: block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #D6D3D1; margin-bottom: 0.25rem; }
+    .dim-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.55rem; border-radius: 9999px; background: rgba(250,204,21,0.14); border: 1px solid rgba(250,204,21,0.5); color: #FDE047; font-size: 0.68rem; font-weight: 800; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -23,135 +27,323 @@
       <div class="flex flex-col items-center text-center mb-6">
         <img src="../logos/istanbul_express_uzun_1000.png" alt="Istanbul Express" class="h-16 w-auto object-contain mb-3" />
         <span class="px-3 py-0.5 rounded-full bg-[#D62828]/25 border border-[#D62828]/60 text-[#FCA5A5] text-[11px] font-extrabold uppercase tracking-wider">Güvenli Yönetici Girişi</span>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white mt-2">VİTRİN &amp; GÖRSEL PANELİ</h1>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white mt-2">TAM SİTE &amp; GÖRSEL PANELİ</h1>
         <p class="text-xs text-stone-400 mt-1">Yetkili e-posta adresiniz ve şifrenizle giriş yapın.</p>
       </div>
 
       <form id="loginForm" class="space-y-4" autocomplete="on">
         <div>
-          <label for="admEmail" class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">E-posta Adresi (Mail)</label>
+          <label for="admEmail" class="adm-lbl">E-posta Adresi (Mail)</label>
           <input id="admEmail" name="email" type="email" required autocomplete="username" placeholder="ornek@gmail.com"
             class="w-full px-4 py-3 rounded-xl bg-[#140A07] border border-white/15 focus:border-[#FACC15] focus:outline-none text-sm text-white placeholder-stone-500" />
         </div>
         <div>
-          <label for="admPass" class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-1.5">Şifre</label>
+          <label for="admPass" class="adm-lbl">Şifre</label>
           <div class="relative">
             <input id="admPass" name="password" type="password" required autocomplete="current-password" placeholder="••••••••••"
-              class="w-full px-4 py-3 pr-16 rounded-xl bg-[#140A07] border border-white/15 focus:border-[#FACC15] focus:outline-none text-sm text-white placeholder-stone-500" />
-            <button type="button" id="togglePwBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-stone-200 cursor-pointer border-0">Göster</button>
+              class="w-full px-4 py-3 pr-14 rounded-xl bg-[#140A07] border border-white/15 focus:border-[#FACC15] focus:outline-none text-sm text-white placeholder-stone-500" />
+            <button type="button" id="togglePwBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-stone-400 hover:text-white bg-transparent border-0 cursor-pointer">Göster</button>
           </div>
         </div>
-
-        <div id="loginErr" class="hidden px-3.5 py-2.5 rounded-xl bg-[#7F1D1D]/80 border border-[#EF4444]/60 text-xs font-semibold text-red-100"></div>
-
-        <button type="submit" id="loginBtn" class="w-full min-h-[48px] rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-sm uppercase tracking-wider cursor-pointer border-0 transition-colors shadow-lg">
+        <div id="loginErr" role="alert" class="hidden px-3.5 py-2.5 rounded-xl bg-red-950/90 border border-red-500/60 text-xs font-bold text-red-200"></div>
+        <button type="submit" id="loginBtn" class="w-full min-h-[48px] rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-sm uppercase tracking-wider cursor-pointer border-0 transition-colors shadow-lg">
           Panele Giriş Yap
         </button>
       </form>
 
-      <div class="mt-5 pt-4 border-t border-white/10 text-center">
+      <div class="mt-6 pt-4 border-t border-white/10 text-center">
         <a href="../" class="text-xs font-bold text-[#FACC15] hover:underline no-underline">&larr; Ana Siteye Dön</a>
       </div>
     </div>
   </main>
 
-  <!-- ======================= YÖNETİM PANELİ ======================= -->
+  <!-- ======================= YÖNETİM PANELİ (TAM SİTE CMS) ======================= -->
   <div id="adminApp" class="hidden flex-1 flex flex-col">
-    <header class="sticky top-0 z-40 bg-[#24150E]/95 backdrop-blur border-b border-white/10 px-4 sm:px-6 py-3">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <header class="sticky top-0 z-40 bg-[#24150E]/95 backdrop-blur-md border-b border-[#FACC15]/30 px-4 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="../logos/istanbul_express_ikon_500.png" alt="" class="w-9 h-9 rounded-lg object-contain bg-[#140A07] p-1" />
+          <img src="../logos/istanbul_express_ikon_500.png" alt="" class="w-10 h-10 rounded-xl object-contain bg-black/30 p-1" />
           <div>
-            <div class="font-display text-lg font-bold uppercase tracking-wide text-white leading-none">ISTANBUL EXPRESS • ADMIN</div>
-            <div id="modeBadge" class="text-[11px] text-[#FACC15] font-semibold mt-0.5">Oturum Açık</div>
+            <div class="font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-white leading-none">ISTANBUL EXPRESS — TAM YÖNETİM PANELİ</div>
+            <div id="modeBadge" class="text-[11px] font-semibold text-emerald-400 mt-0.5">Oturum Aktif</div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <a href="../" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold no-underline">Canlı Siteyi Gör &#8599;</a>
-          <button type="button" id="ghSyncOpenBtn" class="hidden px-3.5 py-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 text-xs font-extrabold cursor-pointer border-0">GitHub'da Herkese Yayınla</button>
-          <button type="button" id="logoutBtn" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold cursor-pointer border border-white/10">Çıkış</button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 border border-white/15 text-[11px] font-bold text-stone-200 cursor-pointer select-none" title="Açıkken fotoğraf seçtiğinizde sürükle/yakınlaştır penceresi açılır; kapalıyken tek adımda otomatik hedef boyuta uydurup kaydeder.">
+            <input id="openCropperChk" type="checkbox" checked class="accent-[#FACC15]" />
+            <span>✂️ Yüklerken Kadraj Penceresi Aç</span>
+          </label>
+          <a href="../?edit=1" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 text-xs font-extrabold no-underline">✏️ Site Üzerinde Canlı Tıkla-Düzenle</a>
+          <a href="../" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold no-underline">Siteyi Gör &#8599;</a>
+          <button type="button" id="ghSyncOpenBtn" class="hidden px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer border-0">GitHub'da Herkese Yayınla</button>
+          <button type="button" id="logoutBtn" class="px-3.5 py-2 rounded-full bg-red-950/80 hover:bg-red-900 border border-red-500/40 text-red-200 text-xs font-bold cursor-pointer">Çıkış</button>
         </div>
+      </div>
+
+      <!-- Sekmeler -->
+      <div class="max-w-7xl mx-auto mt-3 pt-2.5 border-t border-white/10 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-tab="slides" class="adm-tab px-4 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0 whitespace-nowrap">1. Üst Vitrin (Hero &amp; Slaytlar)</button>
+        <button type="button" data-tab="menus" class="adm-tab px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0 whitespace-nowrap">2. Menü Ürünleri &amp; Kategoriler (37)</button>
+        <button type="button" data-tab="home" class="adm-tab px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0 whitespace-nowrap">3. Ana Sayfa Kartları, Hikaye &amp; Yazılar</button>
+        <button type="button" data-tab="store" class="adm-tab px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0 whitespace-nowrap">4. Mağaza, Saatler, Harita &amp; Logolar</button>
       </div>
     </header>
 
-    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8 flex-1">
-      <!-- Sekmeler -->
-      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
-        <button type="button" id="tabBtnSlides" class="px-4 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0">1. Üst Vitrin (Slider) Görselleri</button>
-        <button type="button" id="tabBtnMenus" class="px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0">2. Menü Ürün Fotoğrafları</button>
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+
+      <!-- Otomatik Boyutlandırma Bilgi Bandı -->
+      <div class="rounded-2xl bg-gradient-to-r from-[#2B150E] via-[#3A1210] to-[#24150E] border border-[#FACC15]/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs leading-relaxed text-stone-200">
+          <strong class="text-[#FACC15]">🤖 Akıllı Görsel Boyutlandırma Motoru Aktif:</strong>
+          Her kutunun üstünde <strong>gereken tam piksel ölçüsü</strong> yazar (Üst Vitrin: <code class="text-[#FDE047]">3840×2140 px (16:9)</code>, Menü &amp; Kartlar: <code class="text-[#FDE047]">2400×1800 px (4:3)</code>). Dikey telefon fotoğrafı, kare veya farklı boyutta ne yüklersen yükle kod resmi <strong>asla sündürmeden</strong> otomatik hedef ölçüye uydurur!
+        </div>
+        <button type="button" id="saveAllTopBtn" class="shrink-0 px-5 py-2.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0 shadow-lg">💾 Tüm Yazı Değişikliklerini Kaydet</button>
       </div>
 
-      <!-- SEKME 1: HERO SLIDER YÖNETİMİ -->
-      <section id="secSlides" class="space-y-6">
-        <div class="rounded-2xl bg-[#24150E] border border-white/10 p-5 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- ================= SEKME 1: ÜST VİTRİN (HERO SLIDER) ================= -->
+      <section id="tab_slides" class="space-y-6">
+        <!-- Yeni Ek Slayt Ekleme -->
+        <div class="rounded-3xl bg-[#24150E] border border-[#FACC15]/35 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Yeni Vitrin Görseli Ekle</h2>
-              <p class="text-xs text-stone-300 mt-1">Eklediğin görseller ana sayfadaki sabit boyutlu tek çerçeveli görüntüleyiciye (<strong class="text-[#FACC15]">04, 05...</strong>) otomatik eklenir; sağ/sol oklar kaymaz.</p>
+              <h2 class="font-display text-xl font-bold uppercase text-[#FACC15]">➕ Üst Vitrine Yeni Slayt Ekle (04, 05...)</h2>
+              <p class="text-xs text-stone-400 mt-0.5">Eklediğin her slayt otomatik olarak sabit vitrin çerçevesinin (%100 tam boy) içine yerleşir; sayfa asla kaymaz.</p>
             </div>
-            <label class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer shadow-lg shrink-0">
-              <span>+ Bilgisayardan / Telefondan Resim Seç</span>
-              <input id="newSlideFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
-            </label>
+            <span class="dim-badge">📐 Gereken Boyut: 3840 × 2140 px (16:9 Geniş Vitrin • Otomatik Uydurulur)</span>
           </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+            <div>
+              <label class="adm-lbl">Başlık (İngilizce — İsteğe Bağlı)</label>
+              <input id="newTitleEn" type="text" maxlength="100" placeholder="Örn: LATE NIGHT DÖNER FEAST" class="adm-inp" />
+            </div>
+            <div>
+              <label class="adm-lbl">Başlık (Tayca — İsteğe Bağlı)</label>
+              <input id="newTitleTh" type="text" maxlength="100" placeholder="Örn: อร่อยจัดเต็มทุกคำ" class="adm-inp" />
+            </div>
+            <div>
+              <label class="adm-lbl">Alt Açıklama (İsteğe Bağlı)</label>
+              <input id="newSubEn" type="text" maxlength="160" placeholder="Örn: Freshly carved until 23:00 daily" class="adm-inp" />
+            </div>
+            <div>
+              <label class="w-full min-h-[40px] px-4 py-2 rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                <span>📤 Görsel Seç &amp; Otomatik Uydur</span>
+                <input id="newSlideFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-white/10">
+        <!-- Mevcut Ana Slaytlar (01, 02, 03) + Ek Slaytlar -->
+        <div id="slidesContainer" class="space-y-5"></div>
+      </section>
+
+      <!-- ================= SEKME 2: MENÜ ÜRÜNLERİ & KATEGORİLER ================= -->
+      <section id="tab_menus" class="hidden space-y-6">
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-stone-300 mb-1">Üst Başlık (İsteğe Bağlı — EN)</label>
-              <input id="newTitleEn" type="text" maxlength="90" placeholder="Örn: FRESH FROM THE SPIT" class="w-full px-3 py-2 rounded-lg bg-[#140A07] border border-white/15 text-xs text-white" />
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display text-xl font-bold uppercase text-white">🥙 Tüm Menü Ürünleri — Fotoğraf, İsim, Açıklama, Fiyat &amp; Stok</h2>
+                <span class="dim-badge">📐 Gereken Boyut: 2400 × 1800 px (4:3 Yatay • Otomatik Uydurulur)</span>
+              </div>
+              <p class="text-xs text-stone-400 mt-1">Her ürünün fotoğrafını, İngilizce/Tayca adını, açıklamasını, mağaza/uygulama fiyatını ve Tükendi durumunu buradan değiştirebilir veya yeni ürün ekleyebilirsin. <em>(Not: Dükkandaki canlı POS kasası açıkken tahsilat güvenliği için gerçek kasa fiyatı POS'tan doğrulanır.)</em></p>
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-stone-300 mb-1">Üst Başlık (İsteğe Bağlı — ไทย)</label>
-              <input id="newTitleTh" type="text" maxlength="90" placeholder="Örn: ย่างสดใหม่จากเตา" class="w-full px-3 py-2 rounded-lg bg-[#140A07] border border-white/15 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-stone-300 mb-1">Görsel Yerleşimi</label>
-              <select id="newFitMode" class="w-full px-3 py-2 rounded-lg bg-[#140A07] border border-white/15 text-xs text-white">
-                <option value="cover">Çerçeveyi Tam Doldur (Önerilen — Cover)</option>
-                <option value="contain">Kırpmadan Tam Sığdır (Contain)</option>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="menuSearchInp" type="search" placeholder="Ürün ara (Tombik, Wrap, Köfte, Ayran...)" class="adm-inp !w-60" />
+              <select id="menuCatFilter" class="adm-inp !w-44">
+                <option value="all">Tüm Kategoriler</option>
               </select>
+              <button type="button" id="openNewItemModalBtn" class="px-4 py-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 text-xs font-extrabold uppercase cursor-pointer border-0 whitespace-nowrap">➕ Yeni Ürün Ekle</button>
             </div>
           </div>
+
+          <div id="menuItemsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- Varsayılan 3 Ana Slayt Görsel Değiştirme + Eklenen Slaytlar -->
-        <div class="space-y-3">
-          <h3 class="font-display text-lg uppercase text-[#FACC15] tracking-wide">Aktif Vitrin Slaytları</h3>
-          <div id="slidesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <!-- 10 Kategori Başlık & Açıklamaları -->
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <h3 class="font-display text-xl font-bold uppercase text-[#FACC15]">📂 Menü Kategori Başlıkları, Rozetleri &amp; Açıklamaları (10 Kategori)</h3>
+          <div id="sectionsEditorList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         </div>
       </section>
 
-      <!-- SEKME 2: MENÜ ÜRÜN FOTOĞRAFLARI -->
-      <section id="secMenus" class="hidden space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Menü Ürün Fotoğraflarını Değiştir</h2>
-            <p class="text-xs text-stone-300">İstediğin menü ürününün fotoğrafını tek tıkla yenileyebilir veya orijinaline döndürebilirsin.</p>
+      <!-- ================= SEKME 3: ANA SAYFA KARTLARI, HİKAYE & TÜM YAZILAR ================= -->
+      <section id="tab_home" class="hidden space-y-6">
+        <!-- Üst Şerit & Navigasyon -->
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold uppercase text-[#FACC15]">🎯 Üst Kampanya Şeridi &amp; Menü Sayfası Üst Başlıkları</h2>
+          <div id="homeTopTextsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Ana Sayfa 8 Kategori Görsel Kartı (Our Signatures) -->
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl font-bold uppercase text-[#FACC15]">🍱 Ana Sayfa "Our Signatures" Kategori Kartları (8 Görsel + Başlıklar)</h2>
+              <p class="text-xs text-stone-400 mt-0.5">Ana sayfadaki 2 büyük vitrin kartı ve 6 kategori kutusunun hem fotoğraflarını hem yazılarını buradan değiştirebilirsin.</p>
+            </div>
+            <span class="dim-badge">📐 Büyük Kart: 1920×1200 (16:10) • Küçük Kart: 1600×1200 (4:3)</span>
           </div>
-          <input id="menuSearchInp" type="search" placeholder="Ürün ara (Tombik, Wrap, Ayran...)" class="px-4 py-2.5 rounded-xl bg-[#24150E] border border-white/15 text-xs text-white w-full sm:w-72" />
+          <div id="bentoEditorGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
-        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Origin of Döner Hikaye Bölümü -->
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-xl font-bold uppercase text-[#FACC15]">🔥 "Origin of Döner" Hikaye Görseli &amp; Metinleri</h2>
+            <span class="dim-badge">📐 Sol Döner Şişi Görseli: 1600 × 1200 px (4:3 Yatay)</span>
+          </div>
+          <div id="storyEditorBox" class="space-y-4"></div>
+        </div>
+
+        <!-- Alt Kırmızı LINE Kartı & Google Yorum Kartı -->
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold uppercase text-[#FACC15]">🎁 Alt Gel-Al Kampanya Kartı &amp; Google Yorum Kartı Yazıları</h2>
+          <div id="promoCardsEditorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
       </section>
+
+      <!-- ================= SEKME 4: MAĞAZA, SAATLER, HARİTA & LOGOLAR ================= -->
+      <section id="tab_store" class="hidden space-y-6">
+        <!-- 4 Marka Logosu -->
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl font-bold uppercase text-[#FACC15]">🏷 Marka Logoları (Üst Bar, Tabela Banner, Alt Bilgi &amp; İkon)</h2>
+              <p class="text-xs text-stone-400 mt-0.5">Şeffaf arka planlı PNG logolar şeffaflığı korunarak tam hedef ölçüye uydurulur.</p>
+            </div>
+          </div>
+          <div id="logosEditorGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Mağaza Ayarları, Saatler, Harita & İletişim -->
+        <div class="rounded-3xl bg-[#24150E] border border-white/10 p-5 sm:p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold uppercase text-[#FACC15]">📍 Mağaza Adresi, Açılış Saatleri, LINE, Telefon &amp; Google Harita</h2>
+          <div id="configEditorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Yedekleme & Fabrika Ayarlarına Sıfırlama -->
+        <div class="rounded-3xl bg-[#24150E] border border-red-500/25 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-lg font-bold uppercase text-white">🧰 Yedekleme &amp; Sıfırlama</h3>
+            <p class="text-xs text-stone-400">Tüm site ayarlarını bilgisayarınıza JSON olarak yedekleyebilir veya fabrika ayarlarına dönebilirsiniz.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="exportJsonBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border-0 cursor-pointer">⬇ Yedeği İndir (.json)</button>
+            <label class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">
+              ⬆ Yedek Yükle (.json)
+              <input id="importJsonInp" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button type="button" id="factoryResetBtn" class="px-4 py-2 rounded-xl bg-red-900/80 hover:bg-red-700 text-red-100 text-xs font-extrabold border-0 cursor-pointer">🗑 Tüm Değişiklikleri Fabrika Ayarına Sıfırla</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================= AKILLI GÖRSEL UYDURUCU & KADRAJ STÜDYOSU MODALI ======================= -->
+  <div id="cropModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-3xl rounded-3xl bg-[#24150E] border border-[#FACC15]/45 p-5 sm:p-6 space-y-4 shadow-2xl max-h-[95vh] overflow-y-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 id="cropTitle" class="font-display text-xl font-bold uppercase text-[#FACC15]">✂️ Akıllı Görsel Boyutlandırma &amp; Kadraj</h3>
+          <p id="cropDimInfo" class="text-xs text-emerald-300 font-bold mt-0.5"></p>
+        </div>
+        <button type="button" id="cropCancelBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-lg font-bold border-0 cursor-pointer">&times;</button>
+      </div>
+
+      <!-- 3 Uydurma Modu Seçici -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button type="button" data-fitmode="cover" class="crop-mode-btn px-3 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold border border-[#FACC15]/60 cursor-pointer">
+          🎯 Tam Doldur &amp; Kaydır (Önerilen)
+        </button>
+        <button type="button" data-fitmode="blur" class="crop-mode-btn px-3 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-bold border border-white/15 cursor-pointer">
+          🌫 Kırpmadan Uydur (Bulanık Dolgu)
+        </button>
+        <button type="button" data-fitmode="pad" class="crop-mode-btn px-3 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-bold border border-white/15 cursor-pointer">
+          🍷 Kırpmadan Uydur (Marka Koyu Fon)
+        </button>
+      </div>
+
+      <!-- Canlı Sürüklenebilir Önizleme Tuvali -->
+      <div class="relative rounded-2xl overflow-hidden bg-[#120806] border-2 border-[#FACC15]/40 flex items-center justify-center max-h-[52vh]">
+        <canvas id="cropCanvas" class="max-w-full max-h-[50vh] w-auto h-auto block cursor-grab active:cursor-grabbing touch-none"></canvas>
+        <span id="cropDragHint" class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/70 text-[#FDE047] text-[11px] font-bold">
+          ✋ Fare veya parmağınla sürükleyip ortala • Alttan yakınlaştır
+        </span>
+      </div>
+
+      <!-- Yakınlaştırma & Sıfırlama -->
+      <div id="cropZoomRow" class="flex items-center gap-3">
+        <span class="text-xs font-bold text-stone-300 shrink-0">🔍 Yakınlaştır:</span>
+        <input id="cropZoomRange" type="range" min="100" max="280" value="100" class="flex-1 accent-[#FACC15]" />
+        <span id="cropZoomVal" class="text-xs font-extrabold text-[#FACC15] w-12 text-right">100%</span>
+        <button type="button" id="cropCenterBtn" class="px-3 py-1 rounded-lg bg-white/10 text-xs font-bold text-white border-0 cursor-pointer">Merkezle</button>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-white/10">
+        <button type="button" id="cropCancelBtn2" class="px-4 py-2.5 rounded-full bg-white/10 text-white text-xs font-bold border-0 cursor-pointer">İptal</button>
+        <button type="button" id="cropApplyBtn" class="px-6 py-2.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-extrabold uppercase tracking-wider border-0 cursor-pointer shadow-lg">
+          ✅ Hedef Boyuta Uydur &amp; Kaydet
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- GITHUB CANLI YAYIN MODALI (Statik GitHub Pages Kipi İçin) -->
+  <!-- ======================= YENİ MENÜ ÜRÜNÜ EKLEME MODALI ======================= -->
+  <div id="newItemModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-[#24150E] border border-[#FACC15]/40 p-6 space-y-4 shadow-2xl">
+      <h3 class="font-display text-xl font-bold uppercase text-[#FACC15]">➕ Menüye Yeni Ürün Ekle</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="col-span-2">
+          <label class="adm-lbl">Kategori</label>
+          <select id="niCat" class="adm-inp"></select>
+        </div>
+        <div>
+          <label class="adm-lbl">Ürün Adı (İngilizce *)</label>
+          <input id="niEn" type="text" placeholder="Spicy Cheese Wrap" class="adm-inp" />
+        </div>
+        <div>
+          <label class="adm-lbl">Ürün Adı (Tayca)</label>
+          <input id="niTh" type="text" placeholder="เคบับไก่แรปสไปซี่ชีส" class="adm-inp" />
+        </div>
+        <div class="col-span-2">
+          <label class="adm-lbl">Açıklama (İngilizce)</label>
+          <input id="niEnD" type="text" placeholder="Freshly carved chicken döner..." class="adm-inp" />
+        </div>
+        <div class="col-span-2">
+          <label class="adm-lbl">Açıklama (Tayca)</label>
+          <input id="niThD" type="text" placeholder="ไก่ย่างสไลซ์สดใหม่..." class="adm-inp" />
+        </div>
+        <div>
+          <label class="adm-lbl">Mağaza / Gel-Al Fiyatı (฿)</label>
+          <input id="niS" type="number" min="1" max="9999" value="159" class="adm-inp" />
+        </div>
+        <div>
+          <label class="adm-lbl">Uygulama Fiyatı (Üstü Çizili ฿)</label>
+          <input id="niA" type="number" min="1" max="9999" value="209" class="adm-inp" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="niCancelBtn" class="px-4 py-2 rounded-full bg-white/10 text-white text-xs font-bold border-0 cursor-pointer">İptal</button>
+        <button type="button" id="niSaveBtn" class="px-5 py-2 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-extrabold uppercase border-0 cursor-pointer">Ürünü Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= GITHUB YAYINLAMA MODALI ======================= -->
   <div id="ghModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
     <div class="w-full max-w-lg rounded-3xl bg-[#24150E] border border-[#FACC15]/40 p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-xl font-bold uppercase text-[#FACC15]">GitHub Pages'e Herkes İçin Yayınla</h3>
-        <button type="button" id="ghCloseBtn" class="w-8 h-8 rounded-full bg-white/10 text-white border-0 cursor-pointer">&times;</button>
-      </div>
+      <h3 class="font-display text-xl font-bold uppercase text-white">GitHub Pages'e Canlı Yayınla</h3>
       <p class="text-xs text-stone-300 leading-relaxed">
-        Bu tarayıcıda yüklediğin görseller şu an <strong>anında kendi cihazında</strong> aktiftir. GitHub Pages statik bir sunucu olduğu için, yüklediğin yeni resimlerin <strong>diğer telefonlarda da</strong> görünmesi için GitHub Personal Access Token (`repo` yetkili) girerek tek tıkla depoya gönderebilirsin. *(Token asla sunucuya veya koda yazılmaz; yalnız bu sekmede geçici kullanılır).*
+        Yaptığınız görsel ve yazı değişiklikleri <strong>bu tarayıcıda anında aktif oldu</strong>. Diğer telefon ve bilgisayarlarda da görünmesi için GitHub kişisel erişim anahtarınızı (<code>repo / contents:write</code> yetkili Token) girip onaylayın:
       </p>
-      <div>
-        <label class="block text-xs font-bold text-stone-300 mb-1">GitHub Token (`ghp_...` veya `github_pat_...`)</label>
-        <input id="ghTokenInp" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-[#140A07] border border-white/20 text-xs text-white" />
-      </div>
-      <div id="ghStatusMsg" class="hidden px-3 py-2 rounded-xl bg-black/40 text-xs text-stone-200"></div>
+      <input id="ghTokenInp" type="password" placeholder="ghp_... veya github_pat_..." class="adm-inp" />
+      <div id="ghStatusMsg" class="hidden text-xs font-bold text-amber-300"></div>
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" id="ghPushBtn" class="px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-extrabold uppercase border-0 cursor-pointer">Şimdi GitHub'a Gönder</button>
+        <button type="button" id="ghCloseBtn" class="px-4 py-2 rounded-full bg-white/10 text-white text-xs font-bold border-0 cursor-pointer">Kapat</button>
+        <button type="button" id="ghPushBtn" class="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold border-0 cursor-pointer">Şimdi Herkese Yayınla</button>
       </div>
     </div>
   </div>
@@ -162,7 +354,6 @@
     (function () {
       'use strict';
 
-      /* Kriptografik PBKDF2-HMAC-SHA256 (600.000 tur) sabitleri — Düz metin e-posta ve şifre ASLA kodda tutulmaz! */
       const PBKDF2_ITERS = 600000;
       const EMAIL_SALT_HEX = '80c3e2658d346c67792b6a5d101518d9';
       const EMAIL_HASH_HEX = '1b207ded44b178b96e0f1523138ff395f5b86bd7999ae1759fce959eedc04588';
@@ -170,55 +361,146 @@
       const CRED_HASH_HEX  = 'c65099260fc3bc4d9e94abe6e5d8570fb2d576591e0bede30bf6d2046a245698';
       const GH_REPO = 'yasaraydemir/istanbul-express';
 
-      const BUILTIN_SLIDES = [
-        { key: 'builtin_0', num: '01', name: 'Ana 4K Döner Sahnesi (Tombik • Dürüm • Burger)', defaultSrc: '../red_hero_stage_tombik_4k.jpg' },
-        { key: 'builtin_1', num: '02', name: 'Restoran Dış Cephe (Sukhumvit 21)', defaultSrc: '../logos/ie_40m2_dis_cephe_v5.jpg' },
-        { key: 'builtin_2', num: '03', name: '10-Dakika Gel-Al Kampanya Görseli', defaultSrc: '../menu_photos/menu-combo-ikili-durum.jpg' }
+      const DEFAULT_ITEMS = [{"id": "menu-c462bd08", "cat": "wrap", "sort": 1, "en": "Chicken Döner Wrap (120g Meat)", "th": "เคบับไก่แรป (เนื้อไก่ล้วน 120g)", "en_d": "120g weighed fire-carved chicken döner, free house garlic & Creamy Spicy sauces, crispy fries & pickles in warm flat-pressed flatbread.", "th_d": "ชั่งเนื้อไก่ย่างสไลซ์เน้นๆ 120 กรัม ฟรีซอสการ์ลิคและครีมมี่สไปซี่ เฟรนช์ฟรายส์กรอบและแตงกวาดอง ห่อแป้งย่างร้อนๆ", "s": 149, "a": 199, "sold_out": false}, {"id": "menu-durum-kasarli", "cat": "wrap", "sort": 2, "en": "Cheese Chicken Döner Wrap (120g Meat)", "th": "เคบับไก่แรปชีสยืด (เนื้อไก่ล้วน 120g)", "en_d": "120g weighed shaved chicken döner with melted stretchy cheese, free house garlic & Creamy Spicy sauces, crispy fries & pickles in warm flat-pressed flatbread.", "th_d": "ชั่งเนื้อไก่ย่างสไลซ์ร้อนๆ 120 กรัม ชีสยืดเยิ้ม ฟรีซอสการ์ลิคและครีมมี่สไปซี่ เฟรนช์ฟรายส์กรอบและแตงกวาดอง ห่อแป้งย่างกรอบ", "s": 179, "a": 239, "sold_out": false}, {"id": "menu-durum-mega", "cat": "wrap", "sort": 3, "en": "Mega XL Chicken Döner Wrap (170g Meat)", "th": "เคบับไก่แรป เมก้า XL (เนื้อไก่ 170g)", "en_d": "170g XL weighed portion of fire-carved chicken döner, free house sauces, crispy fries & pickles in warm flat-pressed flatbread.", "th_d": "ชั่งเนื้อไก่ย่างสไลซ์จัดเต็มไซส์ XL 170 กรัม ฟรีซอสสูตรร้าน เฟรนช์ฟรายส์กรอบและแตงกวาดอง ห่อแป้งย่างกรอบ", "s": 194, "a": 259, "sold_out": false}, {"id": "menu-tombik-klasik", "cat": "tombik", "sort": 1, "en": "Tombik Chicken Döner (100g Meat)", "th": "แซนด์วิชเคบับไก่ ขนมปังงา (เนื้อไก่ 100g)", "en_d": "Grill-toasted Tombik (round sesame Turkish bread) packed with 100g weighed chicken döner, free house sauces, crisp Iceberg lettuce & pickles.", "th_d": "ขนมปังงาตุรกีย่างกรอบ ไส้ไก่ย่างสไลซ์ชั่งเน้นๆ 100 กรัม ฟรีซอสสูตรร้าน ผักกาดแก้วกรอบและแตงกวาดอง", "s": 129, "a": 169, "sold_out": false}, {"id": "menu-burger-klasik", "cat": "burger", "sort": 1, "en": "Cheese Dönerburger (100g Meat)", "th": "ชีสเคบับเบอร์เกอร์ไก่ (เนื้อไก่ 100g)", "en_d": "Toasted gourmet potato bun stacked with 100g weighed shaved chicken döner, melted aged Cheddar, crisp Iceberg lettuce, free house sauces & pickles.", "th_d": "ขนมปังมันฝรั่งย่าง ไก่ย่างสไลซ์ชั่งเน้นๆ 100 กรัม เชดดาร์ชีสละลาย ผักกาดแก้วกรอบ ฟรีซอสสูตรร้านและแตงกวาดอง", "s": 169, "a": 219, "sold_out": false}, {"id": "menu-doner-box-patates", "cat": "box", "sort": 1, "en": "Chicken Döner & Fries Box (120g Meat)", "th": "เคบับไก่ & เฟรนช์ฟรายส์ บ็อกซ์ (เนื้อไก่ 120g)", "en_d": "Golden crispy fries topped with 120g weighed shaved chicken döner, pickles & 1 free signature dip cup.", "th_d": "เฟรนช์ฟรายส์กรอบ เสิร์ฟคู่ไก่ย่างสไลซ์ชั่งเน้นๆ 120 กรัม แตงกวาดอง พร้อมดิปซอสฟรี 1 ถ้วย", "s": 169, "a": 219, "sold_out": false}, {"id": "menu-1b361c0a", "cat": "box", "sort": 2, "en": "Chicken Döner & Butter Rice Box (120g Meat)", "th": "ข้าวเนยตุรกีหน้าเคบับไก่ บ็อกซ์ (เนื้อไก่ 120g)", "en_d": "Fluffy butter-toasted Turkish pilaf crowned with 120g weighed chicken döner, pickles & 1 free signature dip cup.", "th_d": "ข้าวเนยตุรกีหอมนุ่ม เสิร์ฟคู่ไก่ย่างสไลซ์ชั่งเน้นๆ 120 กรัม แตงกวาดอง พร้อมดิปซอสฟรี 1 ถ้วย", "s": 159, "a": 199, "sold_out": false}, {"id": "menu-gym-protein-box", "cat": "box", "sort": 3, "en": "Pure Protein Döner Box (250g Meat)", "th": "โปรตีนบ็อกซ์ ไก่ย่างล้วน 250g", "en_d": "Pure protein, zero bread or rice: 250g weighed shaved chicken döner (~68g protein), pickles & 2 free signature dip cups.", "th_d": "โปรตีนล้วน ไม่มีแป้ง ไม่มีข้าว: ชั่งเนื้อไก่ย่างสไลซ์ล้วน 250 กรัม แตงกวาดอง พร้อมดิปซอสฟรี 2 ถ้วย", "s": 249, "a": 329, "sold_out": false}, {"id": "menu-kofte-tombik", "cat": "kofte", "sort": 1, "en": "Tombik Sultan Beef Köfte", "th": "แซนด์วิชมีทบอลเนื้อวัวสุลต่าน", "en_d": "Griddle-seared 100% beef Sultan meatballs in toasted Tombik (round sesame Turkish bread) with seared tomato, blistered green chili, crisp Iceberg & tangy Turkish roasted-pepper chili sauce.", "th_d": "มีทบอลเนื้อวัวแท้ 100% ย่างบนกระทะร้อน ในขนมปังงา พร้อมมะเขือเทศย่าง พริกชี้ฟ้าเขียวย่าง ผักกาดแก้ว และซอสพริกแดงตุรกี", "s": 199, "a": 259, "sold_out": true}, {"id": "menu-kofte-pilav-box", "cat": "kofte", "sort": 2, "en": "Sultan Beef Köfte Grill Platter", "th": "ชุดมีทบอลเนื้อวัวสุลต่าน + ข้าวเนย", "en_d": "3-section platter box with griddle-seared 100% beef Sultan meatballs, fluffy Turkish butter pilaf, blistered green chili, seared tomato, crisp red onion, pickles & Turkish roasted-pepper chili dip.", "th_d": "กล่อง 3 ช่อง: มีทบอลเนื้อวัวแท้ 100% ข้าวเนยตุรกี พริกชี้ฟ้าเขียวย่าง มะเขือเทศย่าง หอมแดง แตงกวาดอง และซอสพริกแดงตุรกี", "s": 219, "a": 289, "sold_out": true}, {"id": "menu-kofte-burger", "cat": "kofte", "sort": 3, "en": "Sultan Beef Köfteburger", "th": "สุลต่านชีสเบอร์เกอร์เนื้อวัว", "en_d": "Toasted gourmet potato bun with a wide griddle-seared 100% beef Sultan köfte patty, melted aged Cheddar, seared tomato, blistered green chili & crisp Iceberg.", "th_d": "ขนมปังมันฝรั่งย่าง เนื้อวัวแท้ 100% ย่างแผ่นใหญ่ เชดดาร์ชีสละลาย มะเขือเทศย่าง พริกชี้ฟ้าเขียวย่าง และผักกาดแก้ว", "s": 199, "a": 259, "sold_out": true}, {"id": "menu-kofte-burger-double", "cat": "kofte", "sort": 4, "en": "Double Sultan Beef Köfteburger", "th": "ดับเบิลสุลต่านชีสเบอร์เกอร์เนื้อวัว", "en_d": "Double-stacked wide griddle-seared 100% beef Sultan köfte patties with double melted aged Cheddar, seared tomato, blistered green chili & crisp Iceberg on a toasted gourmet potato bun.", "th_d": "เนื้อวัวแท้ 100% สองชั้น เชดดาร์ชีสสองแผ่น มะเขือเทศย่าง พริกชี้ฟ้าเขียวย่าง และผักกาดแก้ว บนขนมปังมันฝรั่งย่าง", "s": 289, "a": 379, "sold_out": true}, {"id": "menu-ede5b72a", "cat": "combo", "sort": 1, "en": "Chicken Döner Wrap Meal", "th": "ชุดเคบับไก่แรป", "en_d": "Classic Chicken Döner Wrap + golden crispy fries + frothy Ayran or cold soft drink.", "th_d": "เคบับไก่แรป + เฟรนช์ฟรายส์กรอบ + ไอยรันหรือเครื่องดื่มเย็น", "s": 219, "a": 279, "sold_out": false}, {"id": "menu-combo-tombik-klasik", "cat": "combo", "sort": 2, "en": "Tombik Chicken Döner Meal", "th": "ชุดแซนด์วิชเคบับไก่ ขนมปังงา", "en_d": "Classic Sesame Tombik Döner + golden crispy fries + frothy Ayran or cold soft drink.", "th_d": "แซนด์วิชเคบับไก่ขนมปังงา + เฟรนช์ฟรายส์กรอบ + ไอยรันหรือเครื่องดื่มเย็น", "s": 199, "a": 259, "sold_out": false}, {"id": "menu-combo-burger-klasik", "cat": "combo", "sort": 3, "en": "Cheese Dönerburger Meal", "th": "ชุดชีสเคบับเบอร์เกอร์ไก่", "en_d": "Shaved Chicken Cheese Dönerburger + golden crispy fries + frothy Ayran or cold soft drink.", "th_d": "ชีสเคบับเบอร์เกอร์ไก่ + เฟรนช์ฟรายส์กรอบ + ไอยรันหรือเครื่องดื่มเย็น", "s": 239, "a": 309, "sold_out": false}, {"id": "menu-combo-kofte", "cat": "combo", "sort": 4, "en": "Tombik Sultan Beef Köfte Meal", "th": "ชุดแซนด์วิชมีทบอลเนื้อวัวสุลต่าน", "en_d": "100% Beef Sultan Köfte Tombik + golden crispy fries + frothy Ayran or cold soft drink.", "th_d": "แซนด์วิชมีทบอลเนื้อวัวแท้ 100% + เฟรนช์ฟรายส์กรอบ + ไอยรันหรือเครื่องดื่มเย็น", "s": 269, "a": 359, "sold_out": true}, {"id": "menu-combo-kofte-burger", "cat": "combo", "sort": 5, "en": "Sultan Beef Köfteburger Meal", "th": "ชุดสุลต่านชีสเบอร์เกอร์เนื้อวัว", "en_d": "100% Beef Sultan Cheese Köfteburger + golden crispy fries + frothy Ayran or cold soft drink.", "th_d": "สุลต่านชีสเบอร์เกอร์เนื้อวัวแท้ 100% + เฟรนช์ฟรายส์กรอบ + ไอยรันหรือเครื่องดื่มเย็น", "s": 269, "a": 359, "sold_out": true}, {"id": "menu-combo-ikili-durum", "cat": "combo", "sort": 6, "en": "Duo Döner Wrap Meal (For 2)", "th": "ชุดคู่ เคบับไก่แรป (สำหรับ 2 ท่าน)", "en_d": "For Two: 2× Classic Chicken Döner Wraps + 2× crispy fries + 2× cold drinks.", "th_d": "สำหรับ 2 ท่าน: เคบับไก่แรป 2 ชิ้น + เฟรนช์ฟรายส์ 2 กล่อง + เครื่องดื่มเย็น 2 ที่", "s": 399, "a": 529, "sold_out": false}, {"id": "menu-kids-nugget-set", "cat": "kids", "sort": 1, "en": "Kids Crispy Nugget Meal", "th": "ชุดคุณหนู นักเก็ตไก่", "en_d": "Crispy golden chicken nuggets, small fries, mild dip & kids drink.", "th_d": "นักเก็ตไก่กรอบ เฟรนช์ฟรายส์ ดิปซอสรสอ่อน และเครื่องดื่ม (ไม่เผ็ด)", "s": 129, "a": 169, "sold_out": false}, {"id": "menu-kids-pilav-doner", "cat": "kids", "sort": 2, "en": "Kids Döner & Butter Rice Meal", "th": "ชุดคุณหนู ข้าวเนยหน้าไก่เคบับ", "en_d": "Mild shaved chicken döner over fluffy Turkish butter rice + kids drink.", "th_d": "ไก่ย่างสไลซ์รสอ่อนบนข้าวเนยตุรกี พร้อมเครื่องดื่ม (ไม่เผ็ด)", "s": 139, "a": 179, "sold_out": false}, {"id": "menu-patates-yan", "cat": "side", "sort": 1, "en": "Golden Crispy Fries", "th": "เฟรนช์ฟรายส์กรอบ", "en_d": "Golden crispy coated fries cooked fresh to order + 1 free signature dip cup.", "th_d": "เฟรนช์ฟรายส์ทอดสดใหม่ทุกออเดอร์ พร้อมดิปซอสฟรี 1 ถ้วย", "s": 69, "a": 89, "sold_out": false}, {"id": "menu-patates-cheddar", "cat": "side", "sort": 2, "en": "Cheesy Cheddar Fries", "th": "เฟรนช์ฟรายส์เชดดาร์ชีส", "en_d": "Golden crispy fries served with rich, velvety Cheddar cheese sauce.", "th_d": "เฟรนช์ฟรายส์กรอบ เสิร์ฟพร้อมซอสเชดดาร์ชีสเข้มข้น", "s": 89, "a": 119, "sold_out": false}, {"id": "menu-pilav-yan", "cat": "side", "sort": 3, "en": "Turkish Butter Rice", "th": "ข้าวเนยตุรกี", "en_d": "Fluffy, aromatic Turkish white rice pilaf cooked with real butter, served with crisp pickles.", "th_d": "ข้าวขาวหุงเนยแท้สไตล์ตุรกี หอมนุ่ม เสิร์ฟพร้อมแตงกวาดอง", "s": 59, "a": 79, "sold_out": false}, {"id": "menu-nugget-6", "cat": "side", "sort": 4, "en": "Crispy Chicken Nuggets (6 pcs)", "th": "นักเก็ตไก่กรอบ (6 ชิ้น)", "en_d": "6 golden crispy chicken nuggets + 1 free signature dip cup.", "th_d": "นักเก็ตไก่กรอบ 6 ชิ้น พร้อมดิปซอสฟรี 1 ถ้วย", "s": 79, "a": 109, "sold_out": false}, {"id": "menu-sogan-8", "cat": "side", "sort": 5, "en": "Crispy Onion Rings (8 pcs)", "th": "หอมทอดกรอบ (8 ชิ้น)", "en_d": "8 golden crispy battered onion rings + 1 free signature dip cup.", "th_d": "หอมใหญ่ชุบแป้งทอดกรอบ 8 ชิ้น พร้อมดิปซอสฟรี 1 ถ้วย", "s": 79, "a": 109, "sold_out": false}, {"id": "menu-sos-garlic", "cat": "sauce", "sort": 1, "en": "Istanbul Garlic Dip", "th": "ดิปซอสการ์ลิคอิสตันบูล", "en_d": "Signature house-whipped creamy garlic & yogurt dipping sauce (2 oz cup).", "th_d": "ซอสกระเทียมโยเกิร์ตเนื้อครีม สูตรประจำร้าน (ถ้วย 2 ออนซ์)", "s": 25, "a": 35, "sold_out": false}, {"id": "menu-sos-spicy", "cat": "sauce", "sort": 2, "en": "Creamy Spicy Dip", "th": "ดิปซอสครีมมี่สไปซี่", "en_d": "Bold & tangy house-made creamy spicy pepper dipping sauce (2 oz cup).", "th_d": "ซอสพริกเนื้อครีม เผ็ดกลมกล่อม สูตรประจำร้าน (ถ้วย 2 ออนซ์)", "s": 25, "a": 35, "sold_out": false}, {"id": "menu-sos-ranch", "cat": "sauce", "sort": 3, "en": "Fresh Herb Ranch Dip", "th": "ดิปซอสแรนช์สมุนไพร", "en_d": "Refreshing house-made herbed yogurt ranch dipping sauce (2 oz cup).", "th_d": "ซอสแรนช์โยเกิร์ตผสมสมุนไพร สดชื่น สูตรประจำร้าน (ถ้วย 2 ออนซ์)", "s": 25, "a": 35, "sold_out": false}, {"id": "menu-sos-cheese", "cat": "sauce", "sort": 4, "en": "Cheddar Cheese Dip", "th": "ดิปซอสเชดดาร์ชีส", "en_d": "Rich, velvety golden Cheddar cheese dipping sauce (2 oz cup).", "th_d": "ซอสเชดดาร์ชีสเข้มข้น (ถ้วย 2 ออนซ์)", "s": 25, "a": 35, "sold_out": false}, {"id": "menu-sos-sweetchili", "cat": "sauce", "sort": 5, "en": "Thai Sweet Chili Dip", "th": "น้ำจิ้มไก่", "en_d": "Classic sweet & tangy Thai chili dipping sauce (2 oz cup).", "th_d": "น้ำจิ้มไก่รสหวานเผ็ดแบบไทย (ถ้วย 2 ออนซ์)", "s": 25, "a": 35, "sold_out": false}, {"id": "menu-icecek-ayran", "cat": "drink", "sort": 1, "en": "Traditional Ayran (Yogurt Drink)", "th": "ไอยรัน (โยเกิร์ตดริ้งค์ตุรกี)", "en_d": "Traditional chilled, frothy salted yogurt drink from Türkiye — the classic pairing with döner (250 ml).", "th_d": "เครื่องดื่มโยเกิร์ตรสเค็มอ่อนๆ เย็นฟองนุ่มจากตุรกี คู่แท้ของเคบับ (250 มล.)", "s": 39, "a": 49, "sold_out": false}, {"id": "menu-icecek-cola", "cat": "drink", "sort": 2, "en": "Coca-Cola / Coke Zero", "th": "โค้ก / โค้กซีโร่", "en_d": "Ice-cold 325 ml can — Coca-Cola Original or Zero Sugar.", "th_d": "กระป๋องเย็นจัด 325 มล. — โค้กออริจินัลหรือโค้กซีโร่", "s": 39, "a": 49, "sold_out": false}, {"id": "menu-icecek-fanta", "cat": "drink", "sort": 3, "en": "Fanta Orange", "th": "แฟนต้าน้ำส้ม", "en_d": "Ice-cold Fanta Orange (325 ml can).", "th_d": "แฟนต้าน้ำส้มเย็นจัด (กระป๋อง 325 มล.)", "s": 39, "a": 49, "sold_out": false}, {"id": "menu-icecek-sprite", "cat": "drink", "sort": 4, "en": "Schweppes Manao Lime / Sprite", "th": "ชเวปส์ มะนาวโซดา / สไปรท์", "en_d": "Ice-cold Schweppes Manao Lime Soda or classic Sprite (330 ml can).", "th_d": "ชเวปส์มะนาวโซดาหรือสไปรท์ เย็นจัด (กระป๋อง 330 มล.)", "s": 39, "a": 49, "sold_out": false}, {"id": "menu-icecek-lipton", "cat": "drink", "sort": 5, "en": "Lipton Lemon Iced Tea", "th": "ลิปตัน ไอซ์ที เลมอน", "en_d": "Refreshing chilled Lipton Lemon Iced Tea (320 ml can).", "th_d": "ชาเลมอนลิปตันเย็นชื่นใจ (กระป๋อง 320 มล.)", "s": 39, "a": 49, "sold_out": false}, {"id": "menu-icecek-yesilcay", "cat": "drink", "sort": 6, "en": "Unsweetened Cold Green Tea", "th": "ชาเขียวเย็น ไม่มีน้ำตาล", "en_d": "Zero-sugar, zero-calorie chilled unsweetened green tea.", "th_d": "ชาเขียวเย็นไม่มีน้ำตาล 0 แคลอรี่", "s": 39, "a": 49, "sold_out": false}, {"id": "menu-icecek-su", "cat": "drink", "sort": 7, "en": "Drinking Water / Singha Soda", "th": "น้ำดื่ม / โซดาสิงห์", "en_d": "Chilled bottled drinking water or Singha soda water.", "th_d": "น้ำดื่มบรรจุขวดเย็นๆ หรือโซดาสิงห์", "s": 20, "a": 25, "sold_out": false}];
+      const DEFAULT_SECTIONS = [{"id": "wrap", "label": "Döner Wraps", "th": "เคบับแรป", "badge": "SIGNATURE SPIT-ROASTED CHICKEN", "badge_th": "ไก่ย่างจากแท่งหมุน เมนูซิกเนเจอร์", "sub": "Generous fire-carved whole chicken cuts, house garlic sauce, crispy fries & pickles in warm flat-pressed lavash.", "sub_th": "ไก่ชิ้นเต็มย่างไฟสไลซ์สด ซอสการ์ลิคสูตรร้าน เฟรนช์ฟรายส์กรอบและแตงกวาดอง ห่อแป้งย่างร้อนๆ"}, {"id": "tombik", "label": "Sesame Tombik Sandwiches", "th": "แซนด์วิชขนมปังงา (ทอมบิก)", "badge": "TOASTED TURKISH SESAME BREAD", "badge_th": "ขนมปังตุรกีย่างกรอบ", "sub": "Crisp sesame & nigella-seed Tombik bread packed with shaved chicken döner, crisp Iceberg & pickles.", "sub_th": "ขนมปังงาตุรกีกรอบนอกนุ่มใน ไส้ไก่ย่างสไลซ์ ผักกาดแก้วกรอบและแตงกวาดอง"}, {"id": "burger", "label": "Cheese Dönerburgers", "th": "ชีสเคบับเบอร์เกอร์", "badge": "GOURMET POTATO BUN", "badge_th": "ขนมปังมันฝรั่งเนื้อนุ่ม", "sub": "Soft toasted gourmet potato bun stacked with shaved chicken döner, melted aged Cheddar & crisp Iceberg.", "sub_th": "ขนมปังมันฝรั่งย่าง ไก่ย่างสไลซ์ เชดดาร์ชีสละลาย และผักกาดแก้วกรอบ"}, {"id": "box", "label": "Döner & Rice Boxes", "th": "เคบับบ็อกซ์ & ข้าว", "badge": "HEARTY BOWLS & LOW-CARB", "badge_th": "อิ่มเต็มกล่อง & โลว์คาร์บ", "sub": "Caramelized chicken döner served over real-butter Turkish pilaf, golden crispy fries, or pure protein.", "sub_th": "ไก่ย่างสไลซ์เสิร์ฟบนข้าวเนยตุรกี เฟรนช์ฟรายส์กรอบ หรือโปรตีนล้วน"}, {"id": "kofte", "label": "Sultan Beef Köfte", "th": "มีทบอลเนื้อวัวสุลต่าน", "badge": "100% PURE GRIDDLE-SEARED BEEF • ZERO CHICKEN", "badge_th": "เนื้อวัวแท้ 100% ย่างบนกระทะร้อน • ไม่มีไก่", "sub": "Traditional handcrafted 100% beef meatballs seared to order — served in Sesame Tombik, 3-Section Platter, or Gourmet Burger.", "sub_th": "มีทบอลเนื้อวัวแท้ 100% ปั้นมือ ย่างสดทุกออเดอร์ — เสิร์ฟในขนมปังงา ชุดกล่อง 3 ช่อง หรือเบอร์เกอร์"}, {"id": "combo", "label": "Value Combo Meals", "th": "ชุดคอมโบสุดคุ้ม", "badge": "BEST VALUE • COMPLETE MEALS", "badge_th": "คุ้มที่สุด • ครบทั้งมื้อ", "sub": "Save vs. delivery apps: every meal includes golden crispy fries & frothy Ayran or cold soft drink.", "sub_th": "ประหยัดกว่าสั่งผ่านแอป: ทุกชุดมีเฟรนช์ฟรายส์กรอบ และไอยรันหรือเครื่องดื่มเย็น"}, {"id": "kids", "label": "Kids Meals", "th": "ชุดคุณหนู", "badge": "MILD • ZERO SPICE", "badge_th": "รสอ่อน • ไม่เผ็ด", "sub": "Kid-friendly mild portions with zero chili or raw garlic — cold drink included.", "sub_th": "ปริมาณพอดีสำหรับเด็ก ไม่ใส่พริก ไม่ใส่กระเทียมสด — รวมเครื่องดื่มเย็น"}, {"id": "side", "label": "Crispy Sides", "th": "ของทานเล่นกรอบๆ", "badge": "COOKED FRESH TO ORDER", "badge_th": "ทอดสดใหม่ทุกออเดอร์", "sub": "Golden coated fries, real-butter Turkish rice, crispy chicken nuggets & battered onion rings.", "sub_th": "เฟรนช์ฟรายส์กรอบ ข้าวเนยตุรกี นักเก็ตไก่กรอบ และหอมทอดกรอบ"}, {"id": "sauce", "label": "Signature Dips", "th": "ดิปซอสประจำร้าน", "badge": "WHIPPED DAILY IN-HOUSE", "badge_th": "ทำสดใหม่ทุกวันในร้าน", "sub": "Creamy Istanbul Garlic, Fresh Herb Ranch, Creamy Spicy, Cheddar Cheese & Thai Sweet Chili (2 oz cups).", "sub_th": "การ์ลิคอิสตันบูล แรนช์สมุนไพร ครีมมี่สไปซี่ เชดดาร์ชีส และน้ำจิ้มไก่ (ถ้วย 2 ออนซ์)"}, {"id": "drink", "label": "Ayran & Cold Drinks", "th": "ไอยรัน & เครื่องดื่มเย็น", "badge": "CHILLED & REFRESHING", "badge_th": "เย็นชื่นใจ", "sub": "Traditional frothy salted yogurt Ayran from Türkiye & ice-cold cans.", "sub_th": "ไอยรัน โยเกิร์ตดริ้งค์ฟองนุ่มจากตุรกี และเครื่องดื่มกระป๋องเย็นจัด"}];
+
+      const DEFAULT_CONFIG = {
+        lineId: '@istanbulexpress',
+        googlePlaceId: '',
+        phone: '',
+        hoursOpen: '11:30',
+        hoursClose: '23:00',
+        address: 'Asok Montri Rd (Sukhumvit 21), Khlong Toei Nuea, Watthana, Bangkok 10110',
+        addressTh: 'ถนนอโศกมนตรี (สุขุมวิท 21) แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110',
+        transit: 'BTS Asok (Exit 3) & MRT Sukhumvit (Exit 1) — 3 mins walk',
+        transitTh: 'BTS อโศก (ทางออก 3) & MRT สุขุมวิท (ทางออก 1) — เดิน 3 นาที',
+        areaBadge: 'BANGKOK • SUKHUMVIT 21',
+        areaBadgeTh: 'กรุงเทพฯ • สุขุมวิท 21',
+        mapsQuery: 'Asok Montri Road Sukhumvit 21 Bangkok',
+        pickupMin: 139,
+        giftValue: 25
+      };
+
+      const DEFAULT_TEXTS = {
+        s0_h1_white_en: 'AUTHENTIC DÖNER', s0_h1_white_th: 'เคบับต้นตำรับ',
+        s0_h1_gold_en: 'FROM TÜRKİYE', s0_h1_gold_th: 'จากตุรกี',
+        s0_sub_left_en: 'Fire-Carved Chicken Döner', s0_sub_left_th: 'เคบับไก่ย่างไฟ สไลซ์สดจากแท่ง',
+        s0_sub_mid_en: 'Stone-Oven Turkish Tombik', s0_sub_mid_th: 'ขนมปังทอมบิกเตาหินตุรกี',
+        s0_sub_right_en: 'Fresh Daily House Sauces', s0_sub_right_th: 'ซอสสูตรร้านทำสดทุกวัน',
+        s0_zero_badge_en: '0% Service Charge • Store Prices Direct', s0_zero_badge_th: 'ไม่มีค่าบริการ 0% • ราคาหน้าร้านโดยตรง',
+        halal_badge_en: '100% HALAL CHICKEN • NO PORK • NO ALCOHOL', halal_badge_th: 'ไก่ฮาลาล 100% • ไม่มีหมู • ไม่มีแอลกอฮอล์',
+        s0_w0_en: 'MIN. 100G GRILLED MEAT', s0_w1_en: 'MIN. 120G GRILLED MEAT', s0_w2_en: 'MIN. 100G GRILLED MEAT',
+        s0_pill0_en: 'TOMBIK CHICKEN DÖNER', s0_pill0_th: 'แซนด์วิชทอมบิกไก่เคบับ',
+        s0_pill0_sub_en: 'Min. 100g Weighed Chicken • Toasted Sesame Bread', s0_pill0_sub_th: 'ชั่งเนื้อไก่ขั้นต่ำ 100g • ขนมปังงาตุรกีย่างกรอบ',
+        s0_pill1_en: 'CHICKEN DÖNER WRAP', s0_pill1_th: 'เคบับไก่แรป',
+        s0_pill1_sub_en: 'Min. 120g Weighed Meat • Classic, Cheese & Mega XL', s0_pill1_sub_th: 'ชั่งเนื้อขั้นต่ำ 120g • ต้นตำรับ ชีสยืด & เมก้า XL',
+        s0_pill2_en: 'CHEESE DÖNERBURGER', s0_pill2_th: 'ชีสเคบับเบอร์เกอร์',
+        s0_pill2_sub_en: 'Min. 100g Weighed Chicken • Potato Bun & Cheddar', s0_pill2_sub_th: 'ชั่งเนื้อไก่ขั้นต่ำ 100g • ขนมปังมันฝรั่ง & เชดดาร์ชีส',
+
+        s1_title_en: '3 MINUTES FROM BTS ASOK & MRT SUKHUMVIT', s1_title_th: 'เดินเพียง 3 นาทีจาก BTS อโศก และ MRT สุขุมวิท',
+        s1_desc_en: '', s1_desc_th: '',
+        s1_btn1_en: 'Get Directions', s1_btn1_th: 'ดูเส้นทาง',
+        s1_btn2_en: 'View Menu', s1_btn2_th: 'ดูเมนู',
+
+        s2_badge_en: '10-MIN PICKUP PERK', s2_badge_th: 'สิทธิพิเศษสั่งรับเอง 10 นาที',
+        s2_title_en: 'SKIP THE LINE, PAY STORE PRICES + FREE SIGNATURE DIP!', s2_title_th: 'ไม่ต้องรอคิว ราคาหน้าร้าน + ฟรีดิปซอสประจำร้าน!',
+        s2_desc_en: '', s2_desc_th: '',
+        s2_btn1_en: 'Start Pickup Order', s2_btn1_th: 'เริ่มสั่งรับที่ร้าน',
+        s2_btn2_en: 'See Combo Meals', s2_btn2_th: 'ดูชุดคอมโบสุดคุ้ม',
+
+        strip_custom_en: '', strip_custom_th: '',
+        strip_btn_en: 'Order Pickup →', strip_btn_th: 'สั่งรับที่ร้าน →',
+
+        sig_kicker_en: 'MADE FRESH TO ORDER', sig_kicker_th: 'ปรุงสดใหม่ทุกออเดอร์',
+        sig_title_en: 'OUR SIGNATURES', sig_title_th: 'เมนูซิกเนเจอร์ของเรา',
+        bento_combo_badge_en: 'Best Value Direct • Complete Meals', bento_combo_badge_th: 'คุ้มที่สุดเมื่อสั่งตรง • ครบทั้งมื้อ',
+        bento_combo_title_en: 'VALUE COMBO MEALS', bento_combo_title_th: 'ชุดคอมโบสุดคุ้ม',
+        bento_combo_desc_en: 'Complete meals served with golden crispy fries & cold Ayran or soda.', bento_combo_desc_th: 'อิ่มครบชุด เสิร์ฟพร้อมเฟรนช์ฟรายส์กรอบ และไอยรันหรือน้ำอัดลมเย็นๆ',
+        bento_kofte_badge_en: '100% Pure Griddle-Seared Beef', bento_kofte_badge_th: 'เนื้อวัวแท้ 100% ย่างบนกระทะร้อน',
+        bento_kofte_title_en: 'SULTAN BEEF KÖFTE', bento_kofte_title_th: 'มีทบอลเนื้อวัวสุลต่าน',
+        bento_kofte_desc_en: 'Handcrafted 100% beef meatballs — Sesame Tombik, 3-Section Grill Platter & Gourmet Köfteburger.', bento_kofte_desc_th: 'มีทบอลเนื้อวัวแท้ 100% ปั้นมือ — ขนมปังงาทอมบิก ชุดย่าง 3 ช่อง และเบอร์เกอร์เนื้อ',
+        bento_wrap_title_en: 'DÖNER WRAPS', bento_wrap_title_th: 'เคบับแรป',
+        bento_tombik_title_en: 'SESAME TOMBIK', bento_tombik_title_th: 'ขนมปังงาทอมบิก',
+        bento_burger_title_en: 'DÖNERBURGERS', bento_burger_title_th: 'เคบับเบอร์เกอร์',
+        bento_box_title_en: 'DÖNER & RICE BOXES', bento_box_title_th: 'เคบับบ็อกซ์ & ข้าว',
+        bento_side_title_en: 'CRISPY SIDES', bento_side_title_th: 'ของทานเล่นกรอบๆ',
+        bento_drink_title_en: 'AYRAN & DRINKS', bento_drink_title_th: 'ไอยรัน & เครื่องดื่ม',
+
+        story_img_kicker_en: 'THE ORIGIN OF DÖNER', story_img_kicker_th: 'ต้นกำเนิดเคบับ',
+        story_img_caption_en: 'DÖNER (TURKISH) = "ROTATING / TURNING"', story_img_caption_th: 'DÖNER (ภาษาตุรกี) = "การหมุนย่าง"',
+        story_badge_en: 'ORIGIN OF DÖNER • BORN IN 19TH-CENTURY OTTOMAN TÜRKİYE', story_badge_th: 'ต้นกำเนิดเคบับ • กำเนิดในตุรกียุคออตโตมัน ศตวรรษที่ 19',
+        story_title_en: 'WE TRUST OUR ROAST — SO WE PACK THE MEAT, NEVER STUFF WITH SALAD.', story_title_th: 'เรามั่นใจในเนื้อย่างของเรา — จึงอัดเนื้อแน่นเต็มคำ ไม่ยัดผักเพื่อให้ดูเยอะ',
+        story_p1_en: 'Long before modern street wraps existed, master chefs in 19th-century Ottoman Türkiye stood the roasting spit upright and named it Döner Kebap — Döner literally meaning "rotating" or "that which turns" in Turkish. Roasting vertically lets natural juices baste downward across every thin-carved slice, an iconic culinary invention from Türkiye that later inspired both shawarma and gyros.',
+        story_p1_th: 'นานก่อนจะมีแรปสตรีทฟู้ดยุคใหม่ พ่อครัวชั้นครูในตุรกียุคออตโตมัน ศตวรรษที่ 19 ได้ตั้งเหล็กเสียบเนื้อย่างขึ้นในแนวตั้ง และเรียกมันว่า Döner Kebap — คำว่า Döner ในภาษาตุรกีแปลว่า "หมุน" การย่างแนวตั้งทำให้น้ำจากเนื้อไหลเคลือบทุกชิ้นที่สไลซ์บางๆ นี่คือสิ่งประดิษฐ์ทางอาหารอันเป็นเอกลักษณ์จากตุรกี ซึ่งต่อมาเป็นแรงบันดาลใจให้ทั้งชาวาร์มาและกีรอส',
+        story_p2_en: 'Too many kebab stalls bury a few scraps of meat under mountains of cheap shredded salad just to make the bread look full. At Istanbul Express, we trust our meat — so meat leads every bite. We pack generous fire-carved whole chicken cuts (never minced paste), finished with crisp Iceberg lettuce, tangy pickles, and fresh daily house sauces strictly for crunch and balance — never to pad the roll.',
+        story_p2_th: 'ร้านเคบับหลายแห่งใส่เนื้อเพียงเล็กน้อย แล้วกลบด้วยผักซอยกองโตเพื่อให้ดูเต็มคำ ที่ Istanbul Express เรามั่นใจในเนื้อของเรา — เนื้อจึงนำทุกคำ เราใส่ไก่ชิ้นเต็มย่างไฟสไลซ์สด (ไม่ใช่เนื้อบดอัดแท่ง) เสริมด้วยผักกาดแก้วกรอบ แตงกวาดองเปรี้ยว และซอสทำสดทุกวัน เพื่อความกรอบและความสมดุลเท่านั้น — ไม่ใช่เพื่อให้ดูเยอะ',
+        story_stat1_h: 'TÜRKİYE', story_stat1_p_en: '19th-century birthplace of the vertical spit', story_stat1_p_th: 'ต้นกำเนิดเตาย่างแนวตั้งตั้งแต่ศตวรรษที่ 19',
+        story_stat2_h: 'MEAT-FIRST', story_stat2_p_en: 'Generous roast — crisp greens for balance, not filler', story_stat2_p_th: 'เนื้อแน่นเต็มคำ ผักกรอบเพื่อความสมดุล ไม่ใช่ตัวแถม',
+        story_stat3_h: 'HALAL CHICKEN', story_stat3_p_en: 'CICOT-certified suppliers • No pork, no alcohol', story_stat3_p_th: 'ไก่ฮาลาลรับรอง CICOT • ไม่มีหมู ไม่มีแอลกอฮอล์',
+
+        line_card_title_en: 'ORDER AHEAD & GET A FREE SIGNATURE DIP', line_card_title_th: 'สั่งล่วงหน้า รับฟรีดิปซอสประจำร้าน 1 ถ้วย',
+        line_card_desc_en: '', line_card_desc_th: '',
+        rev_card_title_en: 'ENJOYED YOUR MEAL? RATE US ON GOOGLE', rev_card_title_th: 'ถูกใจมื้อนี้ไหม? รีวิวให้เราบน GOOGLE',
+        rev_card_desc_en: 'Your honest review helps fellow food lovers in Bangkok discover authentic, meat-packed Döner from Türkiye.', rev_card_desc_th: 'รีวิวจากใจของคุณช่วยให้คนรักอาหารในกรุงเทพฯ ได้รู้จักเคบับต้นตำรับเนื้อแน่นจากตุรกี',
+        menu_hdr_title_en: 'MENU & PICKUP', menu_hdr_title_th: 'เมนู & สั่งรับที่ร้าน',
+        menu_hdr_sub_en: '120g Weighed Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.', menu_hdr_sub_th: 'แรปชั่งเนื้อเน้นๆ 120g • ราคาสุทธิ ไม่มีค่าบริการ • พร้อมรับร้อนๆ ใน 10 นาที',
+        allergy_note_en: 'Allergy info: our kitchen handles wheat (gluten), egg, milk and sesame. Please tell our team about any allergy before you order.',
+        allergy_note_th: 'ข้อมูลสำหรับผู้แพ้อาหาร: ครัวของเรามีการใช้แป้งสาลี (กลูเตน) ไข่ นม และงา กรุณาแจ้งพนักงานก่อนสั่งหากท่านแพ้อาหารชนิดใด',
+        footer_title_en: 'LOCATION & HOURS', footer_title_th: 'ที่ตั้งร้าน & เวลาเปิด-ปิด'
+      };
+
+      const BENTO_SLOTS = [
+        { key: 'bento_combo', label: 'Büyük Kart 1: Value Combo Meals', defaultSrc: '../menu_photos/menu-combo-ikili-durum.jpg', w: 1920, h: 1200, ratio: '16:10', titleKey: 'bento_combo_title', descKey: 'bento_combo_desc', badgeKey: 'bento_combo_badge' },
+        { key: 'bento_kofte', label: 'Büyük Kart 2: Sultan Beef Köfte', defaultSrc: '../menu_photos/menu-kofte-pilav-box.jpg', w: 1920, h: 1200, ratio: '16:10', titleKey: 'bento_kofte_title', descKey: 'bento_kofte_desc', badgeKey: 'bento_kofte_badge' },
+        { key: 'bento_wrap', label: 'Kategori 1: Döner Wraps', defaultSrc: '../menu_photos/menu-durum-kasarli.jpg', w: 1600, h: 1200, ratio: '4:3', titleKey: 'bento_wrap_title' },
+        { key: 'bento_tombik', label: 'Kategori 2: Sesame Tombik', defaultSrc: '../menu_photos/menu-tombik-klasik.jpg', w: 1600, h: 1200, ratio: '4:3', titleKey: 'bento_tombik_title' },
+        { key: 'bento_burger', label: 'Kategori 3: Dönerburgers', defaultSrc: '../menu_photos/menu-burger-klasik.jpg', w: 1600, h: 1200, ratio: '4:3', titleKey: 'bento_burger_title' },
+        { key: 'bento_box', label: 'Kategori 4: Döner & Rice Boxes', defaultSrc: '../menu_photos/menu-1b361c0a.jpg', w: 1600, h: 1200, ratio: '4:3', titleKey: 'bento_box_title' },
+        { key: 'bento_side', label: 'Kategori 5: Crispy Sides', defaultSrc: '../menu_photos/menu-patates-cheddar.jpg', w: 1600, h: 1200, ratio: '4:3', titleKey: 'bento_side_title' },
+        { key: 'bento_drink', label: 'Kategori 6: Ayran & Drinks', defaultSrc: '../menu_photos/menu-icecek-ayran.jpg', w: 1600, h: 1200, ratio: '4:3', titleKey: 'bento_drink_title' }
       ];
 
-      const MENU_CATALOG = [
-        ['menu-c462bd08', 'Chicken Döner Wrap (120g)'],
-        ['menu-durum-kasarli', 'Cheese Chicken Döner Wrap'],
-        ['menu-durum-mega', 'Mega XL Chicken Döner Wrap (170g)'],
-        ['menu-tombik-klasik', 'Tombik Chicken Döner (100g)'],
-        ['menu-burger-klasik', 'Cheese Dönerburger (100g)'],
-        ['menu-1b361c0a', 'Chicken Döner & Butter Rice Box'],
-        ['menu-doner-box-patates', 'Chicken Döner & Fries Box'],
-        ['menu-gym-protein-box', 'Pure Protein Döner Box (250g)'],
-        ['menu-ede5b72a', 'Chicken Döner Wrap Meal'],
-        ['menu-combo-tombik-klasik', 'Tombik Chicken Döner Meal'],
-        ['menu-combo-burger-klasik', 'Cheese Dönerburger Meal'],
-        ['menu-combo-ikili-durum', 'Duo Döner Wrap Meal (For 2)'],
-        ['menu-kids-nugget-set', 'Kids Crispy Nugget Meal'],
-        ['menu-kids-pilav-doner', 'Kids Döner & Butter Rice Meal'],
-        ['menu-patates-yan', 'Golden Crispy Fries'],
-        ['menu-patates-cheddar', 'Cheesy Cheddar Fries'],
-        ['menu-pilav-yan', 'Turkish Butter Rice'],
-        ['menu-nugget-6', 'Crispy Chicken Nuggets (6 pcs)'],
-        ['menu-sogan-8', 'Crispy Onion Rings (8 pcs)'],
-        ['menu-sos-garlic', 'Istanbul Garlic Dip'],
-        ['menu-sos-spicy', 'Creamy Spicy Dip'],
-        ['menu-sos-ranch', 'Fresh Herb Ranch Dip'],
-        ['menu-sos-cheese', 'Cheddar Cheese Dip'],
-        ['menu-sos-sweetchili', 'Thai Sweet Chili Dip'],
-        ['menu-icecek-ayran', 'Traditional Ayran (250 ml)'],
-        ['menu-icecek-cola', 'Coca-Cola / Coke Zero'],
-        ['menu-icecek-fanta', 'Fanta Orange'],
-        ['menu-icecek-sprite', 'Schweppes Manao / Sprite'],
-        ['menu-icecek-lipton', 'Lipton Lemon Iced Tea'],
-        ['menu-icecek-yesilcay', 'Unsweetened Green Tea'],
-        ['menu-icecek-su', 'Drinking Water / Singha Soda']
+      const LOGO_SLOTS = [
+        { key: 'logo_navbar', label: 'Üst Menü Logosu (Navbar)', defaultSrc: '../logos/istanbul_express_navbar_1000.png', w: 1000, h: 280, ratio: 'Şeffaf PNG', alpha: true },
+        { key: 'logo_banner', label: 'Geniş Tek Satır Tabela Banner', defaultSrc: '../logos/istanbul_express_tek_satir_2000.png', w: 2000, h: 320, ratio: 'Şeffaf PNG', alpha: true },
+        { key: 'logo_wide', label: 'Mobil & Alt Bilgi Uzun Logo', defaultSrc: '../logos/istanbul_express_uzun_1000.png', w: 1000, h: 420, ratio: 'Şeffaf PNG', alpha: true },
+        { key: 'logo_icon', label: 'Kare İkon & Sepet Logosu', defaultSrc: '../logos/istanbul_express_ikon_500.png', w: 500, h: 500, ratio: '1:1 Şeffaf PNG', alpha: true }
       ];
 
       let serverMode = false;
       let csrfToken = '';
-      let failCount = 0;
       let lockedUntil = 0;
-      let state = { slides: [], menu_overrides: {} };
-      let pendingBlobs = {}; // local filename -> dataURL for optional GitHub push
+      let state = emptyState();
+
+      function emptyState() {
+        return {
+          slides: [],
+          menu_overrides: {},
+          slide_flags: {},
+          text_overrides: {},
+          config_overrides: {},
+          menu_item_overrides: {},
+          custom_menu_items: [],
+          section_overrides: {}
+        };
+      }
+
+      function normalizeState(raw) {
+        const base = emptyState();
+        if (!raw || typeof raw !== 'object') return base;
+        if (Array.isArray(raw.slides)) base.slides = raw.slides;
+        if (raw.menu_overrides && typeof raw.menu_overrides === 'object') base.menu_overrides = raw.menu_overrides;
+        if (raw.slide_flags && typeof raw.slide_flags === 'object') base.slide_flags = raw.slide_flags;
+        if (raw.text_overrides && typeof raw.text_overrides === 'object') base.text_overrides = raw.text_overrides;
+        if (raw.config_overrides && typeof raw.config_overrides === 'object') base.config_overrides = raw.config_overrides;
+        if (raw.menu_item_overrides && typeof raw.menu_item_overrides === 'object') base.menu_item_overrides = raw.menu_item_overrides;
+        if (Array.isArray(raw.custom_menu_items)) base.custom_menu_items = raw.custom_menu_items;
+        if (raw.section_overrides && typeof raw.section_overrides === 'object') base.section_overrides = raw.section_overrides;
+        return base;
+      }
 
       function esc(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       function toast(msg, isErr) {
@@ -229,12 +511,26 @@
         el._t = setTimeout(() => el.classList.add('hidden'), 3200);
       }
 
+      function txtVal(key) {
+        return Object.prototype.hasOwnProperty.call(state.text_overrides, key) ? state.text_overrides[key] : (DEFAULT_TEXTS[key] || '');
+      }
+      function setTxtVal(key, val) {
+        const v = String(val || '').trim();
+        const def = String(DEFAULT_TEXTS[key] || '').trim();
+        if (!v || v === def) delete state.text_overrides[key];
+        else state.text_overrides[key] = v;
+      }
+
+      function cfgVal(key) {
+        return Object.prototype.hasOwnProperty.call(state.config_overrides, key) ? state.config_overrides[key] : DEFAULT_CONFIG[key];
+      }
+
+      /* ---------- Kriptografi & IndexedDB ---------- */
       function hexToBytes(hex) {
         const arr = new Uint8Array(hex.length / 2);
         for (let i = 0; i < arr.length; i++) arr[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
         return arr;
       }
-
       function constantTimeEqualHex(aBytes, bHex) {
         const bBytes = hexToBytes(bHex);
         if (aBytes.length !== bBytes.length) return false;
@@ -242,7 +538,6 @@
         for (let i = 0; i < aBytes.length; i++) diff |= (aBytes[i] ^ bBytes[i]);
         return diff === 0;
       }
-
       async function pbkdf2Bytes(str, saltHex) {
         const enc = new TextEncoder();
         const key = await crypto.subtle.importKey('raw', enc.encode(str), { name: 'PBKDF2' }, false, ['deriveBits']);
@@ -250,7 +545,6 @@
         return new Uint8Array(bits);
       }
 
-      /* ---------- IndexedDB (Aynı tarayıcıda /istanbul-express/ ile ortak anlık depolama) ---------- */
       function openIdb() {
         return new Promise((resolve, reject) => {
           const req = indexedDB.open('ie_custom_media_db', 1);
@@ -262,7 +556,6 @@
           req.onerror = () => reject(req.error);
         });
       }
-
       async function idbGet(key) {
         try {
           const db = await openIdb();
@@ -274,7 +567,6 @@
           });
         } catch (_e) { return null; }
       }
-
       async function idbSet(key, val) {
         try {
           const db = await openIdb();
@@ -287,67 +579,261 @@
         } catch (_e) { /* ignore */ }
       }
 
-      /* ---------- Görseli Tarayıcıda EXIF'ten Arındırıp Temiz Yüksek Çözünürlüklü JPEG Yap ---------- */
-      function sanitizeAndOptimizeImage(file, maxDim) {
-        return new Promise((resolve, reject) => {
-          if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
-            return reject(new Error('Yalnızca JPG, PNG veya WebP görsel yüklenebilir.'));
-          }
-          if (file.size > 18 * 1024 * 1024) {
-            return reject(new Error('Görsel boyutu 18 MB sınırını aşıyor.'));
-          }
-          const url = URL.createObjectURL(file);
-          const im = new Image();
-          im.onload = () => {
-            URL.revokeObjectURL(url);
-            let w = im.naturalWidth, h = im.naturalHeight;
-            if (w < 32 || h < 32) return reject(new Error('Görsel çok küçük.'));
-            const lim = maxDim || 2560;
-            if (w > lim || h > lim) {
-              const r = Math.min(lim / w, lim / h);
-              w = Math.round(w * r);
-              h = Math.round(h * r);
-            }
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
-            const ctx = c.getContext('2d');
-            ctx.fillStyle = '#24150E';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(im, 0, 0, w, h);
-            resolve(c.toDataURL('image/jpeg', 0.91));
-          };
-          im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Geçersiz görsel dosyası.')); };
-          im.src = url;
-        });
-      }
-
       function resolvePreviewSrc(src) {
         if (!src) return '';
         if (src.startsWith('data:image/') || src.startsWith('https://') || src.startsWith('../')) return src;
         return '../' + src.replace(/^\/+/, '');
       }
 
+      /* ========================================================================= */
+      /* AKILLI GÖRSEL BOYUTLANDIRMA & OTOMATİK UYDURMA MOTORU (Sündürme Sıfır!)     */
+      /* ========================================================================= */
+      function loadImageFromFile(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+            return reject(new Error('Yalnızca JPG, PNG veya WebP görsel seçebilirsiniz.'));
+          }
+          if (file.size > 22 * 1024 * 1024) {
+            return reject(new Error('Görsel 22 MB sınırını aşıyor.'));
+          }
+          const url = URL.createObjectURL(file);
+          const im = new Image();
+          im.onload = () => { URL.revokeObjectURL(url); resolve(im); };
+          im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Görsel okunamadı.')); };
+          im.src = url;
+        });
+      }
+
+      /* Çok kademeli (step-down) keskin yeniden örnekleme ile tam hedef piksele (targetW x targetH) çizim */
+      function renderSmartFittedCanvas(outCanvas, im, targetW, targetH, opts) {
+        const mode = (opts && opts.mode) || 'cover';
+        const zoom = Math.max(1, Number(opts && opts.zoom) || 1);
+        const panX = Number(opts && opts.panX) || 0; // -1 .. +1
+        const panY = Number(opts && opts.panY) || 0; // -1 .. +1
+        const keepAlpha = Boolean(opts && opts.alpha);
+
+        outCanvas.width = targetW;
+        outCanvas.height = targetH;
+        const ctx = outCanvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.clearRect(0, 0, targetW, targetH);
+
+        if (!keepAlpha) {
+          ctx.fillStyle = '#24150E';
+          ctx.fillRect(0, 0, targetW, targetH);
+        }
+
+        const sw = im.naturalWidth || im.width;
+        const sh = im.naturalHeight || im.height;
+
+        if (mode === 'blur' && !keepAlpha) {
+          /* Arka plana kendi renklerinden yumuşak koyu stüdyo bulanıklığı döşe */
+          const bgScale = Math.max(targetW / sw, targetH / sh) * 1.12;
+          const bw = sw * bgScale, bh = sh * bgScale;
+          ctx.save();
+          ctx.filter = 'blur(34px) brightness(0.52) saturate(1.15)';
+          ctx.drawImage(im, (targetW - bw) / 2, (targetH - bh) / 2, bw, bh);
+          ctx.restore();
+        }
+
+        if (mode === 'blur' || mode === 'pad' || keepAlpha) {
+          const fitScale = Math.min(targetW / sw, targetH / sh) * zoom;
+          const dw = Math.round(sw * fitScale);
+          const dh = Math.round(sh * fitScale);
+          const dx = Math.round((targetW - dw) / 2 + panX * targetW * 0.35);
+          const dy = Math.round((targetH - dh) / 2 + panY * targetH * 0.35);
+          ctx.drawImage(im, dx, dy, dw, dh);
+        } else {
+          /* Cover: Tam Doldur + Sürükle + Yakınlaştır (Asla sündürmez!) */
+          const coverScale = Math.max(targetW / sw, targetH / sh) * zoom;
+          const dw = sw * coverScale;
+          const dh = sh * coverScale;
+          const maxShiftX = Math.max(0, (dw - targetW) / 2);
+          const maxShiftY = Math.max(0, (dh - targetH) / 2);
+          const dx = (targetW - dw) / 2 + panX * maxShiftX;
+          const dy = (targetH - dh) / 2 + panY * maxShiftY;
+          ctx.drawImage(im, dx, dy, dw, dh);
+        }
+      }
+
+      let _cropJob = null;
+      function smartFitAndUpload(file, spec) {
+        /* spec = { label, w, h, alpha } */
+        return new Promise(async (resolve, reject) => {
+          try {
+            const im = await loadImageFromFile(file);
+            const targetW = spec.w || 2400;
+            const targetH = spec.h || 1800;
+            const keepAlpha = Boolean(spec.alpha);
+            const useModal = document.getElementById('openCropperChk').checked;
+
+            const finalizeFromOpts = async (opts) => {
+              /* GitHub Pages / IndexedDB boyutunu şişirmemek ama 2K/4K keskinliği korumak için makul çıktı tavanı */
+              const scaleCap = serverMode ? 1 : Math.min(1, 2560 / Math.max(targetW, targetH));
+              const outW = Math.round(targetW * scaleCap);
+              const outH = Math.round(targetH * scaleCap);
+              const c = document.createElement('canvas');
+              renderSmartFittedCanvas(c, im, outW, outH, opts);
+              const dataUrl = keepAlpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.90);
+              if (serverMode) {
+                const r = await fetch('../api/admin/upload', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+                  body: JSON.stringify({ data: dataUrl, max_px: Math.max(outW, outH), keep_alpha: keepAlpha })
+                });
+                if (!r.ok) throw new Error('Görsel sunucuya kaydedilemedi.');
+                const out = await r.json();
+                return out.url;
+              }
+              return dataUrl;
+            };
+
+            if (!useModal) {
+              const autoMode = keepAlpha ? 'pad' : 'cover';
+              const url = await finalizeFromOpts({ mode: autoMode, zoom: 1, panX: 0, panY: 0, alpha: keepAlpha });
+              return resolve(url);
+            }
+
+            /* Etkileşimli Kadraj & Uydurma Penceresini Aç */
+            const modal = document.getElementById('cropModal');
+            const canvas = document.getElementById('cropCanvas');
+            document.getElementById('cropTitle').textContent = '✂️ ' + (spec.label || 'Görsel Boyutlandırma');
+            document.getElementById('cropDimInfo').textContent =
+              `Yüklenen: ${im.naturalWidth} × ${im.naturalHeight} px  ➔  Hedef Tam Boyut: ${targetW} × ${targetH} px (${keepAlpha ? 'Şeffaf PNG' : 'Sıfır Bozulma'})`;
+
+            _cropJob = {
+              im,
+              previewW: Math.round(targetW * Math.min(1, 960 / Math.max(targetW, targetH))),
+              previewH: Math.round(targetH * Math.min(1, 960 / Math.max(targetW, targetH))),
+              mode: keepAlpha ? 'pad' : 'cover',
+              zoom: 1,
+              panX: 0,
+              panY: 0,
+              alpha: keepAlpha,
+              finalizeFromOpts,
+              resolve,
+              reject
+            };
+            document.getElementById('cropZoomRange').value = '100';
+            document.getElementById('cropZoomVal').textContent = '100%';
+            syncCropModeButtons();
+            redrawCropPreview();
+            modal.classList.remove('hidden');
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function syncCropModeButtons() {
+        if (!_cropJob) return;
+        document.querySelectorAll('.crop-mode-btn').forEach(btn => {
+          const on = btn.dataset.fitmode === _cropJob.mode;
+          btn.className = 'crop-mode-btn px-3 py-2 rounded-xl text-xs cursor-pointer ' +
+            (on ? 'bg-[#D62828] text-white font-extrabold border border-[#FACC15]/60' : 'bg-white/10 text-stone-200 font-bold border border-white/15');
+        });
+      }
+
+      function redrawCropPreview() {
+        if (!_cropJob) return;
+        const canvas = document.getElementById('cropCanvas');
+        renderSmartFittedCanvas(canvas, _cropJob.im, _cropJob.previewW, _cropJob.previewH, _cropJob);
+      }
+
+      (function wireCropModalEvents() {
+        const canvas = document.getElementById('cropCanvas');
+        let dragging = false, lx = 0, ly = 0;
+        canvas.addEventListener('pointerdown', e => {
+          if (!_cropJob) return;
+          dragging = true; lx = e.clientX; ly = e.clientY;
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener('pointermove', e => {
+          if (!dragging || !_cropJob) return;
+          const rect = canvas.getBoundingClientRect();
+          const dx = (e.clientX - lx) / Math.max(120, rect.width * 0.5);
+          const dy = (e.clientY - ly) / Math.max(120, rect.height * 0.5);
+          lx = e.clientX; ly = e.clientY;
+          _cropJob.panX = Math.max(-1, Math.min(1, _cropJob.panX + dx));
+          _cropJob.panY = Math.max(-1, Math.min(1, _cropJob.panY + dy));
+          redrawCropPreview();
+        });
+        canvas.addEventListener('pointerup', () => { dragging = false; });
+        canvas.addEventListener('pointercancel', () => { dragging = false; });
+
+        document.querySelectorAll('.crop-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!_cropJob) return;
+            _cropJob.mode = btn.dataset.fitmode;
+            _cropJob.panX = 0; _cropJob.panY = 0;
+            syncCropModeButtons();
+            redrawCropPreview();
+          });
+        });
+
+        document.getElementById('cropZoomRange').addEventListener('input', e => {
+          if (!_cropJob) return;
+          const v = Number(e.target.value) || 100;
+          _cropJob.zoom = v / 100;
+          document.getElementById('cropZoomVal').textContent = v + '%';
+          redrawCropPreview();
+        });
+
+        document.getElementById('cropCenterBtn').addEventListener('click', () => {
+          if (!_cropJob) return;
+          _cropJob.panX = 0; _cropJob.panY = 0; _cropJob.zoom = 1;
+          document.getElementById('cropZoomRange').value = '100';
+          document.getElementById('cropZoomVal').textContent = '100%';
+          redrawCropPreview();
+        });
+
+        const cancelCrop = () => {
+          document.getElementById('cropModal').classList.add('hidden');
+          if (_cropJob) { _cropJob.resolve(null); _cropJob = null; }
+        };
+        document.getElementById('cropCancelBtn').addEventListener('click', cancelCrop);
+        document.getElementById('cropCancelBtn2').addEventListener('click', cancelCrop);
+
+        document.getElementById('cropApplyBtn').addEventListener('click', async () => {
+          if (!_cropJob) return;
+          const job = _cropJob;
+          const btn = document.getElementById('cropApplyBtn');
+          btn.disabled = true;
+          btn.textContent = 'İşleniyor...';
+          try {
+            const url = await job.finalizeFromOpts(job);
+            document.getElementById('cropModal').classList.add('hidden');
+            _cropJob = null;
+            job.resolve(url);
+          } catch (err) {
+            job.reject(err);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '✅ Hedef Boyuta Uydur & Kaydet';
+          }
+        });
+      })();
+
       /* ---------- Durum Yükleme & Kaydetme ---------- */
       async function loadMediaState() {
         if (serverMode) {
           const r = await fetch('../api/media', { cache: 'no-store' });
-          if (r.ok) state = await r.json();
+          if (r.ok) state = normalizeState(await r.json());
         } else {
           const local = await idbGet('custom_media');
           if (local && typeof local === 'object') {
-            state = { slides: Array.isArray(local.slides) ? local.slides : [], menu_overrides: local.menu_overrides || {} };
+            state = normalizeState(local);
           } else {
             try {
               const r = await fetch('../custom_media.json', { cache: 'no-store' });
-              if (r.ok) state = await r.json();
-            } catch (_e) { /* empty default */ }
+              if (r.ok) state = normalizeState(await r.json());
+            } catch (_e) { state = emptyState(); }
           }
         }
-        if (!Array.isArray(state.slides)) state.slides = [];
-        if (!state.menu_overrides || typeof state.menu_overrides !== 'object') state.menu_overrides = {};
       }
 
-      async function persistState() {
+      async function persistState(silent) {
         await idbSet('custom_media', state);
         if (serverMode) {
           const r = await fetch('../api/admin/media', {
@@ -357,229 +843,699 @@
           });
           if (!r.ok) throw new Error('Sunucu kaydı başarısız oldu.');
           const out = await r.json();
-          state = out.media || state;
+          if (out && out.media) state = normalizeState(out.media);
         }
+        if (!silent) toast('Değişiklikler kaydedildi! Sitede anında aktif.');
       }
 
-      async function uploadImageAndGetUrl(file, maxDim) {
-        const dataUrl = await sanitizeAndOptimizeImage(file, maxDim);
-        if (serverMode) {
-          const r = await fetch('../api/admin/upload', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
-            body: JSON.stringify({ data: dataUrl, max_px: maxDim || 2560 })
-          });
-          if (!r.ok) throw new Error('Görsel sunucuya yüklenemedi.');
-          const out = await r.json();
-          return out.url;
-        }
-        const rnd = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
-        const virtualPath = 'custom_uploads/adm_' + rnd + '.jpg';
-        pendingBlobs[virtualPath] = dataUrl;
-        await idbSet('blob:' + virtualPath, dataUrl);
-        return dataUrl;
-      }
+      /* ========================================================================= */
+      /* SEKME 1 ÇİZİMİ: ÜST VİTRİN (SLAYT 01, 02, 03 + EK SLAYTLAR)                */
+      /* ========================================================================= */
+      function renderSlidesTab() {
+        const box = document.getElementById('slidesContainer');
+        const ov = state.menu_overrides;
+        const s0Src = ov.builtin_0 ? resolvePreviewSrc(ov.builtin_0) : '../red_hero_stage_tombik_4k.jpg';
+        const s1Src = ov.builtin_1 ? resolvePreviewSrc(ov.builtin_1) : '../logos/ie_40m2_dis_cephe_v5.jpg';
+        const s2FullSrc = ov.builtin_2 ? resolvePreviewSrc(ov.builtin_2) : '';
+        const s2CardSrc = ov.slide2_card ? resolvePreviewSrc(ov.slide2_card) : '../menu_photos/menu-combo-ikili-durum.jpg';
 
-      /* ---------- Arayüz Çizimi ---------- */
-      function renderSlides() {
-        const box = document.getElementById('slidesList');
-        const builtinHtml = BUILTIN_SLIDES.map(b => {
-          const ov = state.menu_overrides[b.key];
-          const curSrc = ov ? resolvePreviewSrc(ov) : b.defaultSrc;
-          return `<div class="rounded-2xl bg-[#1C0F0A] border border-white/10 overflow-hidden flex flex-col justify-between">
-            <div class="relative aspect-[16/9] bg-black/50 overflow-hidden">
-              <img src="${esc(curSrc)}" alt="${esc(b.name)}" class="w-full h-full object-cover block" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/75 text-[#FACC15] text-[11px] font-extrabold">SLAYT ${b.num} (ANA)</span>
-              ${ov ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold">ÖZEL GÖRSEL</span>' : ''}
+        const showS0Ui = state.slide_flags.show_slide0_ui !== undefined ? state.slide_flags.show_slide0_ui : !Boolean(ov.builtin_0);
+        const showS1Ui = state.slide_flags.show_slide1_ui !== undefined ? state.slide_flags.show_slide1_ui : !Boolean(ov.builtin_1);
+
+        const s0Html = `
+          <div class="rounded-3xl bg-[#24150E] border border-white/15 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#FACC15] text-stone-950 text-xs font-extrabold">SLAYT 01 (ANA VİTRİN)</span>
+                <span class="text-sm font-bold text-white">4K Döner Sahnesi &amp; Alt Tombik/Dürüm/Burger Barı</span>
+              </div>
+              <span class="dim-badge">📐 Gereken Boyut: ${showS0Ui ? '3840 × 1940 px (2:1 Sahne)' : '3840 × 2140 px (16:9 Tam Vitrin)'}</span>
             </div>
-            <div class="p-4 flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-stone-200">${esc(b.name)}</div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-extrabold cursor-pointer">
-                  Değiştir
-                  <input type="file" accept="image/jpeg,image/png,image/webp" data-builtin="${esc(b.key)}" class="hidden builtin-file-inp" />
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black/50 border border-white/15">
+                  <img src="${esc(s0Src)}" alt="Slayt 01" class="w-full h-full object-cover block" />
+                  ${ov.builtin_0 ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold">ÖZEL GÖRSEL AKTİF</span>' : ''}
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <label class="flex-1 min-h-[38px] px-3 py-2 rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-extrabold inline-flex items-center justify-center cursor-pointer">
+                    📤 Görseli Değiştir &amp; Otomatik Uydur
+                    <input type="file" accept="image/jpeg,image/png,image/webp" data-slot="builtin_0" data-w="3840" data-h="${showS0Ui ? '1940' : '2140'}" data-label="Slayt 01 Görseli" class="hidden slot-upload-inp" />
+                  </label>
+                  ${ov.builtin_0 ? `<button type="button" data-reset-slot="builtin_0" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+                </div>
+                <label class="flex items-center gap-2 p-3 rounded-xl bg-black/30 border border-white/10 text-xs font-semibold text-stone-200 cursor-pointer">
+                  <input type="checkbox" id="chkShowS0Ui" ${showS0Ui ? 'checked' : ''} class="accent-[#FACC15]" />
+                  <span>Üst Başlığı, Gramaj Etiketlerini ve Alttaki 3'lü Tombik/Dürüm/Burger Barını Göster</span>
                 </label>
-                ${ov ? `<button type="button" data-reset-builtin="${esc(b.key)}" class="px-2.5 py-1.5 rounded-lg bg-red-900/50 hover:bg-red-800 text-red-200 text-[11px] font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+              </div>
+
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start">
+                <div><label class="adm-lbl">Üst Başlık Sol (Beyaz - EN)</label><input data-txt="s0_h1_white_en" value="${esc(txtVal('s0_h1_white_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Üst Başlık Sağ (Sarı - EN)</label><input data-txt="s0_h1_gold_en" value="${esc(txtVal('s0_h1_gold_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Üst Başlık Sol (TH)</label><input data-txt="s0_h1_white_th" value="${esc(txtVal('s0_h1_white_th'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Üst Başlık Sağ (TH)</label><input data-txt="s0_h1_gold_th" value="${esc(txtVal('s0_h1_gold_th'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Orta Şerit Rozeti (EN)</label><input data-txt="s0_zero_badge_en" value="${esc(txtVal('s0_zero_badge_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Sağ Üst Helal Rozeti (EN)</label><input data-txt="halal_badge_en" value="${esc(txtVal('halal_badge_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Sol Ürün Üst Rozeti</label><input data-txt="s0_w0_en" value="${esc(txtVal('s0_w0_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Orta Ürün Üst Rozeti</label><input data-txt="s0_w1_en" value="${esc(txtVal('s0_w1_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Sağ Ürün Üst Rozeti</label><input data-txt="s0_w2_en" value="${esc(txtVal('s0_w2_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Orta Alt Başlık (EN)</label><input data-txt="s0_sub_mid_en" value="${esc(txtVal('s0_sub_mid_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Alt Kutu 1 Başlık (EN)</label><input data-txt="s0_pill0_en" value="${esc(txtVal('s0_pill0_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Alt Kutu 1 Alt Yazı (EN)</label><input data-txt="s0_pill0_sub_en" value="${esc(txtVal('s0_pill0_sub_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Alt Kutu 2 Başlık (EN)</label><input data-txt="s0_pill1_en" value="${esc(txtVal('s0_pill1_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Alt Kutu 2 Alt Yazı (EN)</label><input data-txt="s0_pill1_sub_en" value="${esc(txtVal('s0_pill1_sub_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Alt Kutu 3 Başlık (EN)</label><input data-txt="s0_pill2_en" value="${esc(txtVal('s0_pill2_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Alt Kutu 3 Alt Yazı (EN)</label><input data-txt="s0_pill2_sub_en" value="${esc(txtVal('s0_pill2_sub_en'))}" class="adm-inp txt-inp" /></div>
               </div>
             </div>
           </div>`;
-        }).join('');
+
+        const s1Html = `
+          <div class="rounded-3xl bg-[#24150E] border border-white/15 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-[#FACC15] text-xs font-extrabold">SLAYT 02</span>
+                <span class="text-sm font-bold text-white">Restoran Dış Cephe &amp; Konum Vitrini</span>
+              </div>
+              <span class="dim-badge">📐 Gereken Boyut: 3840 × 2140 px (16:9 Tam Vitrin)</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black/50 border border-white/15">
+                  <img src="${esc(s1Src)}" alt="Slayt 02" class="w-full h-full object-cover block" />
+                </div>
+                <div class="flex gap-2">
+                  <label class="flex-1 min-h-[38px] px-3 py-2 rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-extrabold inline-flex items-center justify-center cursor-pointer">
+                    📤 Görseli Değiştir &amp; Otomatik Uydur
+                    <input type="file" accept="image/jpeg,image/png,image/webp" data-slot="builtin_1" data-w="3840" data-h="2140" data-label="Slayt 02 Dış Cephe" class="hidden slot-upload-inp" />
+                  </label>
+                  ${ov.builtin_1 ? `<button type="button" data-reset-slot="builtin_1" class="px-3.5 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+                </div>
+                <label class="flex items-center gap-2 p-3 rounded-xl bg-black/30 border border-white/10 text-xs font-semibold text-stone-200 cursor-pointer">
+                  <input type="checkbox" id="chkShowS1Ui" ${showS1Ui ? 'checked' : ''} class="accent-[#FACC15]" />
+                  <span>Slayt 02 Üzerindeki Konum Başlığı ve Butonları Göster</span>
+                </label>
+              </div>
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start">
+                <div class="sm:col-span-2"><label class="adm-lbl">Ana Başlık (EN)</label><input data-txt="s1_title_en" value="${esc(txtVal('s1_title_en'))}" class="adm-inp txt-inp" /></div>
+                <div class="sm:col-span-2"><label class="adm-lbl">Ana Başlık (TH)</label><input data-txt="s1_title_th" value="${esc(txtVal('s1_title_th'))}" class="adm-inp txt-inp" /></div>
+                <div class="sm:col-span-2"><label class="adm-lbl">Alt Açıklama (EN — Boşsa saatlerden otomatik üretilir)</label><input data-txt="s1_desc_en" value="${esc(txtVal('s1_desc_en'))}" placeholder="Otomatik: Open Daily 11:30 – 23:00..." class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Sol Buton (EN)</label><input data-txt="s1_btn1_en" value="${esc(txtVal('s1_btn1_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Sağ Buton (EN)</label><input data-txt="s1_btn2_en" value="${esc(txtVal('s1_btn2_en'))}" class="adm-inp txt-inp" /></div>
+              </div>
+            </div>
+          </div>`;
+
+        const s2Html = `
+          <div class="rounded-3xl bg-[#24150E] border border-white/15 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/15 text-[#FACC15] text-xs font-extrabold">SLAYT 03</span>
+                <span class="text-sm font-bold text-white">10-Dakika Gel-Al Kampanya Vitrini</span>
+              </div>
+              <span class="dim-badge">📐 Yan Görsel: 1600×1200 (4:3) • Tam Kaplama: 3840×2140 (16:9)</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-5 space-y-3">
+                <div class="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black/50 border border-white/15">
+                  <img src="${esc(s2FullSrc || s2CardSrc)}" alt="Slayt 03" class="w-full h-full object-cover block" />
+                  ${s2FullSrc ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold">TAM EKRAN GÖRSEL AKTİF</span>' : ''}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <label class="min-h-[38px] px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-extrabold inline-flex items-center justify-center cursor-pointer text-center">
+                    📤 Sağ Kutu Görseli Değiştir (4:3)
+                    <input type="file" accept="image/jpeg,image/png,image/webp" data-slot="slide2_card" data-w="1600" data-h="1200" data-label="Slayt 03 Yan Kutu (4:3)" class="hidden slot-upload-inp" />
+                  </label>
+                  <label class="min-h-[38px] px-3 py-2 rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white text-[11px] font-extrabold inline-flex items-center justify-center cursor-pointer text-center">
+                    📤 Tam Ekran Tek Görsel Yap (16:9)
+                    <input type="file" accept="image/jpeg,image/png,image/webp" data-slot="builtin_2" data-w="3840" data-h="2140" data-label="Slayt 03 Tam Ekran (16:9)" class="hidden slot-upload-inp" />
+                  </label>
+                </div>
+                ${(ov.builtin_2 || ov.slide2_card) ? `<button type="button" id="resetS2AllBtn" class="w-full py-1.5 rounded-xl bg-white/10 text-stone-200 text-xs font-bold border-0 cursor-pointer">Slayt 03 Görselini Orijinale Sıfırla</button>` : ''}
+              </div>
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start">
+                <div><label class="adm-lbl">Üst Sarı Rozet (EN)</label><input data-txt="s2_badge_en" value="${esc(txtVal('s2_badge_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Üst Sarı Rozet (TH)</label><input data-txt="s2_badge_th" value="${esc(txtVal('s2_badge_th'))}" class="adm-inp txt-inp" /></div>
+                <div class="sm:col-span-2"><label class="adm-lbl">Ana Başlık (EN)</label><input data-txt="s2_title_en" value="${esc(txtVal('s2_title_en'))}" class="adm-inp txt-inp" /></div>
+                <div class="sm:col-span-2"><label class="adm-lbl">Ana Başlık (TH)</label><input data-txt="s2_title_th" value="${esc(txtVal('s2_title_th'))}" class="adm-inp txt-inp" /></div>
+                <div class="sm:col-span-2"><label class="adm-lbl">Açıklama (EN — Boşsa otomatik hesaplanır)</label><input data-txt="s2_desc_en" value="${esc(txtVal('s2_desc_en'))}" placeholder="Otomatik: Build a 139 ฿+ pickup bag..." class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Yeşil Buton (EN)</label><input data-txt="s2_btn1_en" value="${esc(txtVal('s2_btn1_en'))}" class="adm-inp txt-inp" /></div>
+                <div><label class="adm-lbl">Sarı Buton (EN)</label><input data-txt="s2_btn2_en" value="${esc(txtVal('s2_btn2_en'))}" class="adm-inp txt-inp" /></div>
+              </div>
+            </div>
+          </div>`;
 
         const customHtml = state.slides.map((s, idx) => {
           const num = String(idx + 4).padStart(2, '0');
-          return `<div class="rounded-2xl bg-[#1C0F0A] border border-[#FACC15]/35 overflow-hidden flex flex-col justify-between">
-            <div class="relative aspect-[16/9] bg-[#44040C] overflow-hidden">
-              <img src="${esc(resolvePreviewSrc(s.src))}" alt="" class="w-full h-full ${s.fit === 'contain' ? 'object-contain' : 'object-cover'} block ${s.active === false ? 'opacity-40' : ''}" />
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#D62828] text-white text-[11px] font-extrabold">SLAYT ${num} (EK)</span>
-              ${s.title_en ? `<div class="absolute bottom-2 left-2 right-2 px-3 py-1.5 rounded-lg bg-black/65 text-white text-xs font-bold truncate">${esc(s.title_en)}</div>` : ''}
-            </div>
-            <div class="p-4 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-stone-300">${s.fit === 'contain' ? 'Tam Sığdır (Contain)' : 'Tam Doldur (Cover)'}</span>
+          return `
+          <div class="rounded-3xl bg-[#24150E] border border-[#FACC15]/40 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#D62828] text-white text-xs font-extrabold">SLAYT ${num} (ÖZEL EKLENEN)</span>
+                <span class="text-xs font-bold ${s.active === false ? 'text-amber-400' : 'text-emerald-400'}">${s.active === false ? '● Şu An Gizli' : '● Sitede Aktif'}</span>
+              </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" data-move="${idx}" data-dir="-1" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold border-0 cursor-pointer" ${idx === 0 ? 'disabled' : ''}>&uarr;</button>
-                <button type="button" data-move="${idx}" data-dir="1" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold border-0 cursor-pointer" ${idx === state.slides.length - 1 ? 'disabled' : ''}>&darr;</button>
-                <button type="button" data-toggle="${idx}" class="px-2.5 py-1 rounded-lg ${s.active === false ? 'bg-amber-700 text-white' : 'bg-emerald-800 text-emerald-100'} text-[11px] font-bold border-0 cursor-pointer">${s.active === false ? 'Gizli' : 'Aktif'}</button>
-                <button type="button" data-del="${idx}" class="px-2.5 py-1 rounded-lg bg-red-900/70 hover:bg-red-700 text-red-100 text-[11px] font-bold border-0 cursor-pointer">Sil</button>
+                <span class="dim-badge">📐 3840 × 2140 px (16:9)</span>
+                <button type="button" data-sl-move="${idx}" data-dir="-1" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold border-0 cursor-pointer" ${idx === 0 ? 'disabled' : ''}>&uarr;</button>
+                <button type="button" data-sl-move="${idx}" data-dir="1" class="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-bold border-0 cursor-pointer" ${idx === state.slides.length - 1 ? 'disabled' : ''}>&darr;</button>
+                <button type="button" data-sl-toggle="${idx}" class="px-3 py-1 rounded-lg ${s.active === false ? 'bg-emerald-700' : 'bg-amber-700'} text-white text-xs font-bold border-0 cursor-pointer">${s.active === false ? 'Aktif Et' : 'Gizle'}</button>
+                <button type="button" data-sl-del="${idx}" class="px-3 py-1 rounded-lg bg-red-900 hover:bg-red-700 text-white text-xs font-bold border-0 cursor-pointer">Sil</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-5 space-y-2">
+                <div class="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black/50 border border-white/15">
+                  <img src="${esc(resolvePreviewSrc(s.src))}" alt="" class="w-full h-full object-cover block" />
+                </div>
+                <label class="w-full min-h-[36px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center justify-center cursor-pointer">
+                  📤 Bu Slaydın Görselini Değiştir
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-replace-slide="${idx}" class="hidden" />
+                </label>
+              </div>
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start">
+                <div><label class="adm-lbl">Başlık (EN)</label><input data-sl-field="title_en" data-idx="${idx}" value="${esc(s.title_en || '')}" class="adm-inp sl-inp" /></div>
+                <div><label class="adm-lbl">Başlık (TH)</label><input data-sl-field="title_th" data-idx="${idx}" value="${esc(s.title_th || '')}" class="adm-inp sl-inp" /></div>
+                <div><label class="adm-lbl">Alt Yazı (EN)</label><input data-sl-field="sub_en" data-idx="${idx}" value="${esc(s.sub_en || '')}" class="adm-inp sl-inp" /></div>
+                <div><label class="adm-lbl">Alt Yazı (TH)</label><input data-sl-field="sub_th" data-idx="${idx}" value="${esc(s.sub_th || '')}" class="adm-inp sl-inp" /></div>
+                <div><label class="adm-lbl">Buton Yazısı (EN — İsteğe Bağlı)</label><input data-sl-field="cta_en" data-idx="${idx}" value="${esc(s.cta_en || '')}" placeholder="Örn: Order Now" class="adm-inp sl-inp" /></div>
+                <div><label class="adm-lbl">Buton Hedef Kategori</label><input data-sl-field="cta_cat" data-idx="${idx}" value="${esc(s.cta_cat || 'all')}" placeholder="all, wrap, tombik, combo..." class="adm-inp sl-inp" /></div>
               </div>
             </div>
           </div>`;
         }).join('');
 
-        box.innerHTML = builtinHtml + customHtml;
+        box.innerHTML = s0Html + s1Html + s2Html + customHtml;
+        wireCommonSlotUploads(box);
 
-        box.querySelectorAll('.builtin-file-inp').forEach(inp => {
+        const c0 = document.getElementById('chkShowS0Ui');
+        if (c0) c0.addEventListener('change', async () => {
+          state.slide_flags.show_slide0_ui = c0.checked;
+          await persistState();
+          renderSlidesTab();
+        });
+        const c1 = document.getElementById('chkShowS1Ui');
+        if (c1) c1.addEventListener('change', async () => {
+          state.slide_flags.show_slide1_ui = c1.checked;
+          await persistState();
+        });
+        const rS2 = document.getElementById('resetS2AllBtn');
+        if (rS2) rS2.addEventListener('click', async () => {
+          delete state.menu_overrides.builtin_2;
+          delete state.menu_overrides.slide2_card;
+          await persistState();
+          renderSlidesTab();
+        });
+
+        box.querySelectorAll('[data-sl-move]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const i = Number(btn.dataset.slMove), j = i + Number(btn.dataset.dir);
+            if (j < 0 || j >= state.slides.length) return;
+            const t = state.slides[i]; state.slides[i] = state.slides[j]; state.slides[j] = t;
+            await persistState(); renderSlidesTab();
+          });
+        });
+        box.querySelectorAll('[data-sl-toggle]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const i = Number(btn.dataset.slToggle);
+            state.slides[i].active = state.slides[i].active === false;
+            await persistState(); renderSlidesTab();
+          });
+        });
+        box.querySelectorAll('[data-sl-del]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const i = Number(btn.dataset.slDel);
+            state.slides.splice(i, 1);
+            await persistState(); renderSlidesTab();
+          });
+        });
+        box.querySelectorAll('[data-replace-slide]').forEach(inp => {
           inp.addEventListener('change', async e => {
             const f = e.target.files && e.target.files[0];
+            e.target.value = '';
             if (!f) return;
             try {
-              const u = await uploadImageAndGetUrl(f, 3840);
-              state.menu_overrides[inp.dataset.builtin] = u;
-              await persistState();
-              renderSlides();
-              toast('Ana slayt görseli güncellendi!');
-            } catch (err) { toast(err.message || 'Hata oluştu', true); }
+              const idx = Number(inp.dataset.replaceSlide);
+              const url = await smartFitAndUpload(f, { label: 'Özel Slayt Görseli', w: 3840, h: 2140 });
+              if (!url) return;
+              state.slides[idx].src = url;
+              await persistState(); renderSlidesTab();
+            } catch (err) { toast(err.message || 'Hata', true); }
           });
         });
-        box.querySelectorAll('[data-reset-builtin]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            delete state.menu_overrides[btn.dataset.resetBuiltin];
-            await persistState();
-            renderSlides();
-            toast('Varsayılan görsele dönüldü.');
-          });
-        });
-        box.querySelectorAll('[data-move]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            const i = Number(btn.dataset.move), d = Number(btn.dataset.dir), j = i + d;
-            if (j < 0 || j >= state.slides.length) return;
-            const tmp = state.slides[i]; state.slides[i] = state.slides[j]; state.slides[j] = tmp;
-            await persistState();
-            renderSlides();
-          });
-        });
-        box.querySelectorAll('[data-toggle]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            const i = Number(btn.dataset.toggle);
-            state.slides[i].active = state.slides[i].active === false;
-            await persistState();
-            renderSlides();
-          });
-        });
-        box.querySelectorAll('[data-del]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            const i = Number(btn.dataset.del);
-            state.slides.splice(i, 1);
-            await persistState();
-            renderSlides();
-            toast('Slayt silindi.');
+        box.querySelectorAll('.sl-inp').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const idx = Number(inp.dataset.idx);
+            state.slides[idx][inp.dataset.slField] = inp.value.trim();
           });
         });
       }
 
-      function renderMenus() {
+      /* ========================================================================= */
+      /* SEKME 2 ÇİZİMİ: TÜM MENÜ ÜRÜNLERİ (37 + ÖZEL) & 10 KATEGORİ                */
+      /* ========================================================================= */
+      function allMenuItemsMerged() {
+        const builtin = DEFAULT_ITEMS.map(it => {
+          const ov = state.menu_item_overrides[it.id] || {};
+          return {
+            ...it,
+            en: ov.en !== undefined ? ov.en : it.en,
+            th: ov.th !== undefined ? ov.th : it.th,
+            en_d: ov.en_d !== undefined ? ov.en_d : it.en_d,
+            th_d: ov.th_d !== undefined ? ov.th_d : it.th_d,
+            s: ov.s !== undefined ? ov.s : it.s,
+            a: ov.a !== undefined ? ov.a : it.a,
+            sold_out: ov.sold_out !== undefined ? ov.sold_out : it.sold_out,
+            hidden: Boolean(ov.hidden),
+            isCustom: false
+          };
+        });
+        const extras = (state.custom_menu_items || []).map(ci => ({ ...ci, hidden: false, isCustom: true }));
+        return [...builtin, ...extras];
+      }
+
+      function renderMenusTab() {
+        const catSel = document.getElementById('menuCatFilter');
+        if (catSel.options.length <= 1) {
+          DEFAULT_SECTIONS.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.id; opt.textContent = s.label;
+            catSel.appendChild(opt);
+          });
+          const niCat = document.getElementById('niCat');
+          niCat.innerHTML = DEFAULT_SECTIONS.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+        }
+
         const q = (document.getElementById('menuSearchInp').value || '').trim().toLowerCase();
-        const grid = document.getElementById('menuGrid');
-        const list = MENU_CATALOG.filter(([id, nm]) => !q || nm.toLowerCase().includes(q) || id.includes(q));
-        grid.innerHTML = list.map(([id, nm]) => {
-          const ov = state.menu_overrides[id];
-          const src = ov ? resolvePreviewSrc(ov) : `../menu_photos/${id}.jpg`;
-          return `<div class="rounded-2xl bg-[#24150E] border ${ov ? 'border-[#16A34A]' : 'border-white/10'} overflow-hidden flex flex-col justify-between">
-            <div class="relative aspect-[4/3] bg-black/40 overflow-hidden">
-              <img src="${esc(src)}" alt="${esc(nm)}" loading="lazy" class="w-full h-full object-cover block" />
-              ${ov ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold">GÜNCELLENDİ</span>' : ''}
-            </div>
-            <div class="p-3.5 flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-white leading-snug">${esc(nm)}</div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <label class="px-3 py-1.5 rounded-lg bg-[#D62828] hover:bg-[#B91C1C] text-white text-[11px] font-extrabold cursor-pointer">
-                  Yükle
-                  <input type="file" accept="image/jpeg,image/png,image/webp" data-mid="${esc(id)}" class="hidden menu-file-inp" />
-                </label>
-                ${ov ? `<button type="button" data-reset-mid="${esc(id)}" class="px-2 py-1.5 rounded-lg bg-white/10 text-stone-300 text-[11px] font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+        const cf = catSel.value || 'all';
+        const items = allMenuItemsMerged().filter(m => {
+          if (cf !== 'all' && m.cat !== cf) return false;
+          if (q && !`${m.en} ${m.th} ${m.en_d} ${m.id}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const grid = document.getElementById('menuItemsGrid');
+        grid.innerHTML = items.map(m => {
+          const imgOv = state.menu_overrides[m.id];
+          const src = imgOv ? resolvePreviewSrc(imgOv) : (m.img ? resolvePreviewSrc(m.img) : `../menu_photos/${m.id}.jpg`);
+          return `
+          <div class="rounded-2xl bg-[#1A0E0A] border ${m.sold_out ? 'border-amber-500/40' : 'border-white/10'} p-4 flex flex-col sm:flex-row gap-4">
+            <div class="sm:w-44 shrink-0 space-y-2">
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-black/50 border border-white/10">
+                <img src="${esc(src)}" alt="${esc(m.en)}" loading="lazy" class="w-full h-full object-cover block ${m.sold_out ? 'opacity-55' : ''}" />
+                <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-black/75 text-[#FDE047] text-[9px] font-extrabold">2400×1800 (4:3)</span>
               </div>
+              <label class="w-full py-1.5 px-2.5 rounded-lg bg-[#D62828] hover:bg-[#B91C1C] text-white text-[11px] font-extrabold inline-flex items-center justify-center cursor-pointer">
+                📤 Fotoğraf Uydur
+                <input type="file" accept="image/jpeg,image/png,image/webp" data-slot="${esc(m.id)}" data-w="2400" data-h="1800" data-label="${esc(m.en)}" class="hidden slot-upload-inp" />
+              </label>
+              ${imgOv ? `<button type="button" data-reset-slot="${esc(m.id)}" class="w-full py-1 rounded-lg bg-white/10 text-stone-300 text-[10px] font-bold border-0 cursor-pointer">Fotoğrafı Sıfırla</button>` : ''}
+              <div class="flex items-center justify-between gap-1 pt-1">
+                <label class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 cursor-pointer">
+                  <input type="checkbox" data-mi-soldout="${esc(m.id)}" ${m.sold_out ? 'checked' : ''} class="accent-amber-400" />
+                  <span>Tükendi</span>
+                </label>
+                ${m.isCustom
+                  ? `<button type="button" data-del-custom="${esc(m.id)}" class="px-2 py-0.5 rounded bg-red-900 text-red-100 text-[10px] font-bold border-0 cursor-pointer">Sil</button>`
+                  : `<label class="inline-flex items-center gap-1 text-[11px] font-bold text-stone-400 cursor-pointer">
+                      <input type="checkbox" data-mi-hidden="${esc(m.id)}" ${m.hidden ? 'checked' : ''} class="accent-red-500" />
+                      <span>Gizle</span>
+                    </label>`}
+              </div>
+            </div>
+
+            <div class="flex-1 grid grid-cols-2 gap-2 content-start">
+              <div><label class="adm-lbl">Ürün Adı (EN)</label><input data-mi="${esc(m.id)}" data-f="en" value="${esc(m.en)}" class="adm-inp mi-inp" /></div>
+              <div><label class="adm-lbl">Ürün Adı (TH)</label><input data-mi="${esc(m.id)}" data-f="th" value="${esc(m.th)}" class="adm-inp mi-inp" /></div>
+              <div class="col-span-2"><label class="adm-lbl">Açıklama (EN)</label><input data-mi="${esc(m.id)}" data-f="en_d" value="${esc(m.en_d)}" class="adm-inp mi-inp" /></div>
+              <div class="col-span-2"><label class="adm-lbl">Açıklama (TH)</label><input data-mi="${esc(m.id)}" data-f="th_d" value="${esc(m.th_d)}" class="adm-inp mi-inp" /></div>
+              <div><label class="adm-lbl">Mağaza Fiyatı (฿)</label><input type="number" data-mi="${esc(m.id)}" data-f="s" value="${esc(m.s)}" class="adm-inp mi-inp" /></div>
+              <div><label class="adm-lbl">Uygulama Fiyatı (฿)</label><input type="number" data-mi="${esc(m.id)}" data-f="a" value="${esc(m.a)}" class="adm-inp mi-inp" /></div>
             </div>
           </div>`;
         }).join('');
 
-        grid.querySelectorAll('.menu-file-inp').forEach(inp => {
+        wireCommonSlotUploads(grid);
+
+        const updateItemField = (id, field, val) => {
+          const ci = (state.custom_menu_items || []).find(x => x.id === id);
+          if (ci) { ci[field] = val; return; }
+          if (!state.menu_item_overrides[id]) state.menu_item_overrides[id] = {};
+          state.menu_item_overrides[id][field] = val;
+        };
+
+        grid.querySelectorAll('.mi-inp').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const f = inp.dataset.f;
+            const val = (f === 's' || f === 'a') ? Math.max(0, parseInt(inp.value, 10) || 0) : inp.value.trim();
+            updateItemField(inp.dataset.mi, f, val);
+          });
+        });
+        grid.querySelectorAll('[data-mi-soldout]').forEach(chk => {
+          chk.addEventListener('change', async () => {
+            updateItemField(chk.dataset.miSoldout, 'sold_out', chk.checked);
+            await persistState(); renderMenusTab();
+          });
+        });
+        grid.querySelectorAll('[data-mi-hidden]').forEach(chk => {
+          chk.addEventListener('change', async () => {
+            updateItemField(chk.dataset.miHidden, 'hidden', chk.checked);
+            await persistState(); renderMenusTab();
+          });
+        });
+        grid.querySelectorAll('[data-del-custom]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            state.custom_menu_items = (state.custom_menu_items || []).filter(x => x.id !== btn.dataset.delCustom);
+            await persistState(); renderMenusTab();
+          });
+        });
+
+        /* 10 Kategori Başlığı */
+        const secBox = document.getElementById('sectionsEditorList');
+        secBox.innerHTML = DEFAULT_SECTIONS.map(s => {
+          const so = state.section_overrides[s.id] || {};
+          return `
+          <div class="rounded-2xl bg-[#1A0E0A] border border-white/10 p-4 grid grid-cols-2 gap-2">
+            <div><label class="adm-lbl">Kategori Başlığı (EN)</label><input data-sec="${esc(s.id)}" data-sf="label" value="${esc(so.label || s.label)}" class="adm-inp sec-inp" /></div>
+            <div><label class="adm-lbl">Kategori Başlığı (TH)</label><input data-sec="${esc(s.id)}" data-sf="th" value="${esc(so.th || s.th)}" class="adm-inp sec-inp" /></div>
+            <div><label class="adm-lbl">Üst Rozet (EN)</label><input data-sec="${esc(s.id)}" data-sf="badge" value="${esc(so.badge || s.badge)}" class="adm-inp sec-inp" /></div>
+            <div><label class="adm-lbl">Üst Rozet (TH)</label><input data-sec="${esc(s.id)}" data-sf="badge_th" value="${esc(so.badge_th || s.badge_th)}" class="adm-inp sec-inp" /></div>
+            <div class="col-span-2"><label class="adm-lbl">Alt Açıklama (EN)</label><input data-sec="${esc(s.id)}" data-sf="sub" value="${esc(so.sub || s.sub)}" class="adm-inp sec-inp" /></div>
+            <div class="col-span-2"><label class="adm-lbl">Alt Açıklama (TH)</label><input data-sec="${esc(s.id)}" data-sf="sub_th" value="${esc(so.sub_th || s.sub_th)}" class="adm-inp sec-inp" /></div>
+          </div>`;
+        }).join('');
+
+        secBox.querySelectorAll('.sec-inp').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const sid = inp.dataset.sec;
+            if (!state.section_overrides[sid]) state.section_overrides[sid] = {};
+            state.section_overrides[sid][inp.dataset.sf] = inp.value.trim();
+          });
+        });
+      }
+
+      /* ========================================================================= */
+      /* SEKME 3 ÇİZİMİ: ANA SAYFA KARTLARI, HİKAYE & TÜM YAZILAR                   */
+      /* ========================================================================= */
+      function renderHomeTab() {
+        const topGrid = document.getElementById('homeTopTextsGrid');
+        topGrid.innerHTML = `
+          <div><label class="adm-lbl">Üst Kırmızı Şerit Özel Metin (EN — Boşsa otomatik hesaplanır)</label><input data-txt="strip_custom_en" value="${esc(txtVal('strip_custom_en'))}" placeholder="Otomatik: SKIP APP MARKUPS & QUEUES..." class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Üst Kırmızı Şerit Özel Metin (TH)</label><input data-txt="strip_custom_th" value="${esc(txtVal('strip_custom_th'))}" placeholder="Otomatik: ไม่ต้องจ่ายแพงในแอป..." class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Kırmızı Şerit Butonu (EN)</label><input data-txt="strip_btn_en" value="${esc(txtVal('strip_btn_en'))}" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Kırmızı Şerit Butonu (TH)</label><input data-txt="strip_btn_th" value="${esc(txtVal('strip_btn_th'))}" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Kategoriler Üst Etiketi (EN)</label><input data-txt="sig_kicker_en" value="${esc(txtVal('sig_kicker_en'))}" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Kategoriler Ana Başlığı (EN)</label><input data-txt="sig_title_en" value="${esc(txtVal('sig_title_en'))}" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Menü Sayfası Ana Başlık (EN)</label><input data-txt="menu_hdr_title_en" value="${esc(txtVal('menu_hdr_title_en'))}" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Menü Sayfası Alt Başlık (EN)</label><input data-txt="menu_hdr_sub_en" value="${esc(txtVal('menu_hdr_sub_en'))}" class="adm-inp txt-inp" /></div>
+          <div class="md:col-span-2"><label class="adm-lbl">Menü Alerjen Uyarı Satırı (EN)</label><input data-txt="allergy_note_en" value="${esc(txtVal('allergy_note_en'))}" class="adm-inp txt-inp" /></div>
+        `;
+
+        const bentoGrid = document.getElementById('bentoEditorGrid');
+        bentoGrid.innerHTML = BENTO_SLOTS.map(b => {
+          const ov = state.menu_overrides[b.key];
+          const src = ov ? resolvePreviewSrc(ov) : b.defaultSrc;
+          return `
+          <div class="rounded-2xl bg-[#1A0E0A] border border-white/10 p-3.5 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-[#FACC15]">${esc(b.label)}</div>
+              <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-black/50 border border-white/10">
+                <img src="${esc(src)}" alt="${esc(b.label)}" class="w-full h-full object-cover block" />
+                <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-black/75 text-[#FDE047] text-[9px] font-extrabold">${b.w}×${b.h} (${b.ratio})</span>
+              </div>
+              <div class="flex gap-1.5">
+                <label class="flex-1 py-1.5 px-2 rounded-lg bg-[#D62828] hover:bg-[#B91C1C] text-white text-[11px] font-extrabold text-center cursor-pointer">
+                  📤 Görsel Uydur
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-slot="${esc(b.key)}" data-w="${b.w}" data-h="${b.h}" data-label="${esc(b.label)}" class="hidden slot-upload-inp" />
+                </label>
+                ${ov ? `<button type="button" data-reset-slot="${esc(b.key)}" class="px-2 py-1.5 rounded-lg bg-white/10 text-stone-300 text-[10px] font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+              </div>
+              <div><label class="adm-lbl">Başlık (EN)</label><input data-txt="${b.titleKey}_en" value="${esc(txtVal(b.titleKey + '_en'))}" class="adm-inp txt-inp" /></div>
+              <div><label class="adm-lbl">Başlık (TH)</label><input data-txt="${b.titleKey}_th" value="${esc(txtVal(b.titleKey + '_th'))}" class="adm-inp txt-inp" /></div>
+              ${b.descKey ? `<div><label class="adm-lbl">Alt Açıklama (EN)</label><input data-txt="${b.descKey}_en" value="${esc(txtVal(b.descKey + '_en'))}" class="adm-inp txt-inp" /></div>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+        wireCommonSlotUploads(bentoGrid);
+
+        const spitOv = state.menu_overrides.spit_heritage;
+        const spitSrc = spitOv ? resolvePreviewSrc(spitOv) : '../spit_heritage.jpg';
+        const storyBox = document.getElementById('storyEditorBox');
+        storyBox.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-4 space-y-2.5">
+              <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/50 border border-white/15">
+                <img src="${esc(spitSrc)}" alt="Origin of Döner" class="w-full h-full object-cover block" />
+              </div>
+              <div class="flex gap-2">
+                <label class="flex-1 py-2 px-3 rounded-xl bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-extrabold text-center cursor-pointer">
+                  📤 Döner Şişi Görselini Değiştir (1600×1200)
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-slot="spit_heritage" data-w="1600" data-h="1200" data-label="Origin of Döner Görseli" class="hidden slot-upload-inp" />
+                </label>
+                ${spitOv ? `<button type="button" data-reset-slot="spit_heritage" class="px-3 py-2 rounded-xl bg-white/10 text-stone-300 text-xs font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+              </div>
+              <div><label class="adm-lbl">Fotoğraf Üstü Altın Yazı (EN)</label><input data-txt="story_img_kicker_en" value="${esc(txtVal('story_img_kicker_en'))}" class="adm-inp txt-inp" /></div>
+              <div><label class="adm-lbl">Fotoğraf Üstü Büyük Başlık (EN)</label><input data-txt="story_img_caption_en" value="${esc(txtVal('story_img_caption_en'))}" class="adm-inp txt-inp" /></div>
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start">
+              <div class="sm:col-span-2"><label class="adm-lbl">Üst Kırmızı Rozet (EN)</label><input data-txt="story_badge_en" value="${esc(txtVal('story_badge_en'))}" class="adm-inp txt-inp" /></div>
+              <div class="sm:col-span-2"><label class="adm-lbl">Ana Hikaye Başlığı (EN)</label><input data-txt="story_title_en" value="${esc(txtVal('story_title_en'))}" class="adm-inp txt-inp" /></div>
+              <div class="sm:col-span-2"><label class="adm-lbl">Ana Hikaye Başlığı (TH)</label><input data-txt="story_title_th" value="${esc(txtVal('story_title_th'))}" class="adm-inp txt-inp" /></div>
+              <div class="sm:col-span-2"><label class="adm-lbl">1. Paragraf (İngilizce)</label><textarea rows="3" data-txt="story_p1_en" class="adm-inp txt-inp">${esc(txtVal('story_p1_en'))}</textarea></div>
+              <div class="sm:col-span-2"><label class="adm-lbl">1. Paragraf (Tayca)</label><textarea rows="3" data-txt="story_p1_th" class="adm-inp txt-inp">${esc(txtVal('story_p1_th'))}</textarea></div>
+              <div class="sm:col-span-2"><label class="adm-lbl">2. Paragraf (İngilizce)</label><textarea rows="3" data-txt="story_p2_en" class="adm-inp txt-inp">${esc(txtVal('story_p2_en'))}</textarea></div>
+              <div class="sm:col-span-2"><label class="adm-lbl">2. Paragraf (Tayca)</label><textarea rows="3" data-txt="story_p2_th" class="adm-inp txt-inp">${esc(txtVal('story_p2_th'))}</textarea></div>
+            </div>
+          </div>`;
+        wireCommonSlotUploads(storyBox);
+
+        const promoGrid = document.getElementById('promoCardsEditorGrid');
+        promoGrid.innerHTML = `
+          <div><label class="adm-lbl">Alt Kırmızı Gel-Al Kart Başlığı (EN)</label><input data-txt="line_card_title_en" value="${esc(txtVal('line_card_title_en'))}" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Alt Kırmızı Gel-Al Kart Başlığı (TH)</label><input data-txt="line_card_title_th" value="${esc(txtVal('line_card_title_th'))}" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Gel-Al Kart Açıklaması (EN — Boşsa otomatik)</label><input data-txt="line_card_desc_en" value="${esc(txtVal('line_card_desc_en'))}" placeholder="Otomatik hesaplanır" class="adm-inp txt-inp" /></div>
+          <div><label class="adm-lbl">Google Yorum Kart Başlığı (EN)</label><input data-txt="rev_card_title_en" value="${esc(txtVal('rev_card_title_en'))}" class="adm-inp txt-inp" /></div>
+        `;
+      }
+
+      /* ========================================================================= */
+      /* SEKME 4 ÇİZİMİ: MAĞAZA BİLGİLERİ, SAATLER, HARİTA & LOGOLAR                */
+      /* ========================================================================= */
+      function renderStoreTab() {
+        const logoGrid = document.getElementById('logosEditorGrid');
+        logoGrid.innerHTML = LOGO_SLOTS.map(lg => {
+          const ov = state.menu_overrides[lg.key];
+          const src = ov ? resolvePreviewSrc(ov) : lg.defaultSrc;
+          return `
+          <div class="rounded-2xl bg-[#1A0E0A] border border-white/10 p-4 space-y-2.5 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-white">${esc(lg.label)}</div>
+              <div class="mt-1"><span class="dim-badge">📐 ${lg.w} × ${lg.h} px (${lg.ratio})</span></div>
+              <div class="mt-2.5 h-24 rounded-xl bg-black/45 border border-white/10 p-2 flex items-center justify-center overflow-hidden">
+                <img src="${esc(src)}" alt="${esc(lg.label)}" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <label class="flex-1 py-1.5 px-2 rounded-lg bg-[#D62828] hover:bg-[#B91C1C] text-white text-[11px] font-extrabold text-center cursor-pointer">
+                📤 Logo Değiştir
+                <input type="file" accept="image/png,image/webp,image/jpeg" data-slot="${esc(lg.key)}" data-w="${lg.w}" data-h="${lg.h}" data-alpha="1" data-label="${esc(lg.label)}" class="hidden slot-upload-inp" />
+              </label>
+              ${ov ? `<button type="button" data-reset-slot="${esc(lg.key)}" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-stone-300 text-[10px] font-bold border-0 cursor-pointer">Sıfırla</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+        wireCommonSlotUploads(logoGrid);
+
+        const cfgGrid = document.getElementById('configEditorGrid');
+        cfgGrid.innerHTML = `
+          <div><label class="adm-lbl">Açılış Saati (Bangkok SS:DD)</label><input data-cfg="hoursOpen" value="${esc(cfgVal('hoursOpen'))}" class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">Kapanış Saati (Bangkok SS:DD)</label><input data-cfg="hoursClose" value="${esc(cfgVal('hoursClose'))}" class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">LINE Official ID</label><input data-cfg="lineId" value="${esc(cfgVal('lineId'))}" class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">Telefon Numarası (Boşsa gizlenir)</label><input data-cfg="phone" value="${esc(cfgVal('phone'))}" placeholder="+66 ..." class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">Ücretsiz Sos Alt Limiti (฿)</label><input type="number" data-cfg="pickupMin" value="${esc(cfgVal('pickupMin'))}" class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">Google Place ID (Girilince Google Yorum kartı açılır)</label><input data-cfg="googlePlaceId" value="${esc(cfgVal('googlePlaceId'))}" placeholder="ChIJ..." class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">Semt Rozeti (EN)</label><input data-cfg="areaBadge" value="${esc(cfgVal('areaBadge'))}" class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">Semt Rozeti (TH)</label><input data-cfg="areaBadgeTh" value="${esc(cfgVal('areaBadgeTh'))}" class="adm-inp cfg-inp" /></div>
+          <div class="md:col-span-2"><label class="adm-lbl">Açık Adres (İngilizce)</label><input data-cfg="address" value="${esc(cfgVal('address'))}" class="adm-inp cfg-inp" /></div>
+          <div class="md:col-span-2"><label class="adm-lbl">Açık Adres (Tayca — Taksi/Kurye Kopyalama Metni)</label><input data-cfg="addressTh" value="${esc(cfgVal('addressTh'))}" class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">BTS / MRT Ulaşım Satırı (EN)</label><input data-cfg="transit" value="${esc(cfgVal('transit'))}" class="adm-inp cfg-inp" /></div>
+          <div><label class="adm-lbl">BTS / MRT Ulaşım Satırı (TH)</label><input data-cfg="transitTh" value="${esc(cfgVal('transitTh'))}" class="adm-inp cfg-inp" /></div>
+          <div class="md:col-span-2"><label class="adm-lbl">Google Harita Konum Sorgusu (Harita iFrame &amp; Yol Tarifi Linki)</label><input data-cfg="mapsQuery" value="${esc(cfgVal('mapsQuery'))}" class="adm-inp cfg-inp" /></div>
+        `;
+      }
+
+      /* Ortak görsel yükleme & sıfırlama bağlayıcı */
+      function wireCommonSlotUploads(rootEl) {
+        rootEl.querySelectorAll('.slot-upload-inp').forEach(inp => {
           inp.addEventListener('change', async e => {
             const f = e.target.files && e.target.files[0];
+            e.target.value = '';
             if (!f) return;
             try {
-              const u = await uploadImageAndGetUrl(f, 2400);
-              state.menu_overrides[inp.dataset.mid] = u;
+              const url = await smartFitAndUpload(f, {
+                label: inp.dataset.label,
+                w: Number(inp.dataset.w) || 2400,
+                h: Number(inp.dataset.h) || 1800,
+                alpha: inp.dataset.alpha === '1'
+              });
+              if (!url) return;
+              state.menu_overrides[inp.dataset.slot] = url;
               await persistState();
-              renderMenus();
-              toast('Ürün fotoğrafı güncellendi!');
+              renderAllTabs();
             } catch (err) { toast(err.message || 'Yükleme hatası', true); }
           });
         });
-        grid.querySelectorAll('[data-reset-mid]').forEach(btn => {
+
+        rootEl.querySelectorAll('[data-reset-slot]').forEach(btn => {
           btn.addEventListener('click', async () => {
-            delete state.menu_overrides[btn.dataset.resetMid];
+            delete state.menu_overrides[btn.dataset.resetSlot];
             await persistState();
-            renderMenus();
-            toast('Orijinal ürün fotoğrafına dönüldü.');
+            renderAllTabs();
           });
         });
       }
 
+      function collectAllFormInputsIntoState() {
+        document.querySelectorAll('.txt-inp').forEach(inp => {
+          setTxtVal(inp.dataset.txt, inp.value);
+        });
+        document.querySelectorAll('.cfg-inp').forEach(inp => {
+          const k = inp.dataset.cfg;
+          const v = (k === 'pickupMin' || k === 'giftValue') ? (parseInt(inp.value, 10) || 0) : inp.value.trim();
+          if (String(v) === String(DEFAULT_CONFIG[k])) delete state.config_overrides[k];
+          else state.config_overrides[k] = v;
+        });
+      }
+
+      function renderAllTabs() {
+        renderSlidesTab();
+        renderMenusTab();
+        renderHomeTab();
+        renderStoreTab();
+      }
+
+      /* ---------- Tüm Yazı Değişikliklerini Kaydet Butonu ---------- */
+      document.getElementById('saveAllTopBtn').addEventListener('click', async () => {
+        try {
+          collectAllFormInputsIntoState();
+          await persistState();
+        } catch (err) { toast(err.message || 'Kayıt hatası', true); }
+      });
+
+      /* ---------- Yeni Ek Slayt Ekleme ---------- */
+      document.getElementById('newSlideFile').addEventListener('change', async e => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f) return;
+        try {
+          const url = await smartFitAndUpload(f, { label: 'Yeni Üst Vitrin Slaydı (16:9)', w: 3840, h: 2140 });
+          if (!url) return;
+          state.slides.push({
+            id: 'sl_' + Date.now().toString(36),
+            src: url,
+            fit: 'cover',
+            active: true,
+            title_en: document.getElementById('newTitleEn').value.trim(),
+            title_th: document.getElementById('newTitleTh').value.trim(),
+            sub_en: document.getElementById('newSubEn').value.trim(),
+            sub_th: ''
+          });
+          document.getElementById('newTitleEn').value = '';
+          document.getElementById('newTitleTh').value = '';
+          document.getElementById('newSubEn').value = '';
+          await persistState();
+          renderSlidesTab();
+        } catch (err) { toast(err.message || 'Slayt eklenemedi', true); }
+      });
+
+      /* ---------- Yeni Menü Ürünü Ekleme ---------- */
+      document.getElementById('openNewItemModalBtn').addEventListener('click', () => {
+        document.getElementById('newItemModal').classList.remove('hidden');
+      });
+      document.getElementById('niCancelBtn').addEventListener('click', () => {
+        document.getElementById('newItemModal').classList.add('hidden');
+      });
+      document.getElementById('niSaveBtn').addEventListener('click', async () => {
+        const en = document.getElementById('niEn').value.trim();
+        if (!en) return toast('İngilizce ürün adı zorunludur.', true);
+        const id = 'menu-custom-' + Date.now().toString(36);
+        state.custom_menu_items.push({
+          id,
+          cat: document.getElementById('niCat').value || 'wrap',
+          en,
+          th: document.getElementById('niTh').value.trim() || en,
+          en_d: document.getElementById('niEnD').value.trim(),
+          th_d: document.getElementById('niThD').value.trim(),
+          s: Math.max(1, parseInt(document.getElementById('niS').value, 10) || 159),
+          a: Math.max(1, parseInt(document.getElementById('niA').value, 10) || 209),
+          sold_out: false,
+          img: ''
+        });
+        document.getElementById('newItemModal').classList.add('hidden');
+        await persistState();
+        renderMenusTab();
+      });
+
+      document.getElementById('menuSearchInp').addEventListener('input', renderMenusTab);
+      document.getElementById('menuCatFilter').addEventListener('change', renderMenusTab);
+
+      /* ---------- Sekme Geçişleri ---------- */
+      document.querySelectorAll('.adm-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          collectAllFormInputsIntoState();
+          const target = btn.dataset.tab;
+          ['slides', 'menus', 'home', 'store'].forEach(t => {
+            document.getElementById('tab_' + t).classList.toggle('hidden', t !== target);
+          });
+          document.querySelectorAll('.adm-tab').forEach(b => {
+            const on = b.dataset.tab === target;
+            b.className = 'adm-tab px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0 whitespace-nowrap ' +
+              (on ? 'bg-[#D62828] text-white' : 'bg-white/10 text-stone-200');
+          });
+        });
+      });
+
+      /* ---------- Yedek İndir / Yükle / Fabrika Sıfırlama ---------- */
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        collectAllFormInputsIntoState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'istanbul_express_site_yedek.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      });
+      document.getElementById('importJsonInp').addEventListener('change', async e => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          state = normalizeState(parsed);
+          await persistState();
+          renderAllTabs();
+        } catch (_e) { toast('Geçersiz JSON yedek dosyası.', true); }
+      });
+      document.getElementById('factoryResetBtn').addEventListener('click', async () => {
+        if (!window.confirm('Sitedeki TÜM özel görsel ve yazı değişikliklerini silip orijinal fabrika ayarlarına dönmek istediğinize emin misiniz?')) return;
+        state = emptyState();
+        await persistState();
+        renderAllTabs();
+      });
+
+      /* ---------- Giriş & Oturum ---------- */
       async function enterDashboard() {
         document.getElementById('loginScreen').classList.add('hidden');
         document.getElementById('adminApp').classList.remove('hidden');
         document.getElementById('modeBadge').textContent = serverMode
-          ? 'Canlı Sunucu Bağlantısı Aktif'
-          : 'Statik Yayın Modu (Tarayıcı Önizleme + GitHub Yayın)';
+          ? 'Canlı Kasa Sunucusu Bağlantısı Aktif'
+          : 'Statik Yayın Modu (Anlık Tarayıcı Önizleme + GitHub Canlı Yayın)';
         document.getElementById('ghSyncOpenBtn').classList.toggle('hidden', serverMode);
         await loadMediaState();
-        renderSlides();
-        renderMenus();
+        renderAllTabs();
       }
 
-      /* ---------- Yeni Slayt Ekleme ---------- */
-      document.getElementById('newSlideFile').addEventListener('change', async e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        try {
-          const url = await uploadImageAndGetUrl(f, 3840);
-          const titleEn = document.getElementById('newTitleEn').value.trim();
-          const titleTh = document.getElementById('newTitleTh').value.trim();
-          const fit = document.getElementById('newFitMode').value === 'contain' ? 'contain' : 'cover';
-          state.slides.push({
-            id: 'sl_' + Date.now().toString(36),
-            src: url,
-            fit,
-            active: true,
-            title_en: titleEn,
-            title_th: titleTh
-          });
-          document.getElementById('newTitleEn').value = '';
-          document.getElementById('newTitleTh').value = '';
-          e.target.value = '';
-          await persistState();
-          renderSlides();
-          toast('Yeni vitrin görseli eklendi!');
-        } catch (err) {
-          toast(err.message || 'Görsel eklenemedi', true);
-        }
-      });
-
-      /* ---------- Sekme Geçişleri ---------- */
-      document.getElementById('tabBtnSlides').addEventListener('click', () => {
-        document.getElementById('secSlides').classList.remove('hidden');
-        document.getElementById('secMenus').classList.add('hidden');
-        document.getElementById('tabBtnSlides').className = 'px-4 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
-        document.getElementById('tabBtnMenus').className = 'px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
-      });
-      document.getElementById('tabBtnMenus').addEventListener('click', () => {
-        document.getElementById('secMenus').classList.remove('hidden');
-        document.getElementById('secSlides').classList.add('hidden');
-        document.getElementById('tabBtnMenus').className = 'px-4 py-2 rounded-xl bg-[#D62828] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
-        document.getElementById('tabBtnSlides').className = 'px-4 py-2 rounded-xl bg-white/10 text-stone-200 text-xs font-extrabold uppercase tracking-wider cursor-pointer border-0';
-      });
-      document.getElementById('menuSearchInp').addEventListener('input', renderMenus);
-
-      /* ---------- Şifre Göster / Gizle ---------- */
       document.getElementById('togglePwBtn').addEventListener('click', () => {
         const inp = document.getElementById('admPass');
         const show = inp.type === 'password';
@@ -587,27 +1543,21 @@
         document.getElementById('togglePwBtn').textContent = show ? 'Gizle' : 'Göster';
       });
 
-      /* ---------- Giriş Formu Doğrulaması ---------- */
       document.getElementById('loginForm').addEventListener('submit', async e => {
         e.preventDefault();
         const errEl = document.getElementById('loginErr');
         const btn = document.getElementById('loginBtn');
         errEl.classList.add('hidden');
-
         if (Date.now() < lockedUntil) {
-          const sec = Math.ceil((lockedUntil - Date.now()) / 1000);
-          errEl.textContent = `Çok fazla hatalı deneme yapıldı. Lütfen ${sec} saniye bekleyin.`;
+          errEl.textContent = `Çok fazla hatalı deneme. Lütfen ${Math.ceil((lockedUntil - Date.now()) / 1000)} sn bekleyin.`;
           errEl.classList.remove('hidden');
           return;
         }
-
         const email = document.getElementById('admEmail').value.trim().toLowerCase();
-        const pass  = document.getElementById('admPass').value;
+        const pass = document.getElementById('admPass').value;
         btn.disabled = true;
         btn.textContent = 'Doğrulanıyor...';
-
         try {
-          /* 1. Önce canlı arka uç sunucusunu (/qr/api/admin/login) dene */
           let apiHandled = false;
           try {
             const res = await fetch('../api/admin/login', {
@@ -622,26 +1572,18 @@
               const out = await res.json();
               serverMode = true;
               csrfToken = out.csrf_token || '';
+              sessionStorage.setItem('ie_static_admin_ok', '1');
               await enterDashboard();
               return;
             }
           } catch (netErr) {
             if (apiHandled) throw netErr;
           }
-
-          /* 2. Statik GitHub Pages Kipi: 600.000 turlu PBKDF2-HMAC-SHA256 + sabit zamanlı doğrulama */
-          const [emBits, crBits] = await Promise.all([
-            pbkdf2Bytes(email, EMAIL_SALT_HEX),
-            pbkdf2Bytes(email + ':' + pass, CRED_SALT_HEX)
-          ]);
-          const okEm = constantTimeEqualHex(emBits, EMAIL_HASH_HEX);
-          const okCr = constantTimeEqualHex(crBits, CRED_HASH_HEX);
-          if (!okEm || !okCr) {
-            failCount += 1;
-            if (failCount >= 5) lockedUntil = Date.now() + 60000;
+          const emBytes = await pbkdf2Bytes(email, EMAIL_SALT_HEX);
+          const crBytes = await pbkdf2Bytes(email + ':' + pass, CRED_SALT_HEX);
+          if (!constantTimeEqualHex(emBytes, EMAIL_HASH_HEX) || !constantTimeEqualHex(crBytes, CRED_HASH_HEX)) {
             throw new Error('E-posta adresi veya şifre hatalı.');
           }
-          failCount = 0;
           sessionStorage.setItem('ie_static_admin_ok', '1');
           await enterDashboard();
         } catch (err) {
@@ -661,8 +1603,9 @@
         window.location.reload();
       });
 
-      /* ---------- GitHub API ile Herkese Canlı Yayınlama ---------- */
+      /* ---------- GitHub API ile Herkese Yayınlama ---------- */
       document.getElementById('ghSyncOpenBtn').addEventListener('click', () => {
+        collectAllFormInputsIntoState();
         document.getElementById('ghModal').classList.remove('hidden');
       });
       document.getElementById('ghCloseBtn').addEventListener('click', () => {
@@ -672,12 +1615,9 @@
       async function ghPutFile(token, repoPath, base64Content, msg) {
         const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/${repoPath}`;
         const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
-        let sha = undefined;
+        let sha;
         const getRes = await fetch(apiUrl, { headers });
-        if (getRes.ok) {
-          const cur = await getRes.json();
-          sha = cur.sha;
-        }
+        if (getRes.ok) sha = (await getRes.json()).sha;
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers,
@@ -690,30 +1630,31 @@
         const token = document.getElementById('ghTokenInp').value.trim();
         const stEl = document.getElementById('ghStatusMsg');
         if (!token) return toast('Lütfen GitHub Token girin.', true);
+        collectAllFormInputsIntoState();
         stEl.classList.remove('hidden');
-        stEl.textContent = 'Görseller GitHub Pages deposuna yükleniyor...';
+        stEl.textContent = 'Görseller ve metinler GitHub Pages deposuna yükleniyor...';
         try {
           const exportState = JSON.parse(JSON.stringify(state));
+          const uploadDataUriIfNeeded = async (val) => {
+            if (!val || !val.startsWith('data:image/')) return val;
+            const isPng = val.startsWith('data:image/png');
+            const b64 = val.split(',')[1];
+            const rnd = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
+            const path = `custom_uploads/adm_${rnd}.${isPng ? 'png' : 'jpg'}`;
+            await ghPutFile(token, path, b64, `Upload media ${path}`);
+            return path;
+          };
           for (const sl of exportState.slides) {
-            if (sl.src && sl.src.startsWith('data:image/')) {
-              const b64 = sl.src.split(',')[1];
-              const rnd = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
-              const path = `custom_uploads/adm_${rnd}.jpg`;
-              await ghPutFile(token, path, b64, `Upload custom slide ${path}`);
-              sl.src = path;
-            }
+            sl.src = await uploadDataUriIfNeeded(sl.src);
           }
           for (const [k, v] of Object.entries(exportState.menu_overrides)) {
-            if (v && v.startsWith('data:image/')) {
-              const b64 = v.split(',')[1];
-              const rnd = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
-              const path = `custom_uploads/adm_${rnd}.jpg`;
-              await ghPutFile(token, path, b64, `Upload custom photo ${path}`);
-              exportState.menu_overrides[k] = path;
-            }
+            exportState.menu_overrides[k] = await uploadDataUriIfNeeded(v);
+          }
+          for (const ci of (exportState.custom_menu_items || [])) {
+            ci.img = await uploadDataUriIfNeeded(ci.img);
           }
           const jsonB64 = btoa(unescape(encodeURIComponent(JSON.stringify(exportState, null, 2))));
-          await ghPutFile(token, 'custom_media.json', jsonB64, 'Update custom_media.json from Admin Panel');
+          await ghPutFile(token, 'custom_media.json', jsonB64, 'Update site CMS state from Admin Panel');
           state = exportState;
           await idbSet('custom_media', state);
           stEl.textContent = 'Başarıyla yayınlandı! 20 saniye içinde tüm cihazlarda aktif olacak.';
@@ -724,7 +1665,6 @@
         }
       });
 
-      /* ---------- Açılışta Aktif Oturum Kontrolü ---------- */
       (async () => {
         try {
           const r = await fetch('../api/admin/session', { cache: 'no-store' });
@@ -733,6 +1673,7 @@
             if (s && s.authenticated) {
               serverMode = true;
               csrfToken = s.csrf_token || '';
+              sessionStorage.setItem('ie_static_admin_ok', '1');
               await enterDashboard();
               return;
             }
