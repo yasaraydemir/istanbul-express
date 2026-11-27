@@ -1372,8 +1372,9 @@
       if (!s) return '';
       if (/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) return s;
       if (/^blob:/i.test(s)) return s;
-      if (/^https?:\/\/[A-Za-z0-9.:/_%+-]+$/i.test(s) && !s.includes('..')) return s;
-      if (/^[A-Za-z0-9._/-]+$/.test(s) && !s.includes('..') && !s.startsWith('//')) return s;
+      /* Sürüm sorgusu (?v=…) izinli: kasanın ürün fotoğrafı /qr/api/img/<id>?v=<crc> adresiyle gelir. Tırnak / boşluk yok. */
+      if (/^https?:\/\/[A-Za-z0-9.:/_%+-]+(?:\?[A-Za-z0-9=&_.-]{1,80})?$/i.test(s) && !s.includes('..')) return s;
+      if (/^[A-Za-z0-9._/-]+(?:\?v=[A-Za-z0-9_-]{1,40})?$/.test(s) && !s.includes('..') && !s.startsWith('//')) return s;
       return '';
     }
 
@@ -1568,7 +1569,10 @@
         let catId = CATEGORY_TO_ID[r.category] || base.cat;
         if (!catId) {
           const rawCat = String(r.category || 'Specials').trim();
-          catId = 'cat_' + rawCat.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+          /* Latin harfi olmayan (Tayca) iki kategori aynı 'cat__' kimliğine düşmesin: adın kısa özeti eklenir */
+          let hsh = 0;
+          for (const ch of rawCat) hsh = (hsh * 31 + ch.codePointAt(0)) >>> 0;
+          catId = 'cat_' + rawCat.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24) + '_' + hsh.toString(36);
           if (!BASE_SECTIONS.some(s => s.id === catId) && !extraSecs.some(s => s.id === catId)) {
             extraSecs.push({ id: catId, label: rawCat });
           }
@@ -1967,15 +1971,15 @@
         } catch (_e) { /* ignore */ }
       }
       if (!loaded) {
+        /* Yönetici tarayıcısındaki kopya ile yayımlanmış dosyadan yenisi gösterilir (_saved_at) */
         const idbData = await readAdminIdbMedia();
-        if (hasAnyCmsData(idbData)) {
-          loaded = idbData;
-        } else {
-          try {
-            const r = await fetch('custom_media.json', { cache: 'no-store' });
-            if (r.ok) loaded = await r.json();
-          } catch (_e) { /* ignore */ }
-        }
+        let pub = null;
+        try {
+          const r = await fetch('custom_media.json', { cache: 'no-store' });
+          if (r.ok) pub = await r.json();
+        } catch (_e) { /* ignore */ }
+        const stamp = o => (o && typeof o === 'object' && Number(o._saved_at)) || 0;
+        loaded = (hasAnyCmsData(idbData) && (!pub || stamp(idbData) > stamp(pub))) ? idbData : pub;
       }
       if (loaded && typeof loaded === 'object') {
         CUSTOM_MEDIA = {
@@ -2525,8 +2529,9 @@
         </div>`).join('')}</div>`;
     }
     const enLabel = (list, id) => (list.find(o => o.id === id) || {}).en || id;
-    function pickupMin() { return Number(SHOP.pickup_min) || CONFIG.pickupMin; }
-    function giftValue() { const g = MENU.find(x => x.id === GIFT_DIPS[0].menu); return g ? g.s : CONFIG.giftValue; }
+    /* Sayıya zorlanır: GitHub Pages kopyasında custom_media.json sunucu süzgecinden geçmez, değer innerHTML'e yazılır */
+    function pickupMin() { return Math.max(0, Math.round(Number(SHOP.pickup_min) || Number(CONFIG.pickupMin) || 0)); }
+    function giftValue() { const g = MENU.find(x => x.id === GIFT_DIPS[0].menu); return Math.max(0, Number(g ? g.s : CONFIG.giftValue) || 0); }
     /* Gift dips the shop can hand out right now (live: only the ones the POS has in stock). */
     function giftOptions() { return GIFT_DIPS.filter(g => !LIVE || (SHOP.gift_ids || []).includes(g.menu)); }
 
