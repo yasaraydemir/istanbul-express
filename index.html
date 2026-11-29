@@ -8,6 +8,37 @@
   <meta name="theme-color" content="#24150E" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https:; base-uri 'self'; object-src 'none';" />
+  <!-- Dürüm intro gate (engine: intro/durum-intro.js). Once per 12 h per device; ?intro=1 forces, ?intro=0 disables. -->
+  <!-- Never shown to bots, reduced-motion users, deep links (#menu), the editor (?edit=1) or a customer with an open order. -->
+  <style>html.ie-intro-on::before{content:"";position:fixed;inset:0;z-index:2147482999;background:#170806}</style>
+  <script>
+    (function () {
+      var w = window, d = document, h = d.documentElement;
+      try {
+        var q = new URLSearchParams(w.location.search), f = q.get('intro'), ls = w.localStorage;
+        /* LIVE since 2026-11-29 (owner's go-ahead): shown to customers under the rules above.   */
+        /* Set `INTRO_LIVE = false` to go back to preview-only (then only ?intro=1 shows it).    */
+        var INTRO_LIVE = true;
+        var ok = f === '1' || (INTRO_LIVE && f !== '0' && q.get('edit') !== '1' && !w.location.hash &&
+          !/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent) &&
+          !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
+          !ls.getItem('ie_order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) > 432e5);
+        if (!ok || !w.WebGL2RenderingContext) return;
+        var v = '10', b = 'intro/';
+        w.__IE_INTRO = 1; w.__IE_INTRO_V = v;
+        h.classList.add('ie-intro-on');
+        w.__IE_INTRO_IMG = ['out_c.jpg', 'out_n.jpg', 'in_c.jpg', 'in_n.jpg', 'a.png'].map(function (n) {
+          var i = new Image(); i.src = b + n + '?v=' + v; return i;
+        });
+        var s = d.createElement('script');
+        s.src = b + 'durum-intro.js?v=' + v; s.async = true;
+        s.onerror = function () { w.__IE_INTRO = 0; h.classList.remove('ie-intro-on'); };
+        d.head.appendChild(s);
+        /* Failsafe: the page is never left covered if the engine does not arrive. */
+        setTimeout(function () { if (!w.__IE_INTRO_UP) { w.__IE_INTRO = 0; h.classList.remove('ie-intro-on'); } }, 4000);
+      } catch (_e) { w.__IE_INTRO = 0; h.classList.remove('ie-intro-on'); }
+    })();
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Istanbul Express" />
   <meta property="og:title" content="Istanbul Express — Authentic Döner from Türkiye | Bangkok" />
