@@ -74,6 +74,44 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .hero-text-shadow { text-shadow: 0 2px 0 rgba(74, 6, 4, 0.92), 0 8px 24px rgba(48, 3, 2, 0.44); }
+    /* Hero stage: every item is a named hotspot; hovering (or focusing) it lights a glow around the item and its name tag. */
+    .hero-items { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+    .hi { position: absolute; z-index: 2; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+    .hi:hover, .hi:focus-visible { z-index: 4; }
+    .hi-halo { position: absolute; z-index: 1; pointer-events: none; background-size: 100% 100%; background-repeat: no-repeat; opacity: 0; transition: opacity .2s ease; mix-blend-mode: screen; }
+    .hi:hover + .hi-halo, .hi:focus-visible + .hi-halo, .hi:active + .hi-halo { opacity: 1; }
+    .hi-tag {
+      position: absolute; left: 50%; transform: translateX(-50%); z-index: 3;
+      display: inline-flex; flex-direction: column; align-items: center; white-space: nowrap;
+      padding: .34em .85em .36em; border-radius: 999px;
+      background: rgba(24, 7, 6, .93); border: 1px solid rgba(250, 204, 21, .78); color: #FFFBEB;
+      font-size: clamp(7px, .74vw, 14px); font-weight: 700; line-height: 1.1; letter-spacing: .07em; text-transform: uppercase;
+      box-shadow: 0 .35em 1em rgba(0, 0, 0, .5);
+      transition: transform .18s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .hi-tag--main { font-size: clamp(8px, .98vw, 19px); border-radius: 1.05em; padding: .42em 1em .46em; }
+    .hi-sub { display: block; margin-top: .28em; font-size: .6em; letter-spacing: .09em; color: #FDE047; transition: color .18s ease; }
+    .hi:hover .hi-tag, .hi:focus-visible .hi-tag {
+      background: #FACC15; border-color: #FEF08A; color: #180706; transform: translateX(-50%) scale(1.1);
+      box-shadow: 0 0 1.5em rgba(250, 204, 21, .6), 0 .35em 1em rgba(0, 0, 0, .5);
+    }
+    .hi:hover .hi-sub, .hi:focus-visible .hi-sub { color: #5A0A10; }
+    .hi-tag--group { display: none; pointer-events: none; }
+    @media (max-width: 899px) {
+      .hi-tag--side { display: none; }
+      .hi:hover .hi-tag--side, .hi:focus-visible .hi-tag--side { display: inline-flex; }
+      .hi-tag--group { display: inline-flex; }
+    }
+    @media (max-width: 639px) {
+      .hi-tag { font-size: 7px; padding: .3em .7em; }
+      .hi-tag--main { font-size: 7.5px; padding: .34em .75em; }
+      .hi-sub { display: none; }
+      /* phone: keep the outer name tags clear of the slider arrows, and the bottom captions inside the photo */
+      .hi[data-hi="tombik"] .hi-tag { margin-left: 38px; }
+      .hi[data-hi="burger"] .hi-tag { margin-left: -38px; }
+      .hi-tag--group { transform: translate(-50%, -50%); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hi-tag, .hi-halo { transition: none; } .hi:hover .hi-tag, .hi:focus-visible .hi-tag { transform: translateX(-50%); } }
     .sticker-pill {
       font-family: 'Oswald', 'Segoe UI Black', 'Arial Black', sans-serif;
       text-shadow: 0 2px 0 rgba(0,0,0,0.16);
@@ -271,15 +309,15 @@
               <!-- Desktop Overlaid Headline Between Sides Box & Cold Drinks -->
               <div class="slide0-ui hidden md:block absolute top-2.5 lg:top-3.5 inset-x-0 z-20 px-4 text-center pointer-events-none">
                 <div class="max-w-3xl mx-auto">
-                  <div aria-hidden="true" class="font-display md:text-[34px] lg:text-[46px] xl:text-[54px] font-bold uppercase tracking-[0.015em] leading-[0.95] whitespace-nowrap hero-text-shadow">
+                  <div aria-hidden="true" style="font-size:clamp(22px,2.8vw,54px)" class="font-display font-bold uppercase tracking-[0.015em] leading-[0.95] whitespace-nowrap hero-text-shadow">
                     <span data-cms="s0_h1_white" class="text-white">AUTHENTIC DÖNER</span>
                     <span class="text-[#FACC15]"> <span data-cms="s0_h1_gold">FROM TÜRKİYE</span></span>
                   </div>
-                  <p class="text-[12px] lg:text-[12.5px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-1 max-w-xl mx-auto hero-text-shadow">
+                  <p style="font-size:clamp(9.5px,.94vw,12.5px)" class="font-semibold tracking-wide text-[#FFFBEB]/95 mt-1 max-w-xl mx-auto hero-text-shadow">
                     <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span id="heroTagMid" data-cms="s0_sub_mid" data-no-i18n>Stone-Oven Turkish Tombik</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span data-cms="s0_sub_right">Fresh Daily House Sauces</span>
                   </p>
-                  <div class="mt-1">
-                    <span data-cms="s0_zero_badge" class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10.5px] lg:text-[11px] font-extrabold uppercase tracking-wider text-[#FDE047] shadow-xs">
+                  <div class="mt-1 hidden lg:block">
+                    <span data-cms="s0_zero_badge" style="font-size:clamp(8.5px,.84vw,11px)" class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 font-extrabold uppercase tracking-wider text-[#FDE047] shadow-xs">
                       0% Service Charge &bull; Store Prices Direct
                     </span>
                   </div>
@@ -289,7 +327,7 @@
               <img
                 id="heroRedImg"
                 data-cms-img="builtin_0" data-w="3840" data-h="1940"
-                src="red_hero_stage_tombik_4k.jpg"
+                src="red_hero_stage_v6.jpg"
                 width="3840"
                 height="1940"
                 fetchpriority="high"
@@ -298,16 +336,28 @@
                 class="w-full h-full object-cover block"
               />
 
-              <!-- Direct Grilled-Meat Weight Badges Positioned Directly Over Tombik, Dürüm & Burger -->
-              <button type="button" onclick="heroPillGo(0)" class="slide0-ui absolute left-[14.8%] top-[48.5%] md:top-[47.5%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
-                <span data-cms-single="s0_w0_en">MIN. 100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
-              </button>
-              <button type="button" onclick="heroPillGo(1)" class="slide0-ui absolute left-1/2 top-[41.8%] md:top-[41.2%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
-                <span data-cms-single="s0_w1_en">MIN. 120G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
-              </button>
-              <button type="button" onclick="heroPillGo(2)" class="slide0-ui absolute left-[84.0%] top-[50.5%] md:top-[49.2%] -translate-x-1/2 -translate-y-1/2 z-10 inline-flex items-center gap-1 px-2 py-0.5 sm:px-3 sm:py-1 lg:px-3.5 lg:py-1 rounded-full bg-[#180706]/95 border border-[#FACC15]/85 text-[#FDE047] font-display text-[8px] sm:text-[11px] lg:text-[13.5px] font-bold uppercase tracking-wider shadow-[0_6px_16px_rgba(0,0,0,0.55)] whitespace-nowrap cursor-pointer hover:scale-105 transition-transform">
-                <span data-cms-single="s0_w2_en">MIN. 100G GRILLED MEAT</span><span class="text-[#FACC15] text-[8px] sm:text-[10px]" aria-hidden="true">&#9662;</span>
-              </button>
+              <!-- Named hotspots over the stage photo: each item glows and its name tag lights up on hover/focus.
+                   Generated by design-system/hero-bake/hero_kur.py (do not edit between the markers by hand). -->
+              <!-- HERO-ITEMS-START -->
+              <div id="heroItems" class="slide0-ui hero-items">
+              <button type="button" class="hi" data-hi="tombik" onclick="heroPillGo(0)" aria-label="Tombik chicken döner" style="left:3.25%;top:18.87%;width:26.82%;height:37.32%"><span class="hi-tag hi-tag--main font-display" style="top:102.41%"><span id="heroTagName0" data-cms="s0_pill0" data-no-i18n>TOMBIK CHICKEN DÖNER</span><span class="hi-sub" data-cms-single="s0_w0_en">MIN. 100G GRILLED MEAT</span></span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_tombik.webp" style="left:0.39%;top:13.2%;width:32.55%;height:48.66%"></i>
+              <button type="button" class="hi" data-hi="durum" onclick="heroPillGo(1)" aria-label="Chicken döner wrap" style="left:31.51%;top:17.37%;width:36.98%;height:45.26%"><span class="hi-tag hi-tag--main font-display" style="top:101.99%"><span id="heroTagName1" data-cms="s0_pill1" data-no-i18n>CHICKEN DÖNER WRAP</span><span class="hi-sub" data-cms-single="s0_w1_en">MIN. 120G GRILLED MEAT</span></span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_durum.webp" style="left:28.65%;top:11.7%;width:42.71%;height:56.6%"></i>
+              <button type="button" class="hi" data-hi="burger" onclick="heroPillGo(2)" aria-label="Cheese dönerburger" style="left:67.45%;top:14.85%;width:31.25%;height:43.66%"><span class="hi-tag hi-tag--main font-display" style="top:99.08%"><span id="heroTagName2" data-cms="s0_pill2" data-no-i18n>CHEESE DÖNERBURGER</span><span class="hi-sub" data-cms-single="s0_w2_en">MIN. 100G GRILLED MEAT</span></span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_burger.webp" style="left:64.58%;top:9.18%;width:35.42%;height:55%"></i>
+              <button type="button" class="hi" data-hi="patates" onclick="openMenuPage('side')" aria-label="Fries, nuggets and onion rings" style="left:7.89%;top:69.17%;width:16.54%;height:26.8%"><span class="hi-tag hi-tag--side font-display" style="top:102.32%">FRIES · NUGGETS · ONION RINGS</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_patates.webp" style="left:5.03%;top:63.51%;width:22.27%;height:36.49%"></i>
+              <button type="button" class="hi" data-hi="sos-garlic" onclick="openMenuPage('sauce')" aria-label="Istanbul garlic dip" style="left:33.44%;top:82.78%;width:6.25%;height:9.95%"><span class="hi-tag hi-tag--side font-display" style="top:109.73%">GARLIC</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_sos-garlic.webp" style="left:30.57%;top:77.11%;width:11.98%;height:21.29%"></i>
+              <button type="button" class="hi" data-hi="sos-ranch" onclick="openMenuPage('sauce')" aria-label="Fresh herb ranch dip" style="left:40.1%;top:82.78%;width:6.38%;height:10%"><span class="hi-tag hi-tag--side font-display" style="top:109.16%">RANCH</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_sos-ranch.webp" style="left:37.24%;top:77.11%;width:12.11%;height:21.34%"></i>
+              <button type="button" class="hi" data-hi="sos-spicy" onclick="openMenuPage('sauce')" aria-label="Creamy spicy dip" style="left:46.77%;top:82.78%;width:6.43%;height:9.9%"><span class="hi-tag hi-tag--side font-display" style="top:110.3%">SPICY</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_sos-spicy.webp" style="left:43.91%;top:77.11%;width:12.16%;height:21.24%"></i>
+              <button type="button" class="hi" data-hi="sos-cheese" onclick="openMenuPage('sauce')" aria-label="Cheddar cheese dip" style="left:53.49%;top:82.78%;width:6.38%;height:9.95%"><span class="hi-tag hi-tag--side font-display" style="top:109.73%">CHEDDAR</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_sos-cheese.webp" style="left:50.62%;top:77.11%;width:12.11%;height:21.29%"></i>
+              <button type="button" class="hi" data-hi="sos-sweetchili" onclick="openMenuPage('sauce')" aria-label="Thai sweet chili dip" style="left:60.21%;top:82.78%;width:6.35%;height:9.95%"><span class="hi-tag hi-tag--side font-display" style="top:109.73%">SWEET CHILI</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_sos-sweetchili.webp" style="left:57.34%;top:77.11%;width:12.08%;height:21.29%"></i>
+              <button type="button" class="hi" data-hi="icecek-ayran" onclick="openMenuPage('drink')" aria-label="Ayran yogurt drink" style="left:74.09%;top:67.32%;width:5%;height:27.06%"><span class="hi-tag hi-tag--side font-display" style="top:108.2%">AYRAN</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_icecek-ayran.webp" style="left:71.22%;top:61.65%;width:10.73%;height:38.35%"></i>
+              <button type="button" class="hi" data-hi="icecek-cola" onclick="openMenuPage('drink')" aria-label="Coca-Cola" style="left:78.88%;top:66.5%;width:3.91%;height:28.35%"><span class="hi-tag hi-tag--side font-display" style="top:106.19%">COKE</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_icecek-cola.webp" style="left:76.02%;top:60.83%;width:9.63%;height:39.17%"></i>
+              <button type="button" class="hi" data-hi="icecek-fanta" onclick="openMenuPage('drink')" aria-label="Fanta orange" style="left:82.24%;top:69.84%;width:5.42%;height:25.77%"><span class="hi-tag hi-tag--side font-display" style="top:103.81%">FANTA</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_icecek-fanta.webp" style="left:79.38%;top:64.17%;width:11.15%;height:35.83%"></i>
+              <button type="button" class="hi" data-hi="icecek-sprite" onclick="openMenuPage('drink')" aria-label="Sprite" style="left:87.26%;top:67.06%;width:4.8%;height:26.44%"><span class="hi-tag hi-tag--side font-display" style="top:111.7%">SPRITE</span></button><i class="hi-halo" aria-hidden="true" data-src="hero/halo_icecek-sprite.webp" style="left:79.92%;top:61.39%;width:15%;height:37.78%"></i>
+              <span class="hi-tag hi-tag--group font-display" style="left:16.16%;top:96.6%">CRISPY SIDES</span>
+              <span class="hi-tag hi-tag--group font-display" style="left:50%;top:93.7%">5 HOUSE DIPS</span>
+              <span class="hi-tag hi-tag--group font-display" style="left:83.07%;top:96.6%">COLD DRINKS</span>
+              </div>
+              <!-- HERO-ITEMS-END -->
             </div>
           </div>
 
@@ -870,8 +920,8 @@
       "logo_icon": "logos/istanbul_express_ikon_500.png",
       "logo_wide": "logos/istanbul_express_uzun_1000.png",
       "logo_banner": "logos/istanbul_express_tek_satir_2000.png",
-      "red_stage": "red_hero_stage_tombik_4k.jpg",
-      "red_stage_chicken": "red_hero_stage_tombik_4k.jpg",
+      "red_stage": "red_hero_stage_v6.jpg",
+      "red_stage_chicken": "red_hero_stage_v6.jpg",
       "storefront": "logos/ie_40m2_dis_cephe_v5.jpg",
       "spit_heritage": "spit_heritage.jpg",
       "menu-c462bd08": "menu_photos/menu-c462bd08.jpg",
@@ -1184,6 +1234,16 @@
     ];
     const HERO = { kofte: HERO_BREAD_STAGE, chicken: HERO_BREAD_STAGE };
     function heroPillGo(i) { const set = kofteOn() ? HERO.kofte : HERO.chicken; openMenuPage(set[i].cat); }
+    /* Glow sprites of the hero hotspots are only needed on hover: fetch them once the page has settled (or on the first pointer move). */
+    function loadHeroHalos() {
+      document.querySelectorAll('.hi-halo[data-src]').forEach(el => {
+        el.style.backgroundImage = 'url("' + el.getAttribute('data-src') + '")';
+        el.removeAttribute('data-src');
+      });
+    }
+    if (document.readyState === 'complete') setTimeout(loadHeroHalos, 900);
+    else window.addEventListener('load', () => setTimeout(loadHeroHalos, 900), { once: true });
+    document.addEventListener('pointerover', loadHeroHalos, { once: true, passive: true });
 
     /* ---------- Language (EN default, Thai when the phone is Thai) ---------- */
     const TH = {
@@ -1204,6 +1264,10 @@
       '0% Service Charge • Store Prices Direct': 'ราคาสุทธิ 0% ค่าบริการ • ราคาหน้าร้านไม่บวกเพิ่ม',
       'MIN. 100G GRILLED MEAT': 'เนื้อไก่ย่างขั้นต่ำ 100g',
       'MIN. 120G GRILLED MEAT': 'เนื้อไก่ย่างขั้นต่ำ 120g',
+      'FRIES · NUGGETS · ONION RINGS': 'เฟรนช์ฟรายส์ · นักเก็ต · หอมทอด',
+      'GARLIC': 'การ์ลิค', 'RANCH': 'แรนช์', 'SPICY': 'สไปซี่', 'CHEDDAR': 'เชดดาร์ชีส', 'SWEET CHILI': 'น้ำจิ้มไก่',
+      'AYRAN': 'ไอยรัน', 'COKE': 'โค้ก', 'FANTA': 'แฟนต้า', 'SPRITE': 'สไปรท์',
+      '5 HOUSE DIPS': 'ดิปซอส 5 รส', 'COLD DRINKS': 'เครื่องดื่มเย็น',
       'TOMBIK CHICKEN DÖNER': 'แซนด์วิชทอมบิกไก่เคบับ',
       '100g Weighed Chicken • Toasted Sesame Bread': 'ชั่งเนื้อไก่ 100g • ขนมปังงาตุรกีย่างกรอบ',
       'CHICKEN DÖNER WRAP': 'เคบับไก่แรป',
@@ -1483,6 +1547,9 @@
         if (img && img.getAttribute('src') !== stage) img.setAttribute('src', stage);
         if (img) img.alt = stageAlt;
       });
+      /* The named hotspots are measured for the built-in stage photo; a custom photo from /admin gets none. */
+      const heroItems = document.getElementById('heroItems');
+      if (heroItems) heroItems.classList.toggle('hidden', stage !== ASSETS.red_stage);
       const ov0Img = document.getElementById('slide0OverrideImg');
       const useFullBleedS0 = Boolean(ov0 && !showS0Ui);
       if (ov0Img) {
@@ -1499,6 +1566,7 @@
       heroSet.forEach((p, i) => {
         setText('heroPillLabel' + i, T(p.en, p.th));
         setText('heroPillSub' + i, T(p.sub, p.sub_th));
+        setText('heroTagName' + i, T(p.en, p.th));
       });
       setText('heroTagMid', T('Stone-Oven Turkish Tombik', 'ขนมปังทอมบิกเตาหินตุรกี'));
       const pillarKofte = document.getElementById('pillarKofte');
