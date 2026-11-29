@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#24150E" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https:; base-uri 'self'; object-src 'none';" />
-  <!-- Dürüm intro gate (engine: intro/durum-intro.js). Once per 12 h per device; ?intro=1 forces, ?intro=0 disables. -->
+  <!-- Dürüm intro gate (engine: intro/durum-intro.js). Shown on every page load; ?intro=1 forces, ?intro=0 disables. -->
   <!-- Never shown to bots, reduced-motion users, deep links (#menu), the editor (?edit=1) or a customer with an open order. -->
   <style>html.ie-intro-on::before{content:"";position:fixed;inset:0;z-index:2147482999;background:#170806}</style>
   <script>
@@ -19,10 +19,13 @@
         /* LIVE since 2026-11-29 (owner's go-ahead): shown to customers under the rules above.   */
         /* Set `INTRO_LIVE = false` to go back to preview-only (then only ?intro=1 shows it).    */
         var INTRO_LIVE = true;
+        /* How often one device sees it. 0 = every page load, refresh included (owner's choice, 2026-11-29). */
+        /* 432e5 = once per 12 hours.                                                                        */
+        var INTRO_EVERY_MS = 0;
         var ok = f === '1' || (INTRO_LIVE && f !== '0' && q.get('edit') !== '1' && !w.location.hash &&
           !/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent) &&
           !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
-          !ls.getItem('ie_order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) > 432e5);
+          !ls.getItem('ie_order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) >= INTRO_EVERY_MS);
         if (!ok || !w.WebGL2RenderingContext) return;
         var v = '11', b = 'intro/';
         w.__IE_INTRO = 1; w.__IE_INTRO_V = v;
