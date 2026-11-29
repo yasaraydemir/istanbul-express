@@ -27,7 +27,7 @@
           !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
           !ls.getItem('ie_order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) >= INTRO_EVERY_MS);
         if (!ok || !w.WebGL2RenderingContext) return;
-        var v = '16', b = 'intro/';
+        var v = '17', b = 'intro/';
         w.__IE_INTRO = 1; w.__IE_INTRO_V = v;
         h.classList.add('ie-intro-on');
         /* Intro textures: desktop and tablet get the 1.5x colour pair, phones the light one. */

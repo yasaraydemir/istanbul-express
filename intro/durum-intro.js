@@ -79,14 +79,14 @@
   /* SCENE-START — görsele bağlı ayarlar (cm). foto_al.py gerçek fotoğraf gelince bu bloğu yeniden yazar. */
   var SCENE = {
     photo: 1,                          /* 1: gerçek fotoğraf (ışık fotoğrafın kendisinde), 0: kodla üretilmiş çizim */
-    win: [4.36, 22.88, 0.50, 8.50],
-    cnt: [5.16, 22.08, 1.15, 7.85],
+    win: [4.39, 22.88, 0.50, 8.50],
+    cnt: [5.19, 22.08, 1.15, 7.85],
     body: [12.25, 4.50, 9.93, 3.35],
-    hot: [13.62, 4.50, 8.36, 2.80],
+    hot: [13.63, 4.50, 8.35, 2.80],
     face: [3.22, 4.50, 1.30, 2.30],
     center: [12.25, 4.50],
     size: [21.26, 7.91],
-    tease: [10.03, 4.50],
+    tease: [10.05, 4.50],
     /* etiket: [x, y, taraf, metin sırası] — iç görseldeki malzemenin yeri */
     anchors: [[9.30, 6.60, 1, 0], [19.70, 7.06, 1, 1], [9.05, 2.53, -1, 2], [20.45, 3.00, -1, 3], [15.60, 4.05, -1, 4]]
   };
@@ -470,7 +470,7 @@
     'float h=smoothstep(0.45,0.85,texture(uHeat,clamp(uv,0.,1.)).r)*body;' +
     'vec2 f=(cm-' + v2(SCENE.face[0] - HX, SCENE.face[1] - HY) + ')/' + v2(SCENE.face[2], SCENE.face[3]) + ';' +
     'float pt=0.55+0.45*sin(cm.x*0.9+uTime*0.23)*sin(cm.x*0.37-uTime*0.11+1.7);' +     /* gövde boyunca birkaç ayrı duman kolu (düz perde olmasın) */
-    'return h+0.80*exp(-dot(f,f))+0.80*pt*body*(1.-h);}' +                             /* kapalıyken de tüter: presten yeni çıkmış lavaş */
+    'return h+0.65*exp(-dot(f,f))+0.80*pt*body*(1.-h);}' +                             /* kapalıyken de tüter: presten yeni çıkmış lavaş */
     'void main(){' +
     'vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);' +
     'float R=uRes.y;vec2 s=p/R;float t=uTime;' +
@@ -483,7 +483,7 @@
     'acc+=src(p+vec2(sway*fk/6.,fk*0.040*R))*(1.-fk/8.)*smoothstep(0.,2.4,fk);}' +
     'acc/=2.5;' +
     'float wisp=smoothstep(0.30,0.80,n1*0.55+n2*0.40+n3*0.22-0.08);' +
-    'float a=clamp(acc*wisp*(0.46+0.12*uProg+0.24*uHold)*uIn,0.,0.46);' +
+    'float a=clamp(acc*wisp*(0.46+0.12*uProg+0.14*uHold)*uIn,0.,0.46);' +
     'vec2 cq=((uInv*vec3(p,1.)).xy-0.5)*vec2(24.5,9.0);' +
     'vec2 dq=abs(cq-' + v2(SCENE.body[0] - HX, SCENE.body[1] - HY) + ')-' + v2(SCENE.body[2], SCENE.body[3]) + ';' +
     'float onb=1.-smoothstep(-0.6,0.8,length(max(dq,0.))+min(max(dq.x,dq.y),0.));' +
