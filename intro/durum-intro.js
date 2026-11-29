@@ -76,22 +76,22 @@
   /* SCENE-START — görsele bağlı ayarlar (cm). foto_al.py gerçek fotoğraf gelince bu bloğu yeniden yazar. */
   var SCENE = {
     photo: 1,                          /* 1: gerçek fotoğraf (ışık fotoğrafın kendisinde), 0: kodla üretilmiş çizim */
-    win: [4.11, 23.50, 0.64, 8.35],
-    cnt: [4.91, 22.70, 1.29, 7.70],
-    body: [12.25, 4.49, 10.90, 3.20],
-    hot: [13.80, 4.49, 8.80, 2.65],
-    face: [2.25, 4.49, 1.30, 2.30],
-    center: [12.25, 4.49],
-    size: [23.19, 7.61],
-    tease: [10.05, 4.49],
+    win: [4.20, 23.82, 0.76, 7.28],
+    cnt: [5.00, 23.02, 1.41, 6.63],
+    body: [12.25, 4.50, 10.90, 3.17],
+    hot: [14.01, 4.02, 8.91, 2.06],
+    face: [2.25, 4.50, 1.30, 2.30],
+    center: [12.25, 4.50],
+    size: [23.19, 7.53],
+    tease: [10.20, 4.02],
     /* etiket: [x, y, taraf, metin sırası] — iç görseldeki malzemenin yeri */
-    anchors: [[19.20, 4.55, 1, 0], [14.10, 6.80, 1, 1], [6.33, 2.58, -1, 2], [11.95, 2.85, -1, 3]]
+    anchors: [[16.20, 4.40, 1, 0], [21.50, 6.45, 1, 1], [10.60, 2.70, -1, 2], [5.80, 3.20, -1, 3]]
   };
   /* SCENE-END */
   var ANCHORS = SCENE.anchors, TEASE = SCENE.tease, PH = SCENE.photo ? '1.' : '0.';
   /* Etkileşim: true = açık uçtan katlı uca sürükleyince fermuar gibi açılır; false = basılı tutunca ısıyla açılır. */
   var ZIP = true;
-  var ZX0 = SCENE.cnt[0] - 0.6, ZX1 = SCENE.cnt[1] + 0.3, ZYC = SCENE.hot[1];
+  var ZX0 = SCENE.cnt[0] - 0.6, ZX1 = SCENE.cnt[1] + 0.3, ZYC = SCENE.body[1];   /* fermuar gövdenin ortasından iner */
   var ZIP_SLOPE = 0.8, ZIP_GAIN = 0.35;        /* V açıklığının eğimi ve kenar yumuşaklığı */
   function v2(a, b) { return 'vec2(' + a.toFixed(3) + ',' + b.toFixed(3) + ')'; }
 
