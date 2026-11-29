@@ -27,10 +27,13 @@
           !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
           !ls.getItem('ie_order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) >= INTRO_EVERY_MS);
         if (!ok || !w.WebGL2RenderingContext) return;
-        var v = '13', b = 'intro/';
+        var v = '14', b = 'intro/';
         w.__IE_INTRO = 1; w.__IE_INTRO_V = v;
         h.classList.add('ie-intro-on');
-        w.__IE_INTRO_IMG = ['out_c.jpg', 'out_n.jpg', 'in_c.jpg', 'in_n.jpg', 'a.png'].map(function (n) {
+        /* Intro textures: desktop and tablet get the 1.5x colour pair, phones the light one. */
+        var hi = (Math.min(w.innerWidth, w.innerHeight) >= 700 || w.innerWidth >= 900) ? '2' : '';
+        w.__IE_INTRO_HI = hi;
+        w.__IE_INTRO_IMG = ['out_c' + hi + '.jpg', 'out_n.jpg', 'in_c' + hi + '.jpg', 'in_n.jpg', 'a.png'].map(function (n) {
           var i = new Image(); i.src = b + n + '?v=' + v; return i;
         });
         var s = d.createElement('script');

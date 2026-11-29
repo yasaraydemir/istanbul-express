@@ -24,7 +24,8 @@
   var BASE = cs && cs.src ? cs.src.replace(/[^\/]*(\?.*)?$/, '') : 'intro/';
   var ROOT = BASE.replace(/intro\/$/, '');
   var VER = W.__IE_INTRO_V || '1';
-  var NAMES = ['out_c.jpg', 'out_n.jpg', 'in_c.jpg', 'in_n.jpg', 'a.png'];
+  var HI = W.__IE_INTRO_HI || '';     /* '2': büyük ekran için 1,5 kat renk dokuları (kapı seçer) */
+  var NAMES = ['out_c' + HI + '.jpg', 'out_n.jpg', 'in_c' + HI + '.jpg', 'in_n.jpg', 'a.png'];
   var SEEN_KEY = 'ie_intro_ts';
 
   /* ------------------------------------------------------------------ dil */
@@ -284,7 +285,14 @@
     vw = W.innerWidth; vh = W.innerHeight;
     if (!vw || !vh) return;                       /* görünüm henüz ölçülmedi: kare döngüsü yeniden dener */
     var mem = navigator.deviceMemory || 8;
-    dpr = Math.min(W.devicePixelRatio || 1, mem <= 4 ? 1.5 : 2) * (S.slow ? 0.72 : 1);
+    dpr = Math.min(W.devicePixelRatio || 1, mem <= 4 ? 1.5 : 2);
+    if (S.slow) {
+      /* Yavaş cihaz: yüksek yoğunluklu ekranda %72'ye iner ama bir CSS pikselinin altına düşmez (1x ekranda  */
+      /* düşürmek görüntüyü bulanıklaştırıyordu); yalnız çok büyük tuvalde piksel bütçesi uygulanır.          */
+      dpr = Math.max(Math.min(1, dpr), dpr * 0.72);
+      var pxN = vw * vh * dpr * dpr;
+      if (pxN > 3.2e6) dpr *= Math.sqrt(3.2e6 / pxN);
+    }
     var cw = Math.max(2, Math.round(vw * dpr)), ch = Math.max(2, Math.round(vh * dpr));
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     var a = vw / vh, t = Math.min(1, Math.max(0, (a - 0.78) / (1.45 - 0.78)));
@@ -699,10 +707,12 @@
     var kin = ease(S.inT / 0.9);
 
     /* kare süresi yüksekse çözünürlüğü bir kez düşür */
-    if (!S.slow && S.frames < 50) {
+    /* Sayfa yüklenirken (ilk 1,2 sn), sekme arkadayken ve tek tük takılmalarda ölçülmez: bunlar cihazın   */
+    /* hızını göstermez. 90 karenin çoğu 25 kare/sn'nin altındaysa cihaz yavaş sayılır.                    */
+    if (!S.slow && S.frames < 90 && S.inT > 1.2 && !D.hidden && rdt < 0.25) {
       S.frames++;
-      if (S.frames > 10) S.acc += Math.min(0.1, rdt);
-      if (S.frames === 50 && S.acc / 40 > 0.027) { S.slow = 1; layout(); }
+      if (rdt > 0.040) S.acc++;
+      if (S.frames === 90 && S.acc > 54) { S.slow = 1; layout(); }
     }
 
     var holding = (S.down || S.key) && S.phase === 'play';
