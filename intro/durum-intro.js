@@ -40,29 +40,31 @@
   var TH = detectLang() === 'th';
   var COARSE = !!(W.matchMedia && W.matchMedia('(pointer: coarse)').matches);
   var T = TH ? {
-    aria: 'เคบับไก่แรป — ลากเพื่อเปิดดูข้างใน',
-    title: 'เคบับไก่แรป',
+    aria: 'เคบับไก่แรปชีสยืด — ลากเพื่อเปิดดูข้างใน',
+    title: 'เคบับไก่แรปชีสยืด',
     sub: 'ห่อแป้งย่างร้อนๆ',
     hint: COARSE ? 'กดค้างเพื่อดูข้างใน' : 'คลิกค้างเพื่อดูข้างใน',
     keep: 'กดค้างไว้…',
     hintDown: 'ลากลงเพื่อเปิดดูข้างใน',
     hintSide: 'ลากไปทางขวาเพื่อเปิดดูข้างใน',
     keepZip: 'ลากต่อไป…',
+    letGo: 'ปล่อยเพื่อเปิด',
     done: 'ยินดีต้อนรับสู่ Istanbul Express',
     skip: 'ข้าม',
-    labels: ['เนื้อไก่ย่างสไลซ์ 120 กรัม', 'เฟรนช์ฟรายส์กรอบ', 'ซอสการ์ลิค', 'แตงกวาดอง']
+    labels: ['เนื้อไก่ย่างสไลซ์ 120 กรัม', 'เฟรนช์ฟรายส์กรอบ', 'ซอสการ์ลิค', 'แตงกวาดอง', 'ชีสยืดเยิ้ม']
   } : {
-    aria: 'Chicken döner wrap — drag to look inside',
-    title: 'Chicken Döner Wrap',
+    aria: 'Cheese chicken döner wrap — drag to look inside',
+    title: 'Cheese Chicken Döner Wrap',
     sub: 'Flat-pressed · served hot',
     hint: COARSE ? 'Press & hold to look inside' : 'Click & hold to look inside',
     keep: 'Keep holding…',
     hintDown: 'Drag down to unwrap',
     hintSide: 'Drag right to unwrap',
     keepZip: 'Keep going…',
+    letGo: 'Let go to open',
     done: 'Welcome to Istanbul Express',
     skip: 'Skip',
-    labels: ['120g chicken döner', 'Crispy fries', 'House garlic sauce', 'Tangy pickles']
+    labels: ['120g chicken döner', 'Crispy fries', 'House garlic sauce', 'Tangy pickles', 'Melted stretchy cheese']
   };
 
   /* ------------------------------------------------------------------ sabitler (cm, tuval 24,5 x 9) */
@@ -76,16 +78,16 @@
   /* SCENE-START — görsele bağlı ayarlar (cm). foto_al.py gerçek fotoğraf gelince bu bloğu yeniden yazar. */
   var SCENE = {
     photo: 1,                          /* 1: gerçek fotoğraf (ışık fotoğrafın kendisinde), 0: kodla üretilmiş çizim */
-    win: [4.20, 23.82, 0.76, 7.28],
-    cnt: [5.00, 23.02, 1.41, 6.63],
-    body: [12.25, 4.50, 10.90, 3.17],
-    hot: [14.01, 4.02, 8.91, 2.06],
-    face: [2.25, 4.50, 1.30, 2.30],
+    win: [4.29, 22.88, 0.50, 8.50],
+    cnt: [5.09, 22.08, 1.15, 7.85],
+    body: [12.25, 4.50, 9.93, 3.35],
+    hot: [13.59, 4.50, 8.39, 2.80],
+    face: [3.22, 4.50, 1.30, 2.30],
     center: [12.25, 4.50],
-    size: [23.19, 7.53],
-    tease: [10.20, 4.02],
+    size: [21.26, 7.91],
+    tease: [9.99, 4.50],
     /* etiket: [x, y, taraf, metin sırası] — iç görseldeki malzemenin yeri */
-    anchors: [[16.20, 4.40, 1, 0], [21.50, 6.45, 1, 1], [10.60, 2.70, -1, 2], [5.80, 3.20, -1, 3]]
+    anchors: [[9.30, 6.60, 1, 0], [19.70, 7.06, 1, 1], [9.05, 2.53, -1, 2], [20.45, 3.00, -1, 3], [15.60, 4.05, -1, 4]]
   };
   /* SCENE-END */
   var ANCHORS = SCENE.anchors, TEASE = SCENE.tease, PH = SCENE.photo ? '1.' : '0.';
@@ -93,6 +95,9 @@
   var ZIP = true;
   var ZX0 = SCENE.cnt[0] - 0.6, ZX1 = SCENE.cnt[1] + 0.3, ZYC = SCENE.body[1];   /* fermuar gövdenin ortasından iner */
   var ZIP_SLOPE = 0.8, ZIP_GAIN = 0.35;        /* V açıklığının eğimi ve kenar yumuşaklığı */
+  /* Fermuar yalnız kullanıcının sürüklemesiyle iner (kendi kendine açılmaz). Parmak kadar yol alır;        */
+  /* ZIP_RELEASE oranını geçtikten sonra bırakılırsa kalanı kendisi açılır, daha önce bırakılırsa yerinde kalır. */
+  var ZIP_RELEASE = 0.80, ZIP_DRAG = 1.15;
   function v2(a, b) { return 'vec2(' + a.toFixed(3) + ',' + b.toFixed(3) + ')'; }
 
   /* ------------------------------------------------------------------ stil + iskelet */
@@ -227,7 +232,7 @@
     px: 0, py: 0, hasPtr: false, follow: 0, lx: -0.5, ly: -0.58, tx: 0, ty: 0, gx: 0, gy: 0, g0: null,
     idle: 0, teaseT: 0, teased: false, auto: false, autoT: 0, fillT: 0, doneT: 0, exitT: 0, flash: 0, labN: 0,
     slow: 0, frames: 0, acc: 0,
-    z: ZX0 - 0.6, zt: 0, zfill: 0, land: false
+    z: ZX0 - 0.6, zt: 0, zfill: 0, land: false, grabX: 0, grabZ: 0, hintK: ''
   };
   function hintText() { return ZIP ? (S.land ? T.hintSide : T.hintDown) : T.hint; }
   if (/[?&]introdebug=1/.test(W.location.search)) {
@@ -247,6 +252,7 @@
     W.removeEventListener('resize', layout);
     W.removeEventListener('keydown', onKeyDown, true);
     W.removeEventListener('keyup', onKeyUp, true);
+    W.removeEventListener('blur', onBlur);
     W.removeEventListener('deviceorientation', onTilt);
     D.removeEventListener('visibilitychange', onVis);
     HTML.classList.remove('ie-intro-on');
@@ -595,7 +601,8 @@
   function release() {
     S.holdT = 0;
     root.classList.remove('iei-down');
-    if (S.phase === 'play') hintEl.textContent = hintText();
+    if (ZIP && S.phase === 'play' && S.prog >= ZIP_RELEASE) { S.phase = 'fill'; S.fillT = 0; return; }
+    if (S.phase === 'play') { hintEl.textContent = hintText(); S.hintK = ''; }
   }
   root.addEventListener('pointerdown', function (ev) {
     if (ev.target === skipBtn || (ev.button && ev.button !== 0)) return;
@@ -604,6 +611,8 @@
     S.down = true;
     try { root.setPointerCapture(ev.pointerId); } catch (_e) { /* yok say */ }
     press();
+    S.grabX = toSprite(S.px, S.py)[0];
+    S.grabZ = S.z;
   });
   root.addEventListener('pointermove', function (ev) { setPtr(ev); });
   function up() { if (S.down) { S.down = false; if (!S.key) release(); } }
@@ -629,6 +638,8 @@
     S.gx = Math.max(-1, Math.min(1, (ev.gamma - S.g0[0]) / 28));
     S.gy = Math.max(-1, Math.min(1, (ev.beta - S.g0[1]) / 28));
   }
+  /* Pencere odağı kaybederse tuş/parmak bırakılmış sayılır: "basılı" durumu takılı kalıp çıkışı kilitlemesin. */
+  function onBlur() { if (S.key) { S.key = false; if (!S.down) release(); } up(); }
   function onVis() {
     if (D.hidden) cancelAnimationFrame(raf);
     else if (started && !dead) { S.last = 0; raf = requestAnimationFrame(frame); }
@@ -701,20 +712,23 @@
         if (holding) {
           S.holdT += rdt;
           S.idle = 0;
-          target = S.z + (S.key ? 13 : 5) * rdt;                      /* yalnız basılı tutmak da yavaşça açar */
-          if (S.hasPtr && S.down) target = Math.max(target, Math.min(ZX1 + 0.5, toSprite(S.px, S.py)[0] + 0.35));
-        } else if (!S.everDown) {
+          if (S.key) target = S.z + 13 * rdt;                            /* klavye: Boşluk/Enter basılıyken iner */
+          else if (S.hasPtr && S.down) target = Math.min(ZX1 + 0.5, S.grabZ + (toSprite(S.px, S.py)[0] - S.grabX) * ZIP_DRAG);
+          var hk = S.prog >= ZIP_RELEASE ? 'go' : 'keep';
+          if (hk !== S.hintK) { S.hintK = hk; hintEl.textContent = hk === 'go' ? T.letGo : T.keepZip; }
+        } else {
           S.idle += rdt;
-          if (S.idle > IDLE_TEASE && !S.auto) {
+          if (!S.everDown && S.idle > IDLE_TEASE) {
             if (!S.teased) { S.teased = true; pulseEl.classList.add('on'); }
             var kt = Math.min(1, (S.idle - IDLE_TEASE) / 0.6);
-            S.zt = kt * (2.0 + 0.5 * Math.sin((S.idle - IDLE_TEASE) * 2.4));   /* küçük açıklık nefes alır: "çek beni" */
+            S.zt = kt * (1.0 + 0.3 * Math.sin((S.idle - IDLE_TEASE) * 2.4));   /* tutamağın altında küçük bir aralık: "çek beni" */
+          } else if (S.everDown && S.idle > 1.5 && !pulseEl.classList.contains('on')) {
+            pulseEl.classList.add('on');                                   /* yarıda bırakıldıysa tutamak yeniden çağırır */
           }
-          if (S.idle > IDLE_AUTO) { S.auto = true; pulseEl.classList.remove('on'); }
         }
-        if (S.auto) { if (S.zt > 0) { S.z += S.zt; S.zt = 0; } target = S.z + 13 * rdt; }
-        stepZip(rdt, target, 48);
-        if (S.z >= ZX1 - 0.6) { S.phase = 'fill'; S.fillT = 0; }
+        stepZip(rdt, target, 60);
+        /* Tuş ya da parmak basılıyken sona varılsa bile beklenir: açılma ve ana sayfaya geçiş yalnız bırakınca başlar. */
+        if (!holding && S.z >= ZX1 - 0.6) { S.phase = 'fill'; S.fillT = 0; }
       } else if (S.phase === 'fill') {
         S.fillT += rdt;
         S.zfill = Math.min(1, S.fillT / 0.4);
@@ -723,7 +737,7 @@
       } else if (S.phase === 'done') {
         S.doneT += rdt;
         stepZip(rdt, S.z, 0);
-        if (S.doneT > DONE_HOLD) leave(false);
+        if (S.doneT > DONE_HOLD && !S.down && !S.key) leave(false);       /* basılı tutulurken ana sayfaya geçilmez */
       } else if (S.phase === 'exit') {
         S.exitT += rdt;
       }
@@ -869,6 +883,7 @@
     W.addEventListener('resize', layout);
     W.addEventListener('keydown', onKeyDown, true);
     W.addEventListener('keyup', onKeyUp, true);
+    W.addEventListener('blur', onBlur);
     D.addEventListener('visibilitychange', onVis);
     if (W.DeviceOrientationEvent && typeof W.DeviceOrientationEvent.requestPermission !== 'function') {
       W.addEventListener('deviceorientation', onTilt);
