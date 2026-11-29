@@ -678,16 +678,19 @@
     raf = requestAnimationFrame(frame);
     if (W.innerWidth !== vw || W.innerHeight !== vh) layout();
     if (!vw || !vh) return;
-    var dt = S.last ? Math.max(0, Math.min(0.05, (now - S.last) / 1000)) : 0.016;
+    /* rdt: gerçekten geçen süre (zamanlayıcılar, fermuarın yolu); dt: yumuşatma adımı (en çok 50 ms).   */
+    /* Kare hızı düşse de giriş gerçek saatle ilerler; uzun duraklamada tek adım yarım saniyeyi geçmez. */
+    var rdt = S.last ? Math.max(0, Math.min(0.5, (now - S.last) / 1000)) : 0.016;
+    var dt = Math.min(0.05, rdt);
     S.last = now;
     S.time += dt;
-    S.inT += dt;
+    S.inT += rdt;
     var kin = ease(S.inT / 0.9);
 
     /* kare süresi yüksekse çözünürlüğü bir kez düşür */
     if (!S.slow && S.frames < 50) {
       S.frames++;
-      if (S.frames > 10) S.acc += dt;
+      if (S.frames > 10) S.acc += Math.min(0.1, rdt);
       if (S.frames === 50 && S.acc / 40 > 0.027) { S.slow = 1; layout(); }
     }
 
@@ -696,33 +699,33 @@
       if (S.phase === 'play') {
         var target = S.z;
         if (holding) {
-          S.holdT += dt;
+          S.holdT += rdt;
           S.idle = 0;
-          target = S.z + (S.key ? 13 : 5) * dt;                      /* yalnız basılı tutmak da yavaşça açar */
+          target = S.z + (S.key ? 13 : 5) * rdt;                      /* yalnız basılı tutmak da yavaşça açar */
           if (S.hasPtr && S.down) target = Math.max(target, Math.min(ZX1 + 0.5, toSprite(S.px, S.py)[0] + 0.35));
         } else if (!S.everDown) {
-          S.idle += dt;
-          if (S.idle > IDLE_TEASE) {
+          S.idle += rdt;
+          if (S.idle > IDLE_TEASE && !S.auto) {
             if (!S.teased) { S.teased = true; pulseEl.classList.add('on'); }
             var kt = Math.min(1, (S.idle - IDLE_TEASE) / 0.6);
             S.zt = kt * (2.0 + 0.5 * Math.sin((S.idle - IDLE_TEASE) * 2.4));   /* küçük açıklık nefes alır: "çek beni" */
           }
           if (S.idle > IDLE_AUTO) { S.auto = true; pulseEl.classList.remove('on'); }
         }
-        if (S.auto) { if (S.zt > 0) { S.z += S.zt; S.zt = 0; } target = S.z + 13 * dt; }
-        stepZip(dt, target, 48);
+        if (S.auto) { if (S.zt > 0) { S.z += S.zt; S.zt = 0; } target = S.z + 13 * rdt; }
+        stepZip(rdt, target, 48);
         if (S.z >= ZX1 - 0.6) { S.phase = 'fill'; S.fillT = 0; }
       } else if (S.phase === 'fill') {
-        S.fillT += dt;
+        S.fillT += rdt;
         S.zfill = Math.min(1, S.fillT / 0.4);
-        stepZip(dt, ZX1 + 6, 40);
+        stepZip(rdt, ZX1 + 6, 40);
         if (S.zfill >= 1) finishReveal();
       } else if (S.phase === 'done') {
-        S.doneT += dt;
-        stepZip(dt, S.z, 0);
+        S.doneT += rdt;
+        stepZip(rdt, S.z, 0);
         if (S.doneT > DONE_HOLD) leave(false);
       } else if (S.phase === 'exit') {
-        S.exitT += dt;
+        S.exitT += rdt;
       }
     } else if (S.phase === 'play') {
       if (holding) {
