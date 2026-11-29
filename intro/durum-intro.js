@@ -52,7 +52,7 @@
     letGo: 'ปล่อยเพื่อเปิด',
     done: 'ยินดีต้อนรับสู่ Istanbul Express',
     skip: 'ข้าม',
-    labels: ['เนื้อไก่ย่างสไลซ์ 120 กรัม', 'เฟรนช์ฟรายส์กรอบ', 'ซอสการ์ลิค', 'แตงกวาดอง', 'ชีสยืดเยิ้ม']
+    labels: ['เนื้อไก่ย่างสไลซ์ 120 กรัม', 'เฟรนช์ฟรายส์กรอบ', 'ซอสการ์ลิค', 'แตงกวาดอง', 'ชีสยืดเยิ้ม', 'ซอสครีมมี่สไปซี่']
   } : {
     aria: 'Cheese chicken döner wrap — drag to look inside',
     title: 'Cheese Chicken Döner Wrap',
@@ -65,7 +65,7 @@
     letGo: 'Let go to open',
     done: 'Welcome to Istanbul Express',
     skip: 'Skip',
-    labels: ['120g chicken döner', 'Crispy fries', 'House garlic sauce', 'Tangy pickles', 'Melted stretchy cheese']
+    labels: ['120g chicken döner', 'Crispy fries', 'House garlic sauce', 'Tangy pickles', 'Melted stretchy cheese', 'Creamy spicy sauce']
   };
 
   /* ------------------------------------------------------------------ sabitler (cm, tuval 24,5 x 9) */
@@ -79,16 +79,16 @@
   /* SCENE-START — görsele bağlı ayarlar (cm). foto_al.py gerçek fotoğraf gelince bu bloğu yeniden yazar. */
   var SCENE = {
     photo: 1,                          /* 1: gerçek fotoğraf (ışık fotoğrafın kendisinde), 0: kodla üretilmiş çizim */
-    win: [4.39, 22.88, 0.50, 8.50],
-    cnt: [5.19, 22.08, 1.15, 7.85],
-    body: [12.25, 4.50, 9.93, 3.35],
-    hot: [13.63, 4.50, 8.35, 2.80],
-    face: [3.22, 4.50, 1.30, 2.30],
-    center: [12.25, 4.50],
-    size: [21.26, 7.91],
-    tease: [10.05, 4.50],
+    win: [4.37, 22.85, 0.50, 8.49],
+    cnt: [5.17, 22.05, 1.15, 7.84],
+    body: [12.24, 4.49, 9.90, 3.35],
+    hot: [13.61, 4.49, 8.34, 2.80],
+    face: [3.24, 4.49, 1.30, 2.30],
+    center: [12.24, 4.49],
+    size: [21.21, 7.89],
+    tease: [10.03, 4.49],
     /* etiket: [x, y, taraf, metin sırası] — iç görseldeki malzemenin yeri */
-    anchors: [[9.30, 6.60, 1, 0], [19.70, 7.06, 1, 1], [9.05, 2.53, -1, 2], [20.45, 3.00, -1, 3], [15.60, 4.05, -1, 4]]
+    anchors: [[11.90, 4.90, 1, 0], [20.60, 6.40, 1, 1], [8.90, 2.40, -1, 2], [20.15, 2.95, -1, 3], [16.90, 7.00, 1, 4], [13.90, 2.25, -1, 5]]
   };
   /* SCENE-END */
   var ANCHORS = SCENE.anchors, TEASE = SCENE.tease, PH = SCENE.photo ? '1.' : '0.';
