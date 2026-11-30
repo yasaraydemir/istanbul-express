@@ -54,7 +54,7 @@
     letGo: 'ปล่อยเพื่อเปิด',
     done: 'ยินดีต้อนรับสู่ Istanbul Express',
     skip: 'ข้าม',
-    labels: ['เนื้อไก่ย่างสไลซ์ 120 กรัม', 'เฟรนช์ฟรายส์กรอบ', 'ซอสการ์ลิค', 'แตงกวาดอง', 'ชีสยืดเยิ้ม', 'ซอสครีมมี่สไปซี่']
+    labels: ['เนื้อไก่ย่างสไลซ์ 120 กรัม', 'เฟรนช์ฟรายส์กรอบ', 'ซอสการ์ลิค', 'แตงกวาดอง', 'Gouda & มอสซาเรลล่าชีสยืดเยิ้ม', 'ซอสครีมมี่สไปซี่']
   } : LNG === 'tr' ? {
     aria: 'Kaşarlı tavuk döner dürüm — içine bakmak için sürükleyin',
     title: 'Kaşarlı Tavuk Döner Dürüm',
@@ -67,7 +67,7 @@
     letGo: 'Açmak için bırakın',
     done: "Istanbul Express'e hoş geldiniz",
     skip: 'Geç',
-    labels: ['120 g tavuk döner', 'Çıtır patates', 'Ev yapımı sarımsak sosu', 'Ekşimsi turşu', 'Uzayan erimiş kaşar', 'Kremalı acı sos']
+    labels: ['120 g tavuk döner', 'Çıtır patates', 'Ev yapımı sarımsak sosu', 'Ekşimsi turşu', 'Eriyen gouda ve mozzarella', 'Kremalı acı sos']
   } : {
     aria: 'Cheese chicken döner wrap — drag to look inside',
     title: 'Cheese Chicken Döner Wrap',
@@ -80,7 +80,7 @@
     letGo: 'Let go to open',
     done: 'Welcome to Istanbul Express',
     skip: 'Skip',
-    labels: ['120g chicken döner', 'Crispy fries', 'House garlic sauce', 'Tangy pickles', 'Melted stretchy cheese', 'Creamy spicy sauce']
+    labels: ['120g chicken döner', 'Crispy fries', 'House garlic sauce', 'Tangy pickles', 'Melting gouda & mozzarella', 'Creamy spicy sauce']
   };
 
   /* ------------------------------------------------------------------ sabitler (cm, tuval 24,5 x 9) */
