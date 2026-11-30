@@ -113,6 +113,7 @@
   var ZIP_SLOPE = 0.8, ZIP_GAIN = 0.35;        /* V açıklığının eğimi ve kenar yumuşaklığı */
   /* Fermuar yalnız kullanıcının sürüklemesiyle iner (kendi kendine açılmaz). Parmak kadar yol alır;        */
   /* ZIP_RELEASE oranını geçtikten sonra bırakılırsa kalanı kendisi açılır, daha önce bırakılırsa yerinde kalır. */
+  /* Sona kadar çekilirse bırakmadan da tamamı açılır; ana sayfaya geçiş her durumda bırakmayı bekler.          */
   var ZIP_RELEASE = 0.80, ZIP_DRAG = 1.15;
   function v2(a, b) { return 'vec2(' + a.toFixed(3) + ',' + b.toFixed(3) + ')'; }
 
@@ -753,8 +754,9 @@
           }
         }
         stepZip(rdt, target, 60);
-        /* Tuş ya da parmak basılıyken sona varılsa bile beklenir: açılma ve ana sayfaya geçiş yalnız bırakınca başlar. */
-        if (!holding && S.z >= ZX1 - 0.6) { S.phase = 'fill'; S.fillT = 0; }
+        /* Fermuar sona varınca kalan uç da açılır (basılıyken de): V açıklığı uçtaki patatesi ve turşuyu örtülü   */
+        /* bırakıyordu, etiketleri çıkmıyordu. Ana sayfaya geçiş yine yalnız bırakınca olur ('done' basılıyken bekler). */
+        if (S.z >= ZX1 - 0.6) { S.phase = 'fill'; S.fillT = 0; }
       } else if (S.phase === 'fill') {
         S.fillT += rdt;
         S.zfill = Math.min(1, S.fillT / 0.4);
