@@ -27,7 +27,7 @@
           !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
           !ls.getItem('ie_order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) >= INTRO_EVERY_MS);
         if (!ok || !w.WebGL2RenderingContext) return;
-        var v = '19', b = 'intro/';
+        var v = '20', b = 'intro/';
         w.__IE_INTRO = 1; w.__IE_INTRO_V = v;
         h.classList.add('ie-intro-on');
         /* Intro textures: desktop and tablet get the 1.5x colour pair, phones the light one. */
@@ -206,9 +206,10 @@
 
       <!-- Right Action Pills -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <div data-no-i18n role="group" aria-label="Language / ภาษา" class="flex items-center rounded-full border border-stone-300 bg-stone-50 p-0.5 text-[11px]">
+        <div data-no-i18n role="group" aria-label="Language / ภาษา / Dil" class="flex items-center rounded-full border border-stone-300 bg-stone-50 p-0.5 text-[11px]">
           <button type="button" id="langBtnEn" onclick="setLang('en')" class="min-h-[32px] px-2.5 rounded-full bg-[#24150E] text-white cursor-pointer border-0 font-extrabold">EN</button>
           <button type="button" id="langBtnTh" onclick="setLang('th')" lang="th" class="min-h-[32px] px-2.5 rounded-full bg-transparent text-stone-700 cursor-pointer border-0 font-extrabold">ไทย</button>
+          <button type="button" id="langBtnTr" onclick="setLang('tr')" lang="tr" class="min-h-[32px] px-2.5 rounded-full bg-transparent text-stone-700 cursor-pointer border-0 font-extrabold">TR</button>
         </div>
 
         <!-- Google review pill: stays hidden until CONFIG.googlePlaceId is filled in -->
@@ -978,16 +979,16 @@
       {"id": "menu-burger-klasik", "cat": "burger", "en": "Cheese Dönerburger (100g Chicken)", "en_d": "Toasted gourmet potato bun stacked with 100g weighed shaved chicken döner, melted aged Cheddar, crisp Iceberg lettuce, free house sauces & pickles.", "th": "ชีสเคบับเบอร์เกอร์ไก่ (เนื้อไก่ย่าง 100g)", "th_d": "ขนมปังมันฝรั่งย่าง ไส้เนื้อไก่ย่างสไลซ์ชั่งเน้นๆ 100 กรัม เชดดาร์ชีสละลาย ผักกาดแก้วกรอบ ฟรีซอสสูตรร้านและแตงกวาดอง"},
       {"id": "menu-doner-box-patates", "cat": "box", "en": "Chicken Döner & Fries Box (120g Chicken)", "en_d": "120g weighed shaved chicken döner served over golden crispy fries (140g pre-cooked weight), pickles & 1 free signature dip cup.", "th": "เคบับไก่ & เฟรนช์ฟรายส์ บ็อกซ์ (เนื้อไก่ย่าง 120g)", "th_d": "ชั่งเนื้อไก่ย่างสไลซ์เน้นๆ 120 กรัม เสิร์ฟบนเฟรนช์ฟรายส์กรอบ (น้ำหนักก่อนทอด 140g) แตงกวาดอง พร้อมดิปซอสฟรี 1 ถ้วย"},
       {"id": "menu-1b361c0a", "cat": "box", "en": "Chicken Döner & Butter Rice Box (120g Chicken)", "en_d": "120g weighed fire-carved chicken döner served over 200g fluffy Turkish butter rice, pickles & 1 free signature dip cup.", "th": "ข้าวเนยตุรกีหน้าเคบับไก่ บ็อกซ์ (เนื้อไก่ย่าง 120g)", "th_d": "ชั่งเนื้อไก่ย่างสไลซ์เน้นๆ 120 กรัม เสิร์ฟบนข้าวเนยตุรกีหอมนุ่ม 200 กรัม แตงกวาดอง พร้อมดิปซอสฟรี 1 ถ้วย"},
-      {"id": "menu-gym-protein-box", "cat": "box", "en": "Pure Protein Döner Box (250g Chicken)", "en_d": "Pure protein, zero bread or rice: 250g weighed shaved chicken döner (~68g protein), pickles & 2 free signature dip cups.", "th": "โปรตีนบ็อกซ์ ไก่ย่างล้วน (เนื้อไก่ย่าง 250g)", "th_d": "โปรตีนล้วน ไม่มีแป้ง ไม่มีข้าว: ชั่งเนื้อไก่ย่างสไลซ์ล้วน 250 กรัม แตงกวาดอง พร้อมดิปซอสฟรี 2 ถ้วย"},
+      {"id": "menu-gym-protein-box", "cat": "box", "en": "Pure Protein Döner Box (250g Chicken)", "en_d": "Pure protein, zero bread or rice: 250g weighed shaved chicken döner (~68g protein), pickles & 2 free signature dip cups.", "th": "โปรตีนบ็อกซ์ ไก่ย่างล้วน (เนื้อไก่ย่าง 250g)", "th_d": "โปรตีนล้วน ไม่มีแป้ง ไม่มีข้าว: ชั่งเนื้อไก่ย่างสไลซ์ล้วน 250 กรัม (โปรตีน ~68g) แตงกวาดอง พร้อมดิปซอสฟรี 2 ถ้วย"},
       {"id": "menu-kofte-tombik", "cat": "kofte", "en": "Tombik Sultan Beef Köfte (160g Beef)", "en_d": "4 griddle-seared 100% beef Sultan meatballs (160g pre-cooked beef weight) in toasted sesame Tombik bread with seared tomato, green chili, crisp Iceberg & Turkish red-pepper sauce.", "th": "แซนด์วิชทอมบิกมีทบอลเนื้อสุลต่าน (เนื้อวัว 160g)", "th_d": "มีทบอลเนื้อวัวแท้ 100% ย่างบนกระทะร้อน 4 ชิ้น (น้ำหนักเนื้อก่อนย่าง 160g) ในขนมปังงา พร้อมมะเขือเทศย่าง พริกชี้ฟ้าเขียวย่าง ผักกาดแก้ว และซอสพริกแดงตุรกี"},
-      {"id": "menu-kofte-pilav-box", "cat": "kofte", "en": "Sultan Beef Köfte Grill Platter (160g Beef)", "en_d": "3-section platter with 4 griddle-seared 100% beef Sultan meatballs (160g pre-cooked beef weight), 200g Turkish butter pilaf, green chili, seared tomato, red onion, pickles & Turkish red-pepper dip.", "th": "ชุดมีทบอลเนื้อวัวสุลต่าน + ข้าวเนย (เนื้อวัว 160g)", "th_d": "กล่อง 3 ช่อง: มีทบอลเนื้อวัวแท้ 100% ย่างสด (น้ำหนักเนื้อก่อนย่าง 160g) ข้าวเนยตุรกี 200 กรัม พริกชี้ฟ้าเขียวย่าง มะเขือเทศย่าง หอมแดง แตงกวาดอง และซอสพริกแดงตุรกี"},
+      {"id": "menu-kofte-pilav-box", "cat": "kofte", "en": "Sultan Beef Köfte Grill Platter (160g Beef)", "en_d": "3-section platter with 4 griddle-seared 100% beef Sultan meatballs (160g pre-cooked beef weight), 200g Turkish butter pilaf, green chili, seared tomato, red onion, pickles & Turkish red-pepper dip.", "th": "ชุดมีทบอลเนื้อวัวสุลต่าน + ข้าวเนย (เนื้อวัว 160g)", "th_d": "กล่อง 3 ช่อง: มีทบอลเนื้อวัวแท้ 100% ย่างสด 4 ชิ้น (น้ำหนักเนื้อก่อนย่าง 160g) ข้าวเนยตุรกี 200 กรัม พริกชี้ฟ้าเขียวย่าง มะเขือเทศย่าง หอมแดง แตงกวาดอง และซอสพริกแดงตุรกี"},
       {"id": "menu-kofte-burger", "cat": "kofte", "en": "Sultan Beef Köfteburger (120g Beef)", "en_d": "Toasted gourmet potato bun with a wide griddle-seared 100% beef Sultan köfte patty (120g pre-cooked beef weight), melted aged Cheddar, seared tomato, green chili & crisp Iceberg.", "th": "สุลต่านชีสเบอร์เกอร์เนื้อวัว (เนื้อวัว 120g)", "th_d": "ขนมปังมันฝรั่งย่าง เนื้อวัวแท้ 100% ย่างแผ่นใหญ่ (น้ำหนักเนื้อก่อนย่าง 120g) เชดดาร์ชีสละลาย มะเขือเทศย่าง พริกชี้ฟ้าเขียวย่าง และผักกาดแก้ว"},
       {"id": "menu-kofte-burger-double", "cat": "kofte", "en": "Double Sultan Beef Köfteburger (240g Beef)", "en_d": "Double-stacked griddle-seared 100% beef Sultan köfte patties (240g pre-cooked beef weight) with double melted aged Cheddar, seared tomato, green chili & crisp Iceberg on a potato bun.", "th": "ดับเบิลสุลต่านชีสเบอร์เกอร์เนื้อวัว (เนื้อวัว 240g)", "th_d": "เนื้อวัวแท้ 100% สองชั้นจัดเต็ม (น้ำหนักเนื้อก่อนย่าง 240g) เชดดาร์ชีสสองแผ่น มะเขือเทศย่าง พริกชี้ฟ้าเขียวย่าง และผักกาดแก้ว บนขนมปังมันฝรั่งย่าง"},
       {"id": "menu-ede5b72a", "cat": "combo", "en": "Chicken Döner Wrap Meal (120g Chicken)", "en_d": "Chicken Döner Wrap (120g weighed chicken) + golden crispy fries + frothy Ayran (250 ml) or cold soft drink.", "th": "ชุดคอมโบ เคบับไก่แรป (เนื้อไก่ย่าง 120g)", "th_d": "เคบับไก่แรป (เนื้อไก่ย่าง 120g) + เฟรนช์ฟรายส์กรอบ + ไอยรัน (250 มล.) หรือเครื่องดื่มเย็น"},
       {"id": "menu-combo-tombik-klasik", "cat": "combo", "en": "Tombik Chicken Döner Meal (100g Chicken)", "en_d": "Sesame Tombik Chicken Döner (100g weighed chicken) + golden crispy fries + frothy Ayran (250 ml) or cold soft drink.", "th": "ชุดคอมโบ แซนด์วิชทอมบิกไก่ (เนื้อไก่ย่าง 100g)", "th_d": "แซนด์วิชเคบับไก่ขนมปังงา (เนื้อไก่ย่าง 100g) + เฟรนช์ฟรายส์กรอบ + ไอยรัน (250 มล.) หรือเครื่องดื่มเย็น"},
       {"id": "menu-combo-burger-klasik", "cat": "combo", "en": "Cheese Dönerburger Meal (100g Chicken)", "en_d": "Cheese Dönerburger (100g weighed chicken) + golden crispy fries + frothy Ayran (250 ml) or cold soft drink.", "th": "ชุดคอมโบ ชีสเคบับเบอร์เกอร์ไก่ (เนื้อไก่ย่าง 100g)", "th_d": "ชีสเคบับเบอร์เกอร์ไก่ (เนื้อไก่ย่าง 100g) + เฟรนช์ฟรายส์กรอบ + ไอยรัน (250 มล.) หรือเครื่องดื่มเย็น"},
-      {"id": "menu-combo-kofte", "cat": "combo", "en": "Tombik Sultan Beef Köfte Meal (160g Beef)", "en_d": "Tombik Sultan Beef Köfte (160g pre-cooked beef) + golden crispy fries + frothy Ayran (250 ml) or cold soft drink.", "th": "ชุดคอมโบ แซนด์วิชมีทบอลเนื้อสุลต่าน (เนื้อวัว 160g)", "th_d": "แซนด์วิชมีทบอลเนื้อวัวแท้ 100% (เนื้อก่อนย่าง 160g) + เฟรนช์ฟรายส์กรอบ + ไอยรันหรือเครื่องดื่มเย็น"},
-      {"id": "menu-combo-kofte-burger", "cat": "combo", "en": "Sultan Beef Köfteburger Meal (120g Beef)", "en_d": "Sultan Beef Cheese Köfteburger (120g pre-cooked beef) + golden crispy fries + frothy Ayran (250 ml) or cold soft drink.", "th": "ชุดคอมโบ สุลต่านชีสเบอร์เกอร์เนื้อ (เนื้อวัว 120g)", "th_d": "สุลต่านชีสเบอร์เกอร์เนื้อวัวแท้ 100% (เนื้อก่อนย่าง 120g) + เฟรนช์ฟรายส์กรอบ + ไอยรันหรือเครื่องดื่มเย็น"},
+      {"id": "menu-combo-kofte", "cat": "combo", "en": "Tombik Sultan Beef Köfte Meal (160g Beef)", "en_d": "Tombik Sultan Beef Köfte (160g pre-cooked beef) + golden crispy fries + frothy Ayran (250 ml) or cold soft drink.", "th": "ชุดคอมโบ แซนด์วิชมีทบอลเนื้อสุลต่าน (เนื้อวัว 160g)", "th_d": "แซนด์วิชมีทบอลเนื้อวัวแท้ 100% (เนื้อก่อนย่าง 160g) + เฟรนช์ฟรายส์กรอบ + ไอยรัน (250 มล.) หรือเครื่องดื่มเย็น"},
+      {"id": "menu-combo-kofte-burger", "cat": "combo", "en": "Sultan Beef Köfteburger Meal (120g Beef)", "en_d": "Sultan Beef Cheese Köfteburger (120g pre-cooked beef) + golden crispy fries + frothy Ayran (250 ml) or cold soft drink.", "th": "ชุดคอมโบ สุลต่านชีสเบอร์เกอร์เนื้อ (เนื้อวัว 120g)", "th_d": "สุลต่านชีสเบอร์เกอร์เนื้อวัวแท้ 100% (เนื้อก่อนย่าง 120g) + เฟรนช์ฟรายส์กรอบ + ไอยรัน (250 มล.) หรือเครื่องดื่มเย็น"},
       {"id": "menu-combo-ikili-durum", "cat": "combo", "en": "Duo Döner Wrap Meal — For 2 (2×120g Chicken)", "en_d": "For Two: 2× Chicken Döner Wraps (2×120g = 240g weighed chicken total) + 2× crispy fries + 2× cold drinks.", "th": "ชุดคู่ เคบับไก่แรป สำหรับ 2 ท่าน (เนื้อไก่ย่าง 2×120g)", "th_d": "สำหรับ 2 ท่าน: เคบับไก่แรป 2 ชิ้น (เนื้อไก่ย่างรวม 2×120g = 240g) + เฟรนช์ฟรายส์ 2 กล่อง + เครื่องดื่มเย็น 2 ที่"},
       {"id": "menu-kids-nugget-set", "cat": "kids", "en": "Kids Crispy Nugget Meal (4 pcs • 85g)", "en_d": "4 crispy golden chicken nuggets (85g pre-cooked weight), 80g fries, mild dip & kids drink.", "th": "ชุดคุณหนู นักเก็ตไก่กรอบ (4 ชิ้น • 85g)", "th_d": "นักเก็ตไก่กรอบ 4 ชิ้น (น้ำหนักก่อนทอด 85g) เฟรนช์ฟรายส์ (80g) ดิปซอสรสอ่อน และเครื่องดื่ม (ไม่เผ็ด)"},
       {"id": "menu-kids-pilav-doner", "cat": "kids", "en": "Kids Döner & Butter Rice Meal (65g Chicken)", "en_d": "65g mild shaved chicken döner over 130g fluffy Turkish butter rice + kids drink (zero chili or raw garlic).", "th": "ชุดคุณหนู ข้าวเนยหน้าไก่เคบับ (เนื้อไก่ย่าง 65g)", "th_d": "ชั่งเนื้อไก่ย่างสไลซ์รสอ่อน 65 กรัม บนข้าวเนยตุรกี 130 กรัม พร้อมเครื่องดื่ม (ไม่เผ็ด • ไม่มีกระเทียมสด)"},
@@ -1120,7 +1121,7 @@
       "bx_cola_zero": ["Coca-Cola Zero Sugar", "โค้กซีโร่"],
       "bx_sprite": ["Schweppes Manao / Sprite", "ชเวปส์มะนาว / สไปรท์"],
       "bx_fanta": ["Fanta Orange", "แฟนต้าน้ำส้ม"],
-      "bx_lipton": ["Lipton Lemon Iced Tea", "ลิปตัน ไอซ์ที"],
+      "bx_lipton": ["Lipton Lemon Iced Tea", "ลิปตัน ไอซ์ที เลมอน"],
       "bx_greentea": ["Unsweetened Green Tea", "ชาเขียวไม่มีน้ำตาล"],
       "bx_water": ["Drinking Water (600 ml)", "น้ำดื่ม (600 มล.)"],
       "bx_soda": ["Singha Soda Water", "โซดาสิงห์"],
@@ -1164,7 +1165,7 @@
       "yn_cola_zero": ["Coca-Cola Zero Sugar", "โค้กซีโร่"],
       "yn_sprite": ["Schweppes Manao / Sprite", "ชเวปส์มะนาว / สไปรท์"],
       "yn_fanta": ["Fanta Orange", "แฟนต้าน้ำส้ม"],
-      "yn_lipton": ["Lipton Lemon Iced Tea", "ลิปตัน ไอซ์ที"],
+      "yn_lipton": ["Lipton Lemon Iced Tea", "ลิปตัน ไอซ์ที เลมอน"],
       "yn_greentea": ["Unsweetened Green Tea", "ชาเขียวไม่มีน้ำตาล"],
       "yn_water": ["Drinking Water (600 ml)", "น้ำดื่ม (600 มล.)"],
       "yn_soda": ["Singha Soda Water", "โซดาสิงห์"],
@@ -1266,6 +1267,8 @@
       '100% Beef Sultan Köfte': 'มีทบอลสุลต่านเนื้อวัวแท้ 100%',
       'Fresh Daily House Sauces': 'ซอสทำสดใหม่ทุกวัน',
       '0% Service Charge • Store Prices Direct': 'ราคาสุทธิ 0% ค่าบริการ • ราคาหน้าร้านไม่บวกเพิ่ม',
+      'Stone-Oven Turkish Tombik': 'ขนมปังทอมบิกเตาหินตุรกี',
+      '120g Chicken Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.': 'แรปไก่ชั่งเนื้อเน้นๆ 120g • ราคาสุทธิ ไม่มีค่าบริการเพิ่ม • พร้อมรับร้อนๆ ใน 10 นาที',
       'MIN. 100G GRILLED MEAT': 'เนื้อไก่ย่างขั้นต่ำ 100g',
       'MIN. 120G GRILLED MEAT': 'เนื้อไก่ย่างขั้นต่ำ 120g',
       'FRIES · NUGGETS · ONION RINGS': 'เฟรนช์ฟรายส์ · นักเก็ต · หอมทอด',
@@ -1361,20 +1364,460 @@
     const TH_HTML_NK = {
       story2: 'ร้านเคบับหลายแห่งใส่เนื้อเพียงเล็กน้อย แล้วกลบด้วยผักซอยกองโตเพื่อให้ดูเต็มคำ ที่ <strong>Istanbul Express</strong> เรามั่นใจในเนื้อของเรา — <strong>เนื้อจึงนำทุกคำ</strong> เราใส่ไก่ชิ้นเต็มย่างไฟสไลซ์สด (ไม่ใช่เนื้อบดอัดแท่ง) เสริมด้วยผักกาดแก้วกรอบ แตงกวาดองเปรี้ยว และซอสทำสดทุกวัน เพื่อความกรอบและความสมดุลเท่านั้น — ไม่ใช่เพื่อให้ดูเยอะ'
     };
+    /* TR-DICT-START */
+    /* Turkish: one dictionary keyed by the English source text (static text and T() calls), plus
+       '@<menu id>' for a product name and '@<menu id>#d' for its description. Generated from
+       design-system/i18n/tr_*.json by kur.py; edit there, not here. */
+    const TR = Object.assign(Object.create(null), {
+      "HOME": "ANA SAYFA",
+      "ORIGIN OF DÖNER": "DÖNERİN KÖKENİ",
+      "MENU": "MENÜ",
+      "LOCATION": "KONUM",
+      "Google Review": "Google Yorumu",
+      "Menu & Pickup": "Menü ve Gel-Al",
+      "Menu": "Menü",
+      "Home": "Ana Sayfa",
+      "Origin of Döner": "Dönerin Kökeni",
+      "Location": "Konum",
+      "SKIP APP MARKUPS & QUEUES — Order ahead for": "UYGULAMA ZAMMI YOK, SIRA YOK — Önceden sipariş verin,",
+      "Pickup": "Gel-Al",
+      "& get a FREE Signature Dip!": "ile alın, özel dip sos BEDAVA!",
+      "Order Pickup →": "Gel-Al Sipariş →",
+      "AUTHENTIC DÖNER": "GERÇEK DÖNER",
+      "FROM TÜRKİYE": "TÜRKİYE'DEN",
+      "Fire-Carved Chicken Döner": "Ateşte Pişen Tavuk Döner",
+      "Stone-Oven Turkish Tombik": "Taş Fırın Tombik Ekmek",
+      "Fresh Daily House Sauces": "Günlük Taze Ev Yapımı Soslar",
+      "0% Service Charge • Store Prices Direct": "%0 Servis Ücreti • Dükkân Fiyatına",
+      "MIN. 100G GRILLED MEAT": "EN AZ 100 G TAVUK DÖNER",
+      "MIN. 120G GRILLED MEAT": "EN AZ 120 G TAVUK DÖNER",
+      "FRIES · NUGGETS · ONION RINGS": "PATATES · NUGGET · SOĞAN HALKASI",
+      "GARLIC": "SARIMSAKLI",
+      "RANCH": "RANCH",
+      "SPICY": "ACILI",
+      "CHEDDAR": "CHEDDAR",
+      "SWEET CHILI": "TATLI ACI",
+      "AYRAN": "AYRAN",
+      "COKE": "KOLA",
+      "FANTA": "FANTA",
+      "SPRITE": "SPRITE",
+      "CRISPY SIDES": "ATIŞTIRMALIKLAR",
+      "5 HOUSE DIPS": "5 ÇEŞİT DİP SOS",
+      "COLD DRINKS": "SOĞUK İÇECEKLER",
+      "3 MINUTES FROM BTS ASOK & MRT SUKHUMVIT": "BTS ASOK VE MRT SUKHUMVIT'E 3 DAKİKA",
+      "Get Directions": "Yol Tarifi Al",
+      "View Menu": "Menüyü Gör",
+      "10-MIN PICKUP PERK": "10 DAKİKADA GEL-AL AVANTAJI",
+      "SKIP THE LINE, PAY STORE PRICES + FREE SIGNATURE DIP!": "SIRA BEKLEMEYİN, DÜKKÂN FİYATI ÖDEYİN + DİP SOS BEDAVA!",
+      "Start Pickup Order": "Gel-Al Siparişine Başla",
+      "See Combo Meals": "Combo Menüleri Gör",
+      "100% HALAL CHICKEN • NO PORK • NO ALCOHOL": "%100 HELAL TAVUK • DOMUZ ETİ YOK • ALKOL YOK",
+      "MADE FRESH TO ORDER": "SİPARİŞ ÜZERİNE TAZE HAZIRLANIR",
+      "OUR SIGNATURES": "İMZA LEZZETLERİMİZ",
+      "View Full Menu": "Tüm Menüyü Gör",
+      "VALUE COMBO MEALS": "AVANTAJLI COMBO MENÜLER",
+      "Complete meals served with golden crispy fries & cold Ayran or soda.": "Çıtır patates ve soğuk ayran ya da gazlı içecekle tam öğün.",
+      "SULTAN BEEF KÖFTE": "SULTAN KÖFTE (%100 DANA)",
+      "Handcrafted 100% beef meatballs — Sesame Tombik, 3-Section Grill Platter & Gourmet Köfteburger.": "El yapımı %100 dana köfte — susamlı tombikte, 3 bölmeli ızgara porsiyonda ve gurme köfteburgerde.",
+      "DÖNER WRAPS": "DÜRÜMLER",
+      "SESAME TOMBIK": "SUSAMLI TOMBİK",
+      "DÖNERBURGERS": "DÖNERBURGERLER",
+      "DÖNER & RICE BOXES": "PİLAV VE DÖNER BOXLAR",
+      "AYRAN & DRINKS": "AYRAN VE İÇECEKLER",
+      "THE ORIGIN OF DÖNER": "DÖNERİN KÖKENİ",
+      "DÖNER (TURKISH) = \"ROTATING / TURNING\"": "DÖNER = TÜRKÇEDE \"DÖNEN\"",
+      "ORIGIN OF DÖNER • BORN IN 19TH-CENTURY OTTOMAN TÜRKİYE": "DÖNERİN KÖKENİ • 19. YÜZYIL OSMANLI'SINDA DOĞDU",
+      "WE TRUST OUR ROAST — SO WE PACK THE MEAT, NEVER STUFF WITH SALAD.": "ETİMİZE GÜVENİRİZ — BOL ET KOYARIZ, EKMEĞİ SALATAYLA DOLDURMAYIZ.",
+      "19th-century birthplace of the vertical spit": "Dikey şişin 19. yüzyıldaki doğum yeri",
+      "MEAT-FIRST": "ÖNCE ET",
+      "Generous roast — crisp greens for balance, not filler": "Bol döner — yeşillik denge için, dolgu için değil",
+      "HALAL CHICKEN": "HELAL TAVUK",
+      "CICOT-certified suppliers • No pork, no alcohol": "CICOT sertifikalı tedarikçiler • Domuz eti yok, alkol yok",
+      "ORDER AHEAD & GET A FREE SIGNATURE DIP": "ÖNCEDEN SİPARİŞ VERİN, DİP SOS BEDAVA",
+      "Build Pickup Bag": "Gel-Al Sepetini Oluştur",
+      "GOOGLE MAPS REVIEW": "GOOGLE MAPS YORUMU",
+      "ENJOYED YOUR MEAL? RATE US ON GOOGLE": "YEMEĞİ BEĞENDİNİZ Mİ? BİZİ GOOGLE'DA PUANLAYIN",
+      "Your honest review helps fellow food lovers in Bangkok discover authentic, meat-packed Döner from Türkiye.": "Dürüst yorumunuz, Bangkok'taki lezzet tutkunlarının Türkiye'den gelen bol etli gerçek döneri keşfetmesine yardımcı olur.",
+      "Write a Google Review": "Google Yorumu Yaz",
+      "Back to Home": "Ana Sayfaya Dön",
+      "MENU & PICKUP": "MENÜ VE GEL-AL",
+      "120g Chicken Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.": "120 g tavuk dönerli dürümler • Net fiyat · %0 servis ücreti • 10 dakikada sıcak hazır.",
+      "Free Signature Dip Auto-Included in Bag!": "Bedava dip sos sepete kendiliğinden eklenir!",
+      "Allergy info: our kitchen handles wheat (gluten), egg, milk and sesame. Please tell our team about any allergy before you order.": "Alerjen bilgisi: mutfağımızda buğday (gluten), yumurta, süt ve susam kullanılır. Alerjiniz varsa sipariş vermeden önce lütfen ekibimize söyleyin.",
+      "LOCATION & HOURS": "KONUM VE ÇALIŞMA SAATLERİ",
+      "Address": "Adres",
+      "Opening Hours": "Çalışma Saatleri",
+      "LINE & Contact": "LINE ve İletişim",
+      "Copy Thai Address for Driver": "Şoför İçin Tayca Adresi Kopyala",
+      "All Rights Reserved • Authentic Döner from Türkiye • Bangkok": "Tüm Hakları Saklıdır • Türkiye'den Gerçek Döner • Bangkok",
+      "Halal Chicken • Net Prices · 0% Service Charge": "Helal Tavuk • Net Fiyat · %0 Servis Ücreti",
+      "Top ↑": "Yukarı ↑",
+      "ISTANBUL EXPRESS": "ISTANBUL EXPRESS",
+      "Estimated Arrival Time": "Tahmini Varış Süresi",
+      "10 mins": "10 dk",
+      "15 mins": "15 dk",
+      "25 mins": "25 dk",
+      "Your Details": "Bilgileriniz",
+      "Name for the order": "Sipariş için isim",
+      "Note for the kitchen (optional)": "Mutfağa not (isteğe bağlı)",
+      "Payment": "Ödeme",
+      "We use your name and phone only for this order.": "Adınızı ve telefonunuzu yalnızca bu sipariş için kullanırız.",
+      "Copy Order Text": "Sipariş Metnini Kopyala",
+      "Clear Bag": "Sepeti Boşalt",
+      "Store Total": "Toplam (dükkân fiyatı)",
+      "Copied!": "Kopyalandı!",
+      "Contains": "İçerir",
+      "Allergen info": "Alerjen bilgisi",
+      "ask staff for the full list": "tam liste için personele sorun",
+      "Search wraps, tombik, cheese, ayran...": "Dürüm, tombik, peynir, ayran ara...",
+      "Best Value Direct • Complete Meals": "Doğrudan Siparişte En Avantajlı • Tam Öğünler",
+      "100% Pure Griddle-Seared Beef": "Sacda Mühürlenmiş %100 Dana",
+      "We couldn't load today's live menu, so you are seeing our regular menu. Availability and prices are confirmed at the counter.": "Bugünün güncel menüsünü yükleyemedik; standart menümüzü görüyorsunuz. Ürün durumu ve fiyatlar kasada teyit edilir.",
+      "All Menu": "Tüm Menü",
+      "Sold Out": "Tükendi",
+      "Save": "Tasarruf",
+      "App": "Uygulama",
+      "Remove one": "Bir azalt",
+      "Add one more": "Bir tane daha ekle",
+      "+ Add Pickup": "+ Sepete Ekle",
+      "vs. Apps": "uygulamalara göre",
+      "No dishes match that search or filter.": "Bu arama ya da filtreye uyan ürün yok.",
+      "Show Full Menu": "Tüm Menüyü Göster",
+      "included": "dahil",
+      "Fries": "Patates",
+      "Included": "Dahil",
+      "extra chicken, cheese, sauces, dips…": "ekstra tavuk, peynir, sos, dip…",
+      "extra dips & more…": "ekstra dip ve fazlası…",
+      "Customize": "Özelleştir",
+      "Meal": "Menü",
+      "No.": "No.",
+      "View Order": "Siparişi Gör",
+      "Review & Order": "İncele ve Sipariş Ver",
+      "FREE PICKUP DIP UNLOCKED": "BEDAVA GEL-AL DİP SOSU KAZANILDI",
+      "Select your free 2 oz signature dip (added to your order automatically):": "Bedava 2 oz dip sosunuzu seçin (siparişinize kendiliğinden eklenir):",
+      "Free Dip with Pickup Orders": "Gel-Al Siparişlerinde Bedava Dip Sos",
+      "incl. extras": "ekstralar dahil",
+      "Your pickup bag is empty. Add items from the menu to order ahead.": "Gel-Al sepetiniz boş. Önceden sipariş için menüden ürün ekleyin.",
+      "Add at least 1 item to your pickup bag first!": "Önce sepetinize en az 1 ürün ekleyin!",
+      "Thai address copied — show or paste to your driver!": "Tayca adres kopyalandı — şoförünüze gösterin ya da yapıştırın!",
+      "● Open Now (BKK)": "● Şu An Açık (Bangkok saati)",
+      "● Closed Now": "● Şu An Kapalı",
+      "Your pickup bag is empty — add items first!": "Sepetiniz boş — önce ürün ekleyin!",
+      "Order summary copied to clipboard!": "Sipariş özeti panoya kopyalandı!",
+      "Online ordering is offline for a moment. Please send your order via LINE below or order at the counter.": "Online sipariş kısa süreliğine kapalı. Lütfen siparişinizi aşağıdan LINE ile gönderin ya da kasadan verin.",
+      "Our kitchen is very busy right now, so online ordering is paused for a few minutes. Please try again shortly or order at the counter.": "Mutfağımız şu an çok yoğun; online sipariş birkaç dakikalığına durduruldu. Lütfen biraz sonra yeniden deneyin ya da kasadan sipariş verin.",
+      "Pay now · PromptPay QR": "Şimdi öde · PromptPay QR",
+      "Scan with any Thai banking app. Your order goes to the kitchen as soon as the payment arrives.": "Herhangi bir Tayland banka uygulamasıyla okutun. Ödeme ulaşır ulaşmaz siparişiniz mutfağa gider.",
+      "Pay at pickup": "Teslim alırken öde",
+      "Cash, card or QR at the counter. We start cooking as soon as the shop confirms your order.": "Kasada nakit, kart ya da QR. Dükkân siparişinizi onaylar onaylamaz pişirmeye başlarız.",
+      "Phone": "Telefon",
+      "Phone (optional)": "Telefon (isteğe bağlı)",
+      "e.g. Anna": "örn. Ayşe",
+      "e.g. Coke Zero, not spicy": "örn. Coke Zero, acısız",
+      "Sending your order…": "Siparişiniz gönderiliyor…",
+      "Send Pickup Order via LINE Official": "Gel-Al Siparişini LINE Official ile Gönder",
+      "Or send this order via LINE chat": "Ya da bu siparişi LINE sohbetiyle gönderin",
+      "<strong>How it works:<\/strong> send your order &rarr; pay by PromptPay or at the counter &rarr; this page shows your pickup number &rarr; collect it hot.": "<strong>Nasıl çalışır:<\/strong> siparişinizi gönderin &rarr; PromptPay ile ya da kasada ödeyin &rarr; bu sayfada teslim numaranız görünür &rarr; sıcak sıcak teslim alın.",
+      "Please enter a name for the order.": "Lütfen sipariş için bir isim girin.",
+      "Please enter your phone number — we need it for pay-at-counter orders.": "Lütfen telefon numaranızı girin — kasada ödemeli siparişlerde gerekli.",
+      "Please enter your phone number.": "Lütfen telefon numaranızı girin.",
+      "Could not reach the shop. Check your connection and try again, or send the order via LINE below.": "Dükkâna ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin ya da siparişi aşağıdan LINE ile gönderin.",
+      "Too many orders were sent from this connection. Please wait a few minutes, or order at the counter.": "Bu bağlantıdan çok fazla sipariş gönderildi. Lütfen birkaç dakika bekleyin ya da kasadan sipariş verin.",
+      "This order is larger than we take online. For big orders please message us on LINE so we can prepare properly.": "Bu sipariş online aldığımız sınırın üzerinde. Büyük siparişler için lütfen LINE üzerinden yazın, hazırlığımızı ona göre yapalım.",
+      "Please enter a valid phone number.": "Lütfen geçerli bir telefon numarası girin.",
+      "That payment option is not available right now. Please choose another one.": "Bu ödeme seçeneği şu an kullanılamıyor. Lütfen başka bir seçenek seçin.",
+      "The menu was just updated. Please check your bag and send again.": "Menü az önce güncellendi. Lütfen sepetinizi kontrol edip yeniden gönderin.",
+      "Something went wrong on our side. Please try again, or send the order via LINE below.": "Bizim tarafımızda bir sorun oluştu. Lütfen yeniden deneyin ya da siparişi aşağıdan LINE ile gönderin.",
+      "waiting for payment": "ödeme bekleniyor",
+      "waiting for the shop": "dükkân onayı bekleniyor",
+      "being prepared": "hazırlanıyor",
+      "ready for pickup!": "teslime hazır!",
+      "The kitchen is too busy right now. Please try again in a little while, or order at the counter.": "Mutfak şu an çok yoğun. Lütfen biraz sonra yeniden deneyin ya da kasadan sipariş verin.",
+      "Something in your order just sold out. Please check the menu and order again.": "Siparişinizdeki bir ürün az önce tükendi. Lütfen menüye bakıp yeniden sipariş verin.",
+      "We are about to close for today. See you tomorrow!": "Bugünlük kapanmak üzereyiz. Yarın görüşmek üzere!",
+      "The payment did not go through, so nothing was charged. Please try again.": "Ödeme gerçekleşmedi; hesabınızdan para çekilmedi. Lütfen yeniden deneyin.",
+      "Please ask at the counter, or message us on LINE.": "Lütfen kasaya sorun ya da LINE üzerinden bize yazın.",
+      "QR saved — open your banking app and choose it from your photos.": "QR kaydedildi — banka uygulamanızı açıp fotoğraflarınızdan seçin.",
+      "We did not see a payment in time, so the order was not sent to the kitchen. If you did pay, please show your payment slip at the counter.": "Süresi içinde bir ödeme göremedik; sipariş mutfağa gönderilmedi. Ödeme yaptıysanız lütfen kasada dekontunuzu gösterin.",
+      "The shop could not confirm in time. Please order at the counter, or try again.": "Dükkân süresi içinde onaylayamadı. Lütfen kasadan sipariş verin ya da yeniden deneyin.",
+      "PAY TO CONFIRM": "ONAY İÇİN ÖDEYİN",
+      "Scan the QR below. Your order goes to the kitchen as soon as the payment arrives.": "Aşağıdaki QR kodu okutun. Ödeme ulaşır ulaşmaz siparişiniz mutfağa gider.",
+      "ORDER SENT": "SİPARİŞ GÖNDERİLDİ",
+      "Waiting for the shop to confirm — usually under a minute. Please keep this page open.": "Dükkânın onayı bekleniyor — genellikle bir dakikadan kısa sürer. Lütfen bu sayfayı açık tutun.",
+      "CONFIRMED — WE ARE COOKING": "ONAYLANDI — PİŞİRİYORUZ",
+      "Show this number at the counter.": "Bu numarayı kasada gösterin.",
+      "READY FOR PICKUP!": "TESLİME HAZIR!",
+      "Your order is hot and waiting. Show this number at the counter.": "Siparişiniz sıcak sıcak sizi bekliyor. Bu numarayı kasada gösterin.",
+      "PICKED UP — ENJOY!": "TESLİM ALINDI — AFİYET OLSUN!",
+      "Thank you for ordering direct.": "Doğrudan bizden sipariş verdiğiniz için teşekkürler.",
+      "SORRY — WE COULD NOT TAKE IT": "ÜZGÜNÜZ — SİPARİŞİ ALAMADIK",
+      "ORDER TIMED OUT": "SİPARİŞ ZAMAN AŞIMINA UĞRADI",
+      "ORDER CANCELLED": "SİPARİŞ İPTAL EDİLDİ",
+      "Nothing was sent to the kitchen.": "Mutfağa hiçbir şey gönderilmedi.",
+      "ORDER CLOSED": "SİPARİŞ KAPATILDI",
+      "The shop closed this order. Please ask at the counter.": "Dükkân bu siparişi kapattı. Lütfen kasaya sorun.",
+      "Sent": "Gönderildi",
+      "Paid": "Ödendi",
+      "Confirmed": "Onaylandı",
+      "Ready": "Hazır",
+      "Scan to pay with PromptPay": "PromptPay ile ödemek için okutun",
+      "Pay to": "Alıcı",
+      "Open your banking app and choose Scan / QR.": "Banka uygulamanızı açıp Tara / QR seçeneğini seçin.",
+      "The amount is already filled in — check the name and confirm.": "Tutar hazır yazılı — ismi kontrol edip onaylayın.",
+      "Keep this page open: it shows your pickup number by itself once the payment arrives.": "Bu sayfayı açık tutun: ödeme ulaşınca teslim numaranız kendiliğinden görünür.",
+      "Keep this page open: our team confirms the payment and your pickup number appears here.": "Bu sayfayı açık tutun: ekibimiz ödemeyi onaylar ve teslim numaranız burada görünür.",
+      "On this phone? Save the QR image": "Bu telefondan mı ödüyorsunuz? QR görselini kaydedin",
+      "Time left to pay": "Ödeme için kalan süre",
+      "FREE": "BEDAVA",
+      "PAID": "ÖDENDİ",
+      "PAY AT THE COUNTER": "KASADA ÖDEYİN",
+      "Cancel Order": "Siparişi İptal Et",
+      "Add us on LINE for offers": "Fırsatlar için bizi LINE'a ekleyin",
+      "Start a New Order": "Yeni Sipariş Başlat",
+      "Back to My Bag": "Sepetime Dön",
+      "Message us on LINE": "LINE'dan bize yazın",
+      "Auto-cancels in": "Kendiliğinden iptale kalan süre",
+      "Connection lost — trying again… Your order is safe.": "Bağlantı koptu — yeniden deneniyor… Siparişiniz güvende.",
+      "Your Order": "Siparişiniz",
+      "Total": "Toplam",
+      "YOUR ORDER": "SİPARİŞİNİZ",
+      "PICKUP BAG": "GEL-AL SEPETİ",
+      "Your order is ready for pickup!": "Siparişiniz teslime hazır!",
+      "Order confirmed — we are cooking!": "Sipariş onaylandı — pişiriyoruz!",
+      "Cancel this order?\n\nIf you have already paid, do NOT cancel — show your payment slip at the counter instead.": "Bu sipariş iptal edilsin mi?\n\nÖdemeyi yaptıysanız İPTAL ETMEYİN — bunun yerine kasada dekontunuzu gösterin.",
+      "Cancel this order?": "Bu sipariş iptal edilsin mi?",
+      "Too late to cancel — the shop has already confirmed it.": "İptal için çok geç — dükkân siparişi onayladı.",
+      "Could not cancel. Check your connection and try again.": "İptal edilemedi. Bağlantınızı kontrol edip yeniden deneyin.",
+      "This order timed out. If you already paid, show your transfer slip at the counter — we will make it right.": "Bu sipariş zaman aşımına uğradı. Ödemeyi yaptıysanız kasada havale dekontunuzu gösterin — sorunu çözeriz.",
+      "Melted cheese": "Erimiş kaşar",
+      "Double cheese": "Çift kaşar",
+      "Cheddar slice": "Cheddar dilimi",
+      "Extra chicken döner 50 g": "Ekstra tavuk döner 50 g",
+      "+1 beef köfte": "+1 dana köfte",
+      "+2 beef köfte": "+2 dana köfte",
+      "Jalapeño slices on the side": "Yanında jalapeño dilimleri",
+      "Side fries (100g)": "Yanında patates (100 g)",
+      "Melted cheese — wrap 1": "Erimiş kaşar — 1. dürüm",
+      "Melted cheese — wrap 2": "Erimiş kaşar — 2. dürüm",
+      "Extra chicken 50 g — wrap 1": "Ekstra tavuk 50 g — 1. dürüm",
+      "Extra chicken 50 g — wrap 2": "Ekstra tavuk 50 g — 2. dürüm",
+      "Fresh Ranch": "Taze Ranch",
+      "Istanbul Garlic": "İstanbul Sarımsak",
+      "Creamy Spicy": "Kremalı Acı",
+      "Cheddar Cheese": "Cheddar Peyniri",
+      "Thai Sweet Chili": "Tay Tatlı Acı Biber",
+      "Turkish Red Pepper": "Türk Kırmızı Biber",
+      "Ayran": "Ayran",
+      "Coca-Cola Original": "Coca-Cola Original",
+      "Coca-Cola Zero Sugar": "Coca-Cola Zero (şekersiz)",
+      "Schweppes Manao / Sprite": "Schweppes Manao / Sprite",
+      "Fanta Orange": "Fanta Portakal",
+      "Lipton Lemon Iced Tea": "Lipton Ice Tea Limon",
+      "Unsweetened Green Tea": "Şekersiz Yeşil Çay",
+      "Drinking Water (600 ml)": "İçme Suyu (600 ml)",
+      "Singha Soda Water": "Singha Soda",
+      "⚪ Mild (Garlic Sauce)": "⚪ Acısız (Sarımsak Sosu)",
+      "🌶️ Spicy (Garlic + Creamy Spicy)": "🌶️ Acılı (Sarımsak + Kremalı Acı)",
+      "Add Fresh Herb Ranch inside": "İçine Taze Otlu Ranch ekle",
+      "No sauce": "Sossuz",
+      "Garlic Sauce": "Sarımsak Sosu",
+      "Creamy Spicy — wrap 1": "Kremalı Acı — 1. dürüm",
+      "Creamy Spicy — wrap 2": "Kremalı Acı — 2. dürüm",
+      "Turkish Red Pepper Sauce": "Türk Kırmızı Biber Sosu",
+      "Iceberg Lettuce": "Iceberg Marul",
+      "Tomato": "Domates",
+      "Red Cabbage": "Mor Lahana",
+      "Red Onion": "Kırmızı Soğan",
+      "Cut in half": "İkiye kes",
+      "No pickles": "Turşusuz",
+      "No fries inside": "İçinde patates olmasın",
+      "No lettuce": "Marulsuz",
+      "No tomato": "Domatessiz",
+      "No green chili": "Yeşil bibersiz",
+      "No onion": "Soğansız",
+      "Make it double (2 patties + 2 cheddar)": "Double yap (2 köfte + 2 cheddar)",
+      "Fresh Herb Ranch": "Taze Otlu Ranch",
+      "Cheddar Cheese Dip": "Cheddar Peynir Sosu",
+      "Heinz Tomato Ketchup (2 Sachets)": "Heinz Ketçap (2 poşet)",
+      "Tomato Ketchup Sachets (2 pcs — Free)": "Poşet Ketçap (2 adet — bedava)",
+      "Drinking Water": "İçme Suyu",
+      "Coke Zero Sugar": "Coke Zero (şekersiz)",
+      "Schweppes Manao Lime Soda": "Schweppes Manao Limonlu Soda",
+      "Sprite": "Sprite",
+      "Gluten": "Gluten",
+      "Milk": "Süt",
+      "Egg": "Yumurta",
+      "Sesame": "Susam",
+      "Soy": "Soya",
+      "Mustard": "Hardal",
+      "Celery": "Kereviz",
+      "Fish": "Balık",
+      "Crustaceans": "Kabuklu deniz ürünleri",
+      "Molluscs": "Yumuşakçalar",
+      "Peanuts": "Yer fıstığı",
+      "Tree nuts": "Sert kabuklu yemişler",
+      "Sulphites": "Sülfitler",
+      "Lupin": "Acı bakla",
+      "Drink": "İçecek",
+      "Drink 2": "İçecek 2",
+      "Dip": "Dip sos",
+      "Dip 2": "Dip sos 2",
+      "Type": "Çeşit",
+      "Small Crispy Fries": "Küçük Çıtır Patates",
+      "Golden Crispy Fries": "Altın Çıtır Patates",
+      "Sauce inside · free": "İçine sos · bedava",
+      "Add fresh · free": "Taze ekle · bedava",
+      "Your way": "İsteğinize göre",
+      "Add extras": "Ekstra ekle",
+      "Extra dip cup": "Ekstra dip sos",
+      "Add a cold drink": "Soğuk içecek ekle",
+      "Choose one · optional": "Birini seçin · isteğe bağlı",
+      "SIGNATURE SPIT-ROASTED CHICKEN": "ŞİŞTE DÖNEN İMZA TAVUK",
+      "Döner Wraps": "Dürümler",
+      "Generous fire-carved whole chicken cuts, house garlic sauce, crispy fries & pickles in warm flat-pressed lavash.": "Ateşte pişip kesilen bol bütün tavuk eti, ev yapımı sarımsak sosu, çıtır patates ve turşu; sıcak, preste kızarmış lavaşta.",
+      "TOASTED TURKISH SESAME BREAD": "KIZARMIŞ SUSAMLI TÜRK EKMEĞİ",
+      "Sesame Tombik Sandwiches": "Susamlı Tombik Sandviçler",
+      "Crisp sesame & nigella-seed Tombik bread packed with shaved chicken döner, crisp Iceberg & pickles.": "Susamlı ve çörek otlu çıtır tombik ekmeğinde yaprak tavuk döner, çıtır iceberg marul ve turşu.",
+      "GOURMET POTATO BUN": "GURME PATATESLİ EKMEK",
+      "Cheese Dönerburgers": "Cheese Dönerburgerler",
+      "Soft toasted gourmet potato bun stacked with shaved chicken döner, melted aged Cheddar & crisp Iceberg.": "Kızarmış yumuşak gurme patatesli ekmekte yaprak tavuk döner, erimiş olgun cheddar ve çıtır iceberg marul.",
+      "HEARTY BOWLS & LOW-CARB": "DOYURUCU BOXLAR VE DÜŞÜK KARBONHİDRAT",
+      "Döner & Rice Boxes": "Pilav ve Döner Boxlar",
+      "Caramelized chicken döner served over real-butter Turkish pilaf, golden crispy fries, or pure protein.": "Karamelize tavuk döner; tereyağlı Türk pilavı ya da çıtır patates üstünde, ya da yalnızca protein olarak.",
+      "100% PURE GRIDDLE-SEARED BEEF • ZERO CHICKEN": "SACDA MÜHÜRLENMİŞ %100 DANA • TAVUK YOK",
+      "Sultan Beef Köfte": "Sultan Köfte (%100 Dana)",
+      "Traditional handcrafted 100% beef meatballs seared to order — served in Sesame Tombik, 3-Section Platter, or Gourmet Burger.": "Sipariş üzerine pişen geleneksel el yapımı %100 dana köfte — susamlı tombikte, 3 bölmeli tabakta ya da gurme burgerde.",
+      "BEST VALUE • COMPLETE MEALS": "EN AVANTAJLI • TAM ÖĞÜNLER",
+      "Value Combo Meals": "Avantajlı Combo Menüler",
+      "Save vs. delivery apps: every meal includes golden crispy fries & frothy Ayran or cold soft drink.": "Teslimat uygulamalarına göre tasarruf: her menüde çıtır patates ve köpüklü ayran ya da soğuk meşrubat var.",
+      "MILD • ZERO SPICE": "ACISIZ • BAHARATSIZ",
+      "Kids Meals": "Çocuk Menüleri",
+      "Kid-friendly mild portions with zero chili or raw garlic — cold drink included.": "Çocuklara uygun acısız porsiyonlar; acı biber ve çiğ sarımsak yok — soğuk içecek dahil.",
+      "COOKED FRESH TO ORDER": "SİPARİŞ ÜZERİNE TAZE PİŞER",
+      "Crispy Sides": "Atıştırmalıklar",
+      "Golden coated fries, real-butter Turkish rice, crispy chicken nuggets & battered onion rings.": "Çıtır kaplamalı patates, tereyağlı Türk pilavı, çıtır tavuk nugget ve soğan halkası.",
+      "WHIPPED DAILY IN-HOUSE": "HER GÜN DÜKKÂNDA TAZE HAZIRLANIR",
+      "Signature Dips": "İmza Dip Soslar",
+      "Creamy Istanbul Garlic, Fresh Herb Ranch, Creamy Spicy, Cheddar Cheese & Thai Sweet Chili (2 oz cups).": "Kremalı İstanbul Sarımsak, Taze Otlu Ranch, Kremalı Acı, Cheddar Peyniri ve Tay Tatlı Acı Biber (2 oz kap).",
+      "CHILLED & REFRESHING": "SOĞUK VE FERAHLATICI",
+      "Ayran & Cold Drinks": "Ayran ve Soğuk İçecekler",
+      "Traditional frothy salted yogurt Ayran from Türkiye & ice-cold cans.": "Türkiye'nin geleneksel köpüklü ayranı ve buz gibi kutu içecekler.",
+      "TOMBIK CHICKEN DÖNER": "TOMBİK TAVUK DÖNER",
+      "Min. 100g Weighed Chicken • Toasted Sesame Bread": "En az 100 g tartılı tavuk • Kızarmış susamlı ekmek",
+      "CHICKEN DÖNER WRAP": "TAVUK DÖNER DÜRÜM",
+      "Min. 120g Weighed Chicken • Classic, Cheese & Mega XL": "En az 120 g tartılı tavuk • Klasik, Kaşarlı ve Mega XL",
+      "CHEESE DÖNERBURGER": "CHEESE DÖNERBURGER",
+      "Min. 100g Weighed Chicken • Potato Bun & Cheddar": "En az 100 g tartılı tavuk • Patatesli ekmek ve cheddar",
+      "🌶 Spicy": "🌶 Acılı",
+      "🧀 Cheese": "🧀 Peynirli",
+      "💪 High Protein": "💪 Yüksek Protein",
+      "🍟 Value Meals": "🍟 Avantajlı Menüler",
+      "@menu-c462bd08": "Klasik Tavuk Döner Dürüm (120 g Tavuk)",
+      "@menu-c462bd08#d": "120 g tartılı, ateşte pişip kesilen tavuk döner; ücretsiz ev yapımı sarımsak ve Kremalı Acı sos, çıtır patates ve turşu; sıcak pres lavaşta.",
+      "@menu-durum-kasarli": "Kaşarlı Tavuk Döner Dürüm (120 g Tavuk)",
+      "@menu-durum-kasarli#d": "120 g tartılı yaprak tavuk döner + 30 g uzayan erimiş kaşar; ücretsiz ev yapımı sarımsak ve Kremalı Acı sos, çıtır patates ve turşu; sıcak pres lavaşta.",
+      "@menu-durum-mega": "Mega XL Tavuk Döner Dürüm (170 g Tavuk)",
+      "@menu-durum-mega#d": "170 g XL tartılı porsiyon, ateşte pişip kesilen tavuk döner; ücretsiz ev yapımı soslar, çıtır patates ve turşu; sıcak pres lavaşta.",
+      "@menu-tombik-klasik": "Tombik Tavuk Döner (100 g Tavuk)",
+      "@menu-tombik-klasik#d": "Izgarada kızarmış susamlı tombik ekmeğinde 100 g tartılı tavuk döner, ücretsiz ev yapımı soslar, çıtır iceberg marul ve turşu.",
+      "@menu-burger-klasik": "Cheese Dönerburger (100 g Tavuk)",
+      "@menu-burger-klasik#d": "Kızarmış gurme patatesli ekmekte 100 g tartılı yaprak tavuk döner, erimiş olgun cheddar, çıtır iceberg marul, ücretsiz ev yapımı soslar ve turşu.",
+      "@menu-doner-box-patates": "Patatesli Döner Box (120 g Tavuk)",
+      "@menu-doner-box-patates#d": "Çıtır patates (pişmeden önce 140 g) üstünde 120 g tartılı yaprak tavuk döner, turşu ve 1 ücretsiz dip sos.",
+      "@menu-1b361c0a": "Pilav Üstü Döner Box (120 g Tavuk)",
+      "@menu-1b361c0a#d": "200 g tane tane tereyağlı Türk pilavı üstünde 120 g tartılı, ateşte pişip kesilen tavuk döner, turşu ve 1 ücretsiz dip sos.",
+      "@menu-gym-protein-box": "Gym Protein Döner Box (250 g Tavuk)",
+      "@menu-gym-protein-box#d": "Yalnızca protein; ekmek ve pilav yok: 250 g tartılı yaprak tavuk döner (~68 g protein), turşu ve 2 ücretsiz dip sos.",
+      "@menu-kofte-tombik": "Tombik Sultan Köfte (160 g Dana)",
+      "@menu-kofte-tombik#d": "Kızarmış susamlı tombik ekmeğinde sacda mühürlenmiş 4 adet %100 dana Sultan köfte (pişmeden önce 160 g), közlenmiş domates, yeşil biber, çıtır iceberg marul ve Türk kırmızı biber sosu.",
+      "@menu-kofte-pilav-box": "Sultan Köfte Izgara Porsiyon (160 g Dana)",
+      "@menu-kofte-pilav-box#d": "3 bölmeli tabakta sacda mühürlenmiş 4 adet %100 dana Sultan köfte (pişmeden önce 160 g), 200 g tereyağlı Türk pilavı, yeşil biber, közlenmiş domates, kırmızı soğan, turşu ve Türk kırmızı biber dip sosu.",
+      "@menu-kofte-burger": "Sultan Cheese Köfteburger (120 g Dana)",
+      "@menu-kofte-burger#d": "Kızarmış gurme patatesli ekmekte sacda mühürlenmiş geniş %100 dana Sultan köfte (pişmeden önce 120 g), erimiş olgun cheddar, közlenmiş domates, yeşil biber ve çıtır iceberg marul.",
+      "@menu-kofte-burger-double": "Double Sultan Cheese Köfteburger (240 g Dana)",
+      "@menu-kofte-burger-double#d": "Patatesli ekmekte üst üste iki sacda mühürlenmiş %100 dana Sultan köfte (pişmeden önce 240 g), çift erimiş olgun cheddar, közlenmiş domates, yeşil biber ve çıtır iceberg marul.",
+      "@menu-ede5b72a": "Tavuk Döner Dürüm Menü (120 g Tavuk)",
+      "@menu-ede5b72a#d": "Tavuk Döner Dürüm (120 g tartılı tavuk) + çıtır patates + köpüklü ayran (250 ml) ya da soğuk meşrubat.",
+      "@menu-combo-tombik-klasik": "Tombik Tavuk Döner Menü (100 g Tavuk)",
+      "@menu-combo-tombik-klasik#d": "Susamlı Tombik Tavuk Döner (100 g tartılı tavuk) + çıtır patates + köpüklü ayran (250 ml) ya da soğuk meşrubat.",
+      "@menu-combo-burger-klasik": "Cheese Dönerburger Menü (100 g Tavuk)",
+      "@menu-combo-burger-klasik#d": "Cheese Dönerburger (100 g tartılı tavuk) + çıtır patates + köpüklü ayran (250 ml) ya da soğuk meşrubat.",
+      "@menu-combo-kofte": "Tombik Sultan Köfte Menü (160 g Dana)",
+      "@menu-combo-kofte#d": "Tombik Sultan Köfte (pişmeden önce 160 g dana) + çıtır patates + köpüklü ayran (250 ml) ya da soğuk meşrubat.",
+      "@menu-combo-kofte-burger": "Sultan Köfteburger Menü (120 g Dana)",
+      "@menu-combo-kofte-burger#d": "Sultan Cheese Köfteburger (pişmeden önce 120 g dana) + çıtır patates + köpüklü ayran (250 ml) ya da soğuk meşrubat.",
+      "@menu-combo-ikili-durum": "İkili Dürüm Ziyafet Menüsü — 2 Kişilik (2×120 g Tavuk)",
+      "@menu-combo-ikili-durum#d": "İki kişilik: 2× Tavuk Döner Dürüm (2×120 g = toplam 240 g tartılı tavuk) + 2× çıtır patates + 2× soğuk içecek.",
+      "@menu-kids-nugget-set": "Çocuk Çıtır Nugget Menü (4 adet • 85 g)",
+      "@menu-kids-nugget-set#d": "4 adet çıtır tavuk nugget (pişmeden önce 85 g), 80 g patates, acısız dip sos ve çocuk içeceği.",
+      "@menu-kids-pilav-doner": "Çocuk Pilav ve Döner Menü (65 g Tavuk)",
+      "@menu-kids-pilav-doner#d": "130 g tane tane tereyağlı Türk pilavı üstünde 65 g acısız yaprak tavuk döner + çocuk içeceği (acı biber ve çiğ sarımsak yok).",
+      "@menu-patates-yan": "Altın Çıtır Patates (120 g)",
+      "@menu-patates-yan#d": "Sipariş üzerine taze kızartılan çıtır kaplamalı patates (pişmeden önce 120 g) + 1 ücretsiz dip sos (30 g).",
+      "@menu-patates-cheddar": "Cheddar Soslu Patates (140 g Patates + 45 g Peynir)",
+      "@menu-patates-cheddar#d": "Çıtır patates (pişmeden önce 140 g) ve 45 g yoğun, kadifemsi cheddar peynir sosu.",
+      "@menu-pilav-yan": "Tereyağlı Türk Pilavı (200 g)",
+      "@menu-pilav-yan#d": "Gerçek tereyağıyla pişen 200 g tane tane, mis kokulu Türk pirinç pilavı; yanında çıtır turşuyla.",
+      "@menu-nugget-6": "Çıtır Tavuk Nugget (6 adet • 130 g)",
+      "@menu-nugget-6#d": "6 adet çıtır tavuk nugget (pişmeden önce 130 g) + 1 ücretsiz dip sos (30 g).",
+      "@menu-sogan-8": "Çıtır Soğan Halkası (8 adet • 135 g)",
+      "@menu-sogan-8#d": "8 adet çıtır kaplamalı soğan halkası (pişmeden önce 135 g) + 1 ücretsiz dip sos (30 g).",
+      "@menu-sos-garlic": "İstanbul Sarımsak Dip Sos (30 g / 2 oz)",
+      "@menu-sos-garlic#d": "Dükkânda çırpılan imza kremalı sarımsaklı yoğurt dip sosu (2 oz kapta 30 g).",
+      "@menu-sos-spicy": "Kremalı Acı Dip Sos (30 g / 2 oz)",
+      "@menu-sos-spicy#d": "Ev yapımı, keskin ve ekşimsi kremalı acı biber dip sosu (2 oz kapta 30 g).",
+      "@menu-sos-ranch": "Taze Otlu Ranch Dip Sos (30 g / 2 oz)",
+      "@menu-sos-ranch#d": "Ev yapımı, ferahlatıcı otlu yoğurtlu ranch dip sosu (2 oz kapta 30 g).",
+      "@menu-sos-cheese": "Cheddar Peynir Sosu (30 g / 2 oz)",
+      "@menu-sos-cheese#d": "Yoğun, kadifemsi altın sarısı cheddar peynir dip sosu (2 oz kapta 30 g).",
+      "@menu-sos-sweetchili": "Tay Tatlı Acı Biber Sosu (30 g / 2 oz)",
+      "@menu-sos-sweetchili#d": "Klasik tatlı-ekşi Tay acı biber dip sosu (2 oz kapta 30 g).",
+      "@menu-icecek-ayran": "Geleneksel Köpüklü Ayran (250 ml)",
+      "@menu-icecek-ayran#d": "Türkiye'nin geleneksel soğuk, köpüklü, tuzlu yoğurt içeceği — dönerin klasik eşlikçisi (250 ml şişe).",
+      "@menu-icecek-cola": "Coca-Cola / Coke Zero (325 ml)",
+      "@menu-icecek-cola#d": "Buz gibi 325 ml ince kutu — Coca-Cola Original ya da Zero (şekersiz).",
+      "@menu-icecek-fanta": "Fanta Portakal (325 ml)",
+      "@menu-icecek-fanta#d": "Buz gibi Fanta Portakal (325 ml ince kutu).",
+      "@menu-icecek-sprite": "Schweppes Manao Lime / Sprite (330 ml)",
+      "@menu-icecek-sprite#d": "Buz gibi Schweppes Manao Limonlu Soda ya da klasik Sprite (325–330 ml kutu).",
+      "@menu-icecek-lipton": "Lipton Ice Tea Limon (320 ml)",
+      "@menu-icecek-lipton#d": "Ferahlatıcı soğuk Lipton Ice Tea Limon (320 ml kutu).",
+      "@menu-icecek-yesilcay": "Şekersiz Soğuk Yeşil Çay (300 ml)",
+      "@menu-icecek-yesilcay#d": "Şekersiz, kalorisiz soğuk yeşil çay (300 ml).",
+      "@menu-icecek-su": "Soğuk İçme Suyu (600 ml) / Singha Soda (325 ml)",
+      "@menu-icecek-su#d": "Soğuk şişe su (600 ml) ya da Singha soda (325 ml).",
+      "2K Zoom": "2K Yakınlaştır",
+      "Freshly prepared to order at Istanbul Express.": "Istanbul Express'te sipariş üzerine taze hazırlanır.",
+      "Menu Item": "Menü Ürünü",
+      "BANGKOK • SUKHUMVIT 21": "BANGKOK • SUKHUMVIT 21",
+      "Asok Montri Rd (Sukhumvit 21), Khlong Toei Nuea, Watthana, Bangkok 10110": "Asok Montri Rd (Sukhumvit 21), Khlong Toei Nuea, Watthana, Bangkok 10110",
+      "BTS Asok (Exit 3) & MRT Sukhumvit (Exit 1) — 3 mins walk": "BTS Asok (3. Çıkış) ve MRT Sukhumvit (1. Çıkış) — yürüyerek 3 dk"
+    });
+    const TR_HTML = {
+      "story1": "Modern sokak dürümleri ortaya çıkmadan çok önce, <strong>19. yüzyıl Osmanlı'sında<\/strong> usta aşçılar kebap şişini dik konuma getirdi ve ona <strong>Döner Kebap<\/strong> adını verdi — <strong>Döner<\/strong>, Türkçede <em>\"dönen\"<\/em> demektir. Dikey pişirme sayesinde etin kendi suyu, ince kesilen her dilimin üzerinden aşağı süzülür. <strong>Türkiye<\/strong>'nin bu simge mutfak buluşu, sonradan <em>şavurma<\/em> ve <em>gyros<\/em>a da ilham verdi.",
+      "story2": "Pek çok dönerci, ekmek dolu görünsün diye birkaç parça eti bol ucuz salatanın altına gömer. <strong>Istanbul Express<\/strong>'te etimize güveniriz — bu yüzden <strong>her lokmada önce et gelir<\/strong>. Ateşte pişip kesilen bol bütün tavuk eti (asla kıyma hamuru değil) ve sacda mühürlenmiş sulu %100 dana <em>Sultan Köfte<\/em> koyarız; çıtır iceberg marul, ekşimsi turşu ve günlük taze ev yapımı sosları yalnızca çıtırlık ve denge için ekleriz — dürümü şişirmek için değil.",
+      "howline": "<strong>LINE ile Gel-Al nasıl çalışır:<\/strong> Aşağıya dokununca LINE, siparişiniz hazır yazılmış olarak açılır — LINE içinde <strong>GÖNDER<\/strong>'e dokunun ve onay mesajımızı bekleyin!"
+    };
+    const TR_HTML_NK = {
+      "story2": "Pek çok dönerci, ekmek dolu görünsün diye birkaç parça eti bol ucuz salatanın altına gömer. <strong>Istanbul Express<\/strong>'te etimize güveniriz — bu yüzden <strong>her lokmada önce et gelir<\/strong>. Ateşte pişip kesilen bol bütün tavuk eti (asla kıyma hamuru değil) koyarız; çıtır iceberg marul, ekşimsi turşu ve günlük taze ev yapımı sosları yalnızca çıtırlık ve denge için ekleriz — dürümü şişirmek için değil."
+    };
+    /* TR-DICT-END */
 
     function detectLang() {
       try {
         const q = new URLSearchParams(window.location.search).get('lang');
-        if (q === 'th' || q === 'en') return q;
+        if (q === 'th' || q === 'en' || q === 'tr') return q;
         const saved = window.localStorage.getItem('ie_lang');
-        if (saved === 'th' || saved === 'en') return saved;
+        if (saved === 'th' || saved === 'en' || saved === 'tr') return saved;
       } catch (_e) { /* private mode: fall through */ }
-      return /^th\b/i.test(navigator.language || '') ? 'th' : 'en';
+      const nav = navigator.language || '';
+      return /^th\b/i.test(nav) ? 'th' : /^tr\b/i.test(nav) ? 'tr' : 'en';
     }
     let LANG = detectLang();
-    const T = (en, th) => (LANG === 'th' && th) ? th : en;
-    const nameOf = m => T(m.en, m.th);
-    const descOf = m => T(m.en_d, m.th_d);
+    /* T(en, th[, tr]): Turkish comes from the third argument when given, otherwise from the TR dictionary keyed by the English text. */
+    const T = (en, th, tr) => LANG === 'th' ? (th || en) : LANG === 'tr' ? (tr || TR[en] || en) : en;
+    const nameOf = m => T(m.en, m.th, m.tr === undefined ? TR['@' + m.id] : m.tr);
+    const descOf = m => T(m.en_d, m.th_d, m.tr_d === undefined ? TR['@' + m.id + '#d'] : m.tr_d);
     const jsId = id => String(id || '').replace(/[^A-Za-z0-9_-]/g, '');
 
     const _origText = new WeakMap();
@@ -1393,7 +1836,8 @@
         const nk = !kofteOn();
         const th = (nk && TH_HTML_NK[key]) || TH_HTML[key];
         const en = (nk && EN_HTML_NK[key]) || _origHtml.get(key);
-        el.innerHTML = (LANG === 'th' && th) ? th : en;
+        const trH = (nk && TR_HTML_NK[key]) || TR_HTML[key];
+        el.innerHTML = LANG === 'th' ? (th || en) : LANG === 'tr' ? (trH || en) : en;
       });
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
@@ -1408,8 +1852,9 @@
         const src = _origText.get(node);
         const key = src.replace(/\s+/g, ' ').trim();
         if (!key) continue;
-        if (LANG === 'th' && TH[key]) {
-          node.nodeValue = src.match(/^\s*/)[0] + TH[key] + src.match(/\s*$/)[0];
+        const dict = LANG === 'th' ? TH : LANG === 'tr' ? TR : null;
+        if (dict && dict[key]) {
+          node.nodeValue = src.match(/^\s*/)[0] + dict[key] + src.match(/\s*$/)[0];
         } else if (node.nodeValue !== src) {
           node.nodeValue = src;
         }
@@ -1417,15 +1862,17 @@
     }
 
     function setLang(lang) {
-      LANG = lang === 'th' ? 'th' : 'en';
+      LANG = (lang === 'th' || lang === 'tr') ? lang : 'en';
       try { window.localStorage.setItem('ie_lang', LANG); } catch (_e) { /* ignore */ }
       document.documentElement.lang = LANG;
       const on = 'min-h-[32px] px-2.5 rounded-full bg-[#24150E] text-white cursor-pointer border-0 font-extrabold';
       const off = 'min-h-[32px] px-2.5 rounded-full bg-transparent text-stone-700 hover:text-[#D62828] cursor-pointer border-0 font-extrabold';
       document.getElementById('langBtnEn').className = LANG === 'en' ? on : off;
       document.getElementById('langBtnTh').className = LANG === 'th' ? on : off;
+      document.getElementById('langBtnTr').className = LANG === 'tr' ? on : off;
       document.getElementById('langBtnEn').setAttribute('aria-pressed', String(LANG === 'en'));
       document.getElementById('langBtnTh').setAttribute('aria-pressed', String(LANG === 'th'));
+      document.getElementById('langBtnTr').setAttribute('aria-pressed', String(LANG === 'tr'));
       _paySig = '';
       renderAll();
       renderOrderView();
@@ -1526,17 +1973,17 @@
         strip.innerHTML = T(
           `SKIP APP MARKUPS &amp; QUEUES — Order ahead ${min} ฿+ for <strong class="underline decoration-[#FACC15] decoration-2">Pickup</strong> &amp; get a FREE Signature Dip — save up to ${save} ฿!`,
           `ไม่ต้องจ่ายแพงในแอป ไม่ต้องรอคิว — สั่งล่วงหน้า ${min} ฿ ขึ้นไป <strong class="underline decoration-[#FACC15] decoration-2">รับเองที่ร้าน</strong> รับดิปซอสฟรี 1 ถ้วย ประหยัดสูงสุด ${save} ฿!`
-        );
+        , `UYGULAMA ZAMMI YOK, SIRA YOK — ${min} ฿ ve üzeri <strong class="underline decoration-[#FACC15] decoration-2">Gel-Al</strong> siparişinizi önceden verin, özel dip sos BEDAVA — ${save} ฿'a varan tasarruf!`);
       }
       setText('slide2Badge', T(CONFIG.areaBadge, CONFIG.areaBadgeTh));
       const withKofte = kofteOn();
       setText('slide2Desc', withKofte ? T(
         `Open Daily ${hours} • Freshly carved chicken döner, 100% beef Sultan köfte & 10-minute Pickup.`,
         `เปิดทุกวัน ${hours} น. • เคบับไก่สไลซ์สดใหม่ มีทบอลเนื้อวัวแท้ 100% และสั่งล่วงหน้ารับได้ใน 10 นาที`
-      ) : T(
+      , `Her gün açık ${hours} • Taze kesilen tavuk döner, %100 dana Sultan köfte ve 10 dakikada Gel-Al.`) : T(
         `Open Daily ${hours} • Freshly carved chicken döner, real-butter Turkish rice & 10-minute Pickup.`,
         `เปิดทุกวัน ${hours} น. • เคบับไก่สไลซ์สดใหม่ ข้าวเนยตุรกี และสั่งล่วงหน้ารับได้ใน 10 นาที`
-      ));
+      , `Her gün açık ${hours} • Taze kesilen tavuk döner, tereyağlı Türk pilavı ve 10 dakikada Gel-Al.`));
 
       /* Hero stage: 3-Bread Chicken Döner Trio (Left: Tombik, Center: Cheese Spicy Wrap, Right: Cheese Dönerburger). */
       const heroSet = withKofte ? HERO.kofte : HERO.chicken;
@@ -1582,24 +2029,24 @@
       setText('slide3Desc', T(
         `Build a ${min} ฿+ pickup bag right here at true store prices and send it straight to our kitchen. No codes, no app markups — 1 FREE house signature dip cup is automatically included!`,
         `เลือกเมนู ${min} ฿ ขึ้นไปในราคาหน้าร้านที่นี่ แล้วส่งออเดอร์ตรงถึงครัวของเรา ไม่ต้องบอกโค้ด ไม่บวกราคาแบบในแอป — รับดิปซอสประจำร้านฟรี 1 ถ้วยอัตโนมัติ!`
-      ));
+      , `Gerçek dükkân fiyatlarıyla ${min} ฿ ve üzeri Gel-Al sepetinizi buradan oluşturun, siparişiniz doğrudan mutfağımıza gitsin. Kod yok, uygulama zammı yok — 1 adet özel dip sos kendiliğinden BEDAVA eklenir!`));
       setText('comboFromBadge', T('Best Value Direct • Complete Meals', 'คุ้มที่สุดเมื่อสั่งตรง • ครบทั้งมื้อ'));
       setText('kofteFromBadge', T('100% Pure Griddle-Seared Beef', 'เนื้อวัวแท้ 100% ย่างบนกระทะร้อน'));
-      setText('lineCardBadge', T(`PICKUP PERK • ${min} ฿+`, `สิทธิพิเศษสั่งรับเอง • ${min} ฿ ขึ้นไป`));
+      setText('lineCardBadge', T(`PICKUP PERK • ${min} ฿+`, `สิทธิพิเศษสั่งรับเอง • ${min} ฿ ขึ้นไป`, `GEL-AL AVANTAJI • ${min} ฿+`));
       setText('lineCardDesc', T(
         `Add your items on our menu at true store prices (saving up to ${save} ฿ vs. delivery apps) and send your order straight to our kitchen. Every ${min} ฿+ pickup order automatically includes 1 FREE house signature dip — ready hot in 10 minutes!`,
         `เลือกเมนูในราคาหน้าร้าน (ประหยัดสูงสุด ${save} ฿ เมื่อเทียบกับแอปเดลิเวอรี่) แล้วส่งออเดอร์ตรงถึงครัวของเรา ทุกออเดอร์ ${min} ฿ ขึ้นไปรับดิปซอสประจำร้านฟรี 1 ถ้วยอัตโนมัติ — พร้อมรับร้อนๆ ใน 10 นาที!`
-      ));
-      setText('perkMini', T(`${min} ฿+ PICKUP PERK`, `สิทธิพิเศษสั่งรับเอง ${min} ฿ ขึ้นไป`));
+      , `Ürünlerinizi menümüzden gerçek dükkân fiyatlarıyla ekleyin (teslimat uygulamalarına göre ${save} ฿'a varan tasarruf) ve siparişinizi doğrudan mutfağımıza gönderin. ${min} ฿ ve üzeri her Gel-Al siparişine 1 adet özel dip sos kendiliğinden BEDAVA eklenir — 10 dakikada sıcak hazır!`));
+      setText('perkMini', T(`${min} ฿+ PICKUP PERK`, `สิทธิพิเศษสั่งรับเอง ${min} ฿ ขึ้นไป`, `${min} ฿+ GEL-AL AVANTAJI`));
 
       setText('cfgAddress', T(CONFIG.address, CONFIG.addressTh));
       setText('cfgTransit', T(CONFIG.transit, CONFIG.transitTh));
-      setText('cfgHours', T(`Open Daily: ${hours}`, `เปิดทุกวัน: ${hours} น.`));
+      setText('cfgHours', T(`Open Daily: ${hours}`, `เปิดทุกวัน: ${hours} น.`, `Her gün açık: ${hours}`));
       setText('cfgLineId', CONFIG.lineId);
       setText('copyLine', `© ${new Date().getFullYear()} ISTANBUL EXPRESS.`);
       const phoneRow = document.getElementById('cfgPhoneRow');
       if (phoneRow) {
-        phoneRow.textContent = CONFIG.phone ? T(`Directions & Group Orders (10+): ${CONFIG.phone}`, `สอบถามเส้นทาง & สั่งกลุ่ม (10 ชุดขึ้นไป): ${CONFIG.phone}`) : '';
+        phoneRow.textContent = CONFIG.phone ? T(`Directions & Group Orders (10+): ${CONFIG.phone}`, `สอบถามเส้นทาง & สั่งกลุ่ม (10 ชุดขึ้นไป): ${CONFIG.phone}`, `Yol tarifi ve grup siparişi (10+): ${CONFIG.phone}`) : '';
         phoneRow.classList.toggle('hidden', !CONFIG.phone);
       }
       const lineUrl = 'https://line.me/R/ti/p/' + encodeURIComponent(CONFIG.lineId);
@@ -1632,7 +2079,10 @@
         const baseKey = el.getAttribute('data-cms');
         const customEn = tx[baseKey + '_en'];
         const customTh = tx[baseKey + '_th'];
-        const picked = LANG === 'th' ? (customTh || customEn) : customEn;
+        const customTr = tx[baseKey + '_tr'];
+        const picked = LANG === 'th' ? (customTh || customEn)
+          : LANG === 'tr' ? (customTr || (customEn && (TR[String(customEn).trim()] || customEn)))
+          : customEn;
         if (picked && String(picked).trim()) {
           el.textContent = String(picked).trim();
         }
@@ -1640,7 +2090,8 @@
       document.querySelectorAll('[data-cms-single]').forEach(el => {
         const k = el.getAttribute('data-cms-single');
         if (tx[k] && String(tx[k]).trim()) {
-          el.textContent = String(tx[k]).trim();
+          const v = String(tx[k]).trim();
+          el.textContent = LANG === 'tr' ? (TR[v] || v) : LANG === 'th' ? (TH[v] || v) : v;
         }
       });
     }
@@ -1702,6 +2153,9 @@
           /* Never print the internal kitchen spec on the public page. */
           en_d: ov.en_d || r.desc_en || base.en_d || 'Freshly prepared to order at Istanbul Express.',
           th_d: ov.th_d || r.desc_th || base.th_d || 'ปรุงสดใหม่ทุกออเดอร์ที่ Istanbul Express',
+          /* Turkish: the built-in translation, unless the name / text was customised in /admin (then that text shows). */
+          tr: ov.tr || (ov.en ? '' : TR['@' + r.id]) || '',
+          tr_d: ov.tr_d || (ov.en_d ? '' : TR['@' + r.id + '#d']) || '',
           sold_out: soldOut,
           cms_hidden: Boolean(ov.hidden),
           g: Array.isArray(r.g) ? r.g : [],
@@ -2189,7 +2643,7 @@
           ev.preventDefault(); ev.stopPropagation();
           const singleKey = txtEl.getAttribute('data-cms-single');
           const baseKey = txtEl.getAttribute('data-cms');
-          const targetKey = singleKey || (baseKey + (LANG === 'th' ? '_th' : '_en'));
+          const targetKey = singleKey || (baseKey + '_' + LANG);
           const next = window.prompt('Yeni metni girin (Varsayılana dönmek için boş bırakın):', txtEl.textContent.trim());
           if (next === null) return;
           if (!CUSTOM_MEDIA.text_overrides) CUSTOM_MEDIA.text_overrides = {};
@@ -2215,7 +2669,7 @@
         if (tg && !tg.test(m)) return false;
       }
       if (menuSearchQuery) {
-        const hay = `${m.en} ${m.th} ${m.en_d} ${m.th_d}`.toLowerCase();
+        const hay = `${m.en} ${m.th} ${m.en_d} ${m.th_d} ${nameOf(m)} ${descOf(m)}`.toLowerCase();
         if (!hay.includes(menuSearchQuery)) return false;
       }
       return true;
@@ -2298,7 +2752,7 @@
               ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-stone-900/90 text-white text-[11px] font-extrabold uppercase">${T('Sold Out', 'หมด')}</span>`
               : (m.save > 0 ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#15803D] text-white text-[11px] font-extrabold tabular">${T('Save', 'ประหยัด')} ${Number(m.save) || 0} ฿</span>` : '')
             }
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/55 text-white/95 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">2K Zoom</span>
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/55 text-white/95 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">${T('2K Zoom', 'ซูม 2K')}</span>
           </div>
           <div class="p-4 pb-3">
             <h3 onclick="openDishModal('${id}')" class="menu-name text-sm sm:text-base font-extrabold text-stone-900 leading-snug cursor-pointer hover:text-[#D62828] transition-colors">${escapeHtml(title)}</h3>
@@ -2744,7 +3198,7 @@
       } else {
         setText('barCount', qty);
         setText('barTotal', `${store} ฿`);
-        setText('barSave', saved > 0 ? T(`(Saved ${saved} ฿ vs Apps)`, `(ประหยัด ${saved} ฿ เทียบกับแอป)`) : '');
+        setText('barSave', saved > 0 ? T(`(Saved ${saved} ฿ vs Apps)`, `(ประหยัด ${saved} ฿ เทียบกับแอป)`, `(Uygulamalara göre ${saved} ฿ tasarruf)`) : '');
         setText('barBtn', T('Review & Order', 'ดูรายการ & สั่ง'));
       }
 
@@ -2762,7 +3216,7 @@
         </div>` : `
         <div class="flex justify-between text-xs font-bold"><span>${T('Free Dip with Pickup Orders', 'ดิปซอสฟรีเมื่อสั่งรับเอง')}</span><span class="tabular text-[#D62828] font-extrabold">${store} / ${min} ฿</span></div>
         <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden"><div class="h-full bg-[#D62828]" style="width:${pct}%"></div></div>
-        <div class="text-xs text-stone-600">${T(`Add <strong>${min - store} ฿</strong> more to get a FREE signature dip with your pickup order!`, `สั่งเพิ่มอีก <strong>${min - store} ฿</strong> เพื่อรับดิปซอสฟรีกับออเดอร์รับเอง!`)}</div>`;
+        <div class="text-xs text-stone-600">${T(`Add <strong>${min - store} ฿</strong> more to get a FREE signature dip with your pickup order!`, `สั่งเพิ่มอีก <strong>${min - store} ฿</strong> เพื่อรับดิปซอสฟรีกับออเดอร์รับเอง!`, `Gel-Al siparişinizde BEDAVA özel dip sos için <strong>${min - store} ฿</strong> daha ekleyin!`)}</div>`;
 
       document.getElementById('drawerLines').innerHTML = lines.length ? lines.map(({ m, q, ex }) => `
         <div class="p-3 rounded-2xl bg-white border border-stone-200">
@@ -2783,7 +3237,7 @@
         : `<div class="p-6 rounded-2xl bg-white border border-dashed border-stone-200 text-center text-xs text-stone-600">${T('Your pickup bag is empty. Add items from the menu to order ahead.', 'ยังไม่มีรายการ เลือกเมนูเพื่อสั่งล่วงหน้ารับที่ร้าน')}</div>`;
 
       document.getElementById('drawerTotal').textContent = `${store} ฿`;
-      document.getElementById('drawerSavedBadge').textContent = saved > 0 ? T(`Saved ${saved} ฿`, `ประหยัด ${saved} ฿`) : '';
+      document.getElementById('drawerSavedBadge').textContent = saved > 0 ? T(`Saved ${saved} ฿`, `ประหยัด ${saved} ฿`, `${saved} ฿ tasarruf`) : '';
       const lineHref = qty > 0 ? `https://line.me/R/oaMessage/${encodeURIComponent(CONFIG.lineId)}/?${encodeURIComponent(buildLineText())}` : '#';
       ['lineOrderLink', 'lineAltLink'].forEach(id => {
         const el = document.getElementById(id);
@@ -2914,7 +3368,7 @@
     }
     function closedText() {
       return T(`We're closed right now · Open daily ${CONFIG.hoursOpen} – ${CONFIG.hoursClose}. You can browse the menu; ordering opens when we do.`,
-        `ขณะนี้ร้านปิด · เปิดทุกวัน ${CONFIG.hoursOpen} – ${CONFIG.hoursClose} น. ดูเมนูได้ตามปกติ เปิดรับออเดอร์เมื่อร้านเปิด`);
+        `ขณะนี้ร้านปิด · เปิดทุกวัน ${CONFIG.hoursOpen} – ${CONFIG.hoursClose} น. ดูเมนูได้ตามปกติ เปิดรับออเดอร์เมื่อร้านเปิด`, `Şu an kapalıyız · Her gün ${CONFIG.hoursOpen} – ${CONFIG.hoursClose} arası açığız. Menüye göz atabilirsiniz; açıldığımızda sipariş alınır.`);
     }
     function syncClosedBar() {
       const bar = document.getElementById('closedBar');
@@ -2935,7 +3389,7 @@
         return T(
           `We're closed right now (open daily ${CONFIG.hoursOpen} – ${CONFIG.hoursClose}). You can build your bag — online ordering opens when the shop does.`,
           `ขณะนี้ร้านปิด (เปิดทุกวัน ${CONFIG.hoursOpen} – ${CONFIG.hoursClose} น.) เลือกเมนูไว้ก่อนได้ — เปิดรับออเดอร์ออนไลน์เมื่อร้านเปิด`
-        );
+        , `Şu an kapalıyız (her gün ${CONFIG.hoursOpen} – ${CONFIG.hoursClose} arası açık). Sepetinizi hazırlayabilirsiniz — dükkân açılınca online sipariş açılır.`);
       }
       return T(
         'Our kitchen is very busy right now, so online ordering is paused for a few minutes. Please try again shortly or order at the counter.',
@@ -2989,8 +3443,8 @@
       btn.classList.toggle('opacity-50', !can);
       btn.classList.toggle('cursor-not-allowed', !can);
       btn.textContent = placing ? T('Sending your order…', 'กำลังส่งออเดอร์…')
-        : payChoice === 'promptpay' ? T(`Order & Pay ${store} ฿ · PromptPay`, `สั่งและชำระ ${store} ฿ · พร้อมเพย์`)
-          : T(`Place Pickup Order · ${store} ฿`, `ส่งออเดอร์รับที่ร้าน · ${store} ฿`);
+        : payChoice === 'promptpay' ? T(`Order & Pay ${store} ฿ · PromptPay`, `สั่งและชำระ ${store} ฿ · พร้อมเพย์`, `Sipariş Ver ve ${store} ฿ Öde · PromptPay`)
+          : T(`Place Pickup Order · ${store} ฿`, `ส่งออเดอร์รับที่ร้าน · ${store} ฿`, `Gel-Al Siparişini Ver · ${store} ฿`);
 
       /* LINE is the way to order when the shop takes no orders on this page, and a quiet alternative otherwise. */
       const closed = closedNow();
@@ -3085,10 +3539,10 @@
         const names = namesOf(out.ids);
         (out.ids || []).forEach(id => { delete cart[id]; delete choices[id]; });
         coError = T(`Sorry — ${names || 'an item'} just sold out and was removed from your bag. Please check the bag and send again.`,
-          `ขออภัย — ${names || 'บางรายการ'} เพิ่งหมด และถูกนำออกจากรายการแล้ว กรุณาตรวจสอบแล้วส่งอีกครั้ง`);
+          `ขออภัย — ${names || 'บางรายการ'} เพิ่งหมด และถูกนำออกจากรายการแล้ว กรุณาตรวจสอบแล้วส่งอีกครั้ง`, `Üzgünüz — ${names || 'bir ürün'} az önce tükendi ve sepetinizden çıkarıldı. Lütfen sepeti kontrol edip yeniden gönderin.`);
       } else if (code === 'price_changed') {
         coError = T(`Prices were just updated — your total is now ${out.total} ฿. Please check the bag and send again.`,
-          `ราคาเพิ่งมีการปรับ — ยอดรวมใหม่คือ ${out.total} ฿ กรุณาตรวจสอบแล้วส่งอีกครั้ง`);
+          `ราคาเพิ่งมีการปรับ — ยอดรวมใหม่คือ ${out.total} ฿ กรุณาตรวจสอบแล้วส่งอีกครั้ง`, `Fiyatlar az önce güncellendi — yeni toplamınız ${out.total} ฿. Lütfen sepeti kontrol edip yeniden gönderin.`);
       } else if (['closed', 'paused', 'busy', 'off'].includes(code)) {
         coError = '';     /* the notice at the top of the bag explains it once the shop state is reloaded */
       } else if (code === 'rate') {
@@ -3185,7 +3639,7 @@
         pay: ['bg-[#1D4ED8]', T('PAY TO CONFIRM', 'ชำระเงินเพื่อยืนยัน'), T('Scan the QR below. Your order goes to the kitchen as soon as the payment arrives.', 'สแกน QR ด้านล่าง ออเดอร์จะเข้าครัวทันทีเมื่อยอดเงินเข้า')],
         wait: ['bg-[#B45309]', T('ORDER SENT', 'ส่งออเดอร์แล้ว'), T('Waiting for the shop to confirm — usually under a minute. Please keep this page open.', 'กำลังรอร้านยืนยัน — ปกติไม่เกิน 1 นาที กรุณาเปิดหน้านี้ค้างไว้')],
         preparing: ['bg-[#15803D]', T('CONFIRMED — WE ARE COOKING', 'ยืนยันแล้ว — กำลังปรุง'), o.pickup_at
-          ? T(`Ready at about ${escapeHtml(o.pickup_at)}. Show this number at the counter.`, `พร้อมรับประมาณ ${escapeHtml(o.pickup_at)} น. แสดงหมายเลขนี้ที่เคาน์เตอร์`)
+          ? T(`Ready at about ${escapeHtml(o.pickup_at)}. Show this number at the counter.`, `พร้อมรับประมาณ ${escapeHtml(o.pickup_at)} น. แสดงหมายเลขนี้ที่เคาน์เตอร์`, `Yaklaşık ${escapeHtml(o.pickup_at)} civarında hazır. Bu numarayı kasada gösterin.`)
           : T('Show this number at the counter.', 'แสดงหมายเลขนี้ที่เคาน์เตอร์')],
         ready: ['bg-[#15803D]', T('READY FOR PICKUP!', 'พร้อมรับแล้ว!'), T('Your order is hot and waiting. Show this number at the counter.', 'ออเดอร์ของคุณพร้อมแล้ว แสดงหมายเลขนี้ที่เคาน์เตอร์')],
         done: ['bg-stone-800', T('PICKED UP — ENJOY!', 'รับออเดอร์แล้ว — ทานให้อร่อย!'), T('Thank you for ordering direct.', 'ขอบคุณที่สั่งตรงกับร้าน')],

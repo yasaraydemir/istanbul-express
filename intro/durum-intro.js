@@ -32,13 +32,15 @@
   function detectLang() {
     try {
       var q = new URLSearchParams(W.location.search).get('lang');
-      if (q === 'th' || q === 'en') return q;
+      if (q === 'th' || q === 'en' || q === 'tr') return q;
       var s = W.localStorage.getItem('ie_lang');
-      if (s === 'th' || s === 'en') return s;
+      if (s === 'th' || s === 'en' || s === 'tr') return s;
     } catch (_e) { /* gizli sekme */ }
-    return /^th\b/i.test(navigator.language || '') ? 'th' : 'en';
+    var nav = navigator.language || '';
+    return /^th\b/i.test(nav) ? 'th' : /^tr\b/i.test(nav) ? 'tr' : 'en';
   }
-  var TH = detectLang() === 'th';
+  var LNG = detectLang();
+  var TH = LNG === 'th';
   var COARSE = !!(W.matchMedia && W.matchMedia('(pointer: coarse)').matches);
   var T = TH ? {
     aria: 'เคบับไก่แรปชีสยืด — ลากเพื่อเปิดดูข้างใน',
@@ -53,6 +55,19 @@
     done: 'ยินดีต้อนรับสู่ Istanbul Express',
     skip: 'ข้าม',
     labels: ['เนื้อไก่ย่างสไลซ์ 120 กรัม', 'เฟรนช์ฟรายส์กรอบ', 'ซอสการ์ลิค', 'แตงกวาดอง', 'ชีสยืดเยิ้ม', 'ซอสครีมมี่สไปซี่']
+  } : LNG === 'tr' ? {
+    aria: 'Kaşarlı tavuk döner dürüm — içine bakmak için sürükleyin',
+    title: 'Kaşarlı Tavuk Döner Dürüm',
+    sub: 'Preste kızarmış · sıcak servis',
+    hint: COARSE ? 'İçine bakmak için basılı tutun' : 'İçine bakmak için tıklayıp basılı tutun',
+    keep: 'Basılı tutun…',
+    hintDown: 'Açmak için aşağı sürükleyin',
+    hintSide: 'Açmak için sağa sürükleyin',
+    keepZip: 'Devam edin…',
+    letGo: 'Açmak için bırakın',
+    done: "Istanbul Express'e hoş geldiniz",
+    skip: 'Geç',
+    labels: ['120 g tavuk döner', 'Çıtır patates', 'Ev yapımı sarımsak sosu', 'Ekşimsi turşu', 'Uzayan erimiş kaşar', 'Kremalı acı sos']
   } : {
     aria: 'Cheese chicken döner wrap — drag to look inside',
     title: 'Cheese Chicken Döner Wrap',
@@ -174,7 +189,7 @@
   root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-label', T.aria);
   root.setAttribute('tabindex', '-1');
-  root.setAttribute('lang', TH ? 'th' : 'en');
+  root.setAttribute('lang', LNG);
   root.innerHTML =
     '<canvas aria-hidden="true"></canvas><div class="iei-load" aria-hidden="true"></div>' +
     '<svg class="iei-lines" aria-hidden="true"></svg>' +
