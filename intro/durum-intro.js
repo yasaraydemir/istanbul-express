@@ -94,16 +94,16 @@
   /* SCENE-START — görsele bağlı ayarlar (cm). foto_al.py gerçek fotoğraf gelince bu bloğu yeniden yazar. */
   var SCENE = {
     photo: 1,                          /* 1: gerçek fotoğraf (ışık fotoğrafın kendisinde), 0: kodla üretilmiş çizim */
-    win: [4.22, 22.85, 0.50, 8.49],
-    cnt: [5.02, 22.05, 1.15, 7.84],
+    win: [4.11, 22.85, 0.53, 8.49],
+    cnt: [4.91, 22.05, 1.18, 7.84],
     body: [12.24, 4.49, 9.90, 3.35],
-    hot: [13.53, 4.49, 8.42, 2.80],
+    hot: [13.48, 4.51, 8.47, 2.78],
     face: [3.24, 4.49, 1.30, 2.30],
     center: [12.24, 4.49],
     size: [21.21, 7.89],
-    tease: [9.93, 4.49],
+    tease: [9.85, 4.51],
     /* etiket: [x, y, taraf, metin sırası] — iç görseldeki malzemenin yeri */
-    anchors: [[15.20, 6.50, 1, 0], [20.60, 6.50, 1, 1], [6.50, 1.90, -1, 2], [20.30, 2.95, -1, 3], [10.30, 4.30, 1, 4], [14.00, 2.10, -1, 5]]
+    anchors: [[13.00, 4.20, -1, 0], [6.75, 5.55, 1, 1], [6.50, 1.90, -1, 2], [16.90, 4.70, 1, 3], [12.25, 5.70, 1, 4], [18.62, 3.70, -1, 5]]
   };
   /* SCENE-END */
   var ANCHORS = SCENE.anchors, TEASE = SCENE.tease, PH = SCENE.photo ? '1.' : '0.';
