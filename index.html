@@ -148,7 +148,8 @@
     .opt-hint { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #78716c; font-weight: 600; }
     .opt-hint.has { color: #15803d; font-weight: 700; }
     .opt-sum { flex: none; color: #D62828; font-weight: 800; }
-    .opt-sec { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #78716c; margin-bottom: 0.25rem; }
+    .opt-sec { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #78716c; margin-bottom: 0.3rem; }
+    .opt-opt-tag { flex: none; font-size: 9.5px; font-weight: 700; color: #78716c; background: #f5f5f4; border: 1px solid #e7e5e4; border-radius: 9999px; padding: 1px 7px; text-transform: none; letter-spacing: 0; white-space: nowrap; }
     .opt-chip {
       min-height: 36px; padding: 0 0.75rem; border-radius: 9999px; border: 1px solid #e7e5e4; background: #fff; color: #1c1917;
       font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.375rem; text-align: left;
@@ -233,11 +234,11 @@
     </div>
 
     <!-- Mobile Quick Bar -->
-    <div class="lg:hidden bg-stone-50 border-t border-stone-200 px-4 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar text-xs font-extrabold uppercase text-stone-700">
-      <button type="button" id="mobBtnHome" onclick="openHomeSection('top')" class="px-3 py-1 rounded-full bg-[#24150E] text-white whitespace-nowrap cursor-pointer border-0 text-[11px] font-extrabold uppercase min-h-[34px]">Home</button>
-      <button type="button" id="mobBtnMenu" onclick="openMenuPage('all')" class="px-3.5 py-1 rounded-full bg-[#D62828] text-white whitespace-nowrap cursor-pointer border-0 text-[11px] font-extrabold uppercase min-h-[34px]">Menu<span id="mobMenuCount"></span></button>
-      <button type="button" onclick="openHomeSection('story')" class="px-2.5 py-1 bg-transparent text-stone-800 whitespace-nowrap cursor-pointer border-0 text-[11px] font-extrabold uppercase min-h-[34px]">Origin of Döner</button>
-      <button type="button" onclick="scrollToContact()" class="px-2.5 py-1 bg-transparent text-stone-800 whitespace-nowrap cursor-pointer border-0 text-[11px] font-extrabold uppercase min-h-[34px]">Location</button>
+    <div class="lg:hidden bg-stone-50 border-t border-stone-200 px-2.5 py-1.5 flex items-center justify-between gap-1 overflow-x-auto no-scrollbar text-[10.5px] font-extrabold uppercase text-stone-700">
+      <button type="button" id="mobBtnHome" onclick="openHomeSection('top')" class="px-2.5 py-1 rounded-full bg-[#24150E] text-white whitespace-nowrap cursor-pointer border-0 text-[10.5px] font-extrabold uppercase min-h-[32px]">Home</button>
+      <button type="button" id="mobBtnMenu" onclick="openMenuPage('all')" class="px-2.5 py-1 rounded-full bg-[#D62828] text-white whitespace-nowrap cursor-pointer border-0 text-[10.5px] font-extrabold uppercase min-h-[32px]">Menu<span id="mobMenuCount"></span></button>
+      <button type="button" onclick="openHomeSection('story')" class="px-2 py-1 bg-transparent text-stone-800 whitespace-nowrap cursor-pointer border-0 text-[10.5px] font-extrabold uppercase min-h-[32px]">Origin of Döner</button>
+      <button type="button" onclick="scrollToContact()" class="px-2 py-1 bg-transparent text-stone-800 whitespace-nowrap cursor-pointer border-0 text-[10.5px] font-extrabold uppercase min-h-[32px]">Location</button>
     </div>
   </header>
 
@@ -245,33 +246,24 @@
   <!-- 2. FULL-WIDTH SIGNATURE ESPRESSO BRAND BANNER + DIRECT REWARD STRIP    -->
   <!-- ===================================================================== -->
   <div id="top" class="brand-fascia w-full border-t-2 border-b-2 border-[#F7B500]/75 shadow-lg relative overflow-hidden">
-    <!-- Subtle inner crimson/gold architectural frame line echoing our storefront sign -->
-    <div class="w-full border-y border-[#D62828]/55">
-      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 sm:py-5 flex flex-col items-center justify-center">
-        <!-- Wide Single-Line Fascia Banner on Tablet/Desktop (≥640px) -->
+    <!-- Wide Single-Line Fascia Banner on Desktop Only (≥1024px — mobile & tablet already show the crisp navbar logo directly above!) -->
+    <div class="hidden lg:block w-full border-y border-[#D62828]/55">
+      <div class="max-w-6xl mx-auto px-8 py-4 flex flex-col items-center justify-center">
         <img
           id="heroWideBannerLogo"
           data-cms-img="logo_banner" data-w="2000" data-h="320" data-alpha="1"
           src="kucuk/logos/istanbul_express_tek_satir_2000.webp"
-          alt="Istanbul Express — Döner Kebap Original"
-          class="hidden sm:block w-full max-w-[720px] md:max-w-[860px] lg:max-w-[980px] h-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
-        />
-        <!-- Crisp 2-Line Banner Lockup on Narrow Phones (<640px) -->
-        <img
-          id="heroCenterLogo"
-          data-cms-img="logo_wide" data-w="1000" data-h="420" data-alpha="1"
-          src="kucuk/logos/istanbul_express_uzun_1000.webp"
-          alt="Istanbul Express — Döner Kebap Original"
-          class="sm:hidden w-full max-w-[300px] h-auto object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+          alt="Istanbul Express — Döner Kebap"
+          class="w-full max-w-[960px] h-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
         />
       </div>
     </div>
 
-    <!-- Slim Red LINE Pickup Reward Strip Integrated Under the Brand Banner -->
-    <div class="bg-[#DC2626] text-white py-2 px-4 border-t border-[#F7B500]/35">
-      <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap text-xs sm:text-sm font-bold text-center">
+    <!-- Slim Red Pickup Reward Strip -->
+    <div class="bg-[#DC2626] text-white py-1.5 sm:py-2 px-3 sm:px-4 border-t border-[#F7B500]/35">
+      <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 sm:gap-3 flex-wrap text-[11px] sm:text-sm font-bold text-center leading-snug">
         <span id="stripText" data-cms="strip_custom">SKIP APP MARKUPS &amp; QUEUES — Order ahead for <strong class="underline decoration-[#FACC15] decoration-2">Pickup</strong> &amp; get a FREE Signature Dip!</span>
-        <button type="button" onclick="openMenuPage('all')" data-cms="strip_btn" class="px-3.5 py-1 rounded-full bg-[#24150E] hover:bg-stone-800 text-[#FACC15] text-xs font-extrabold cursor-pointer border border-[#F7B500]/40 transition-colors">
+        <button type="button" onclick="openMenuPage('all')" data-cms="strip_btn" class="px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#24150E] hover:bg-stone-800 text-[#FACC15] text-[11px] sm:text-xs font-extrabold cursor-pointer border border-[#F7B500]/40 transition-colors">
           Order Pickup &rarr;
         </button>
       </div>
@@ -290,17 +282,17 @@
         <!-- SLIDE 01: Full-Size 4K Food Stage + Its Own Bottom 3-Button Bar (Never Shrunk; Defines Exact Full Viewer Height!) -->
         <div id="slide_0" class="hero-slide-item relative w-full flex flex-col">
 
-          <!-- Mobile-Only Stacked Top Headline (< md) — Belongs Strictly to Slide 01 -->
-          <div class="slide0-ui lg:hidden relative z-20 w-full bg-[#44040C] pt-12 pb-1.5 px-4 text-center">
+          <!-- Mobile & Tablet Stacked Top Headline (< lg) — Belongs Strictly to Slide 01 -->
+          <div class="slide0-ui lg:hidden relative z-20 w-full bg-[#44040C] pt-12 sm:pt-14 pb-2.5 px-4 text-center">
             <div class="max-w-xl mx-auto">
-              <h1 class="font-display text-3xl sm:text-[38px] font-bold uppercase tracking-[0.015em] leading-[0.95] hero-text-shadow">
+              <h1 class="font-display text-3xl sm:text-[38px] font-bold uppercase tracking-[0.015em] leading-[1.08] hero-text-shadow">
                 <span data-cms="s0_h1_white" class="text-white">AUTHENTIC DÖNER</span>
                 <span class="text-[#FACC15]"> <span data-cms="s0_h1_gold">FROM TÜRKİYE</span></span>
               </h1>
-              <p class="text-[11px] sm:text-[12px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-1 hero-text-shadow">
+              <p class="text-[11px] sm:text-[12.5px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-2 hero-text-shadow leading-snug">
                 <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_mid">Toasted Sesame Tombik</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_right">House-Made Signature Sauces</span>
               </p>
-              <div class="mt-1">
+              <div class="mt-2">
                 <span data-cms="s0_zero_badge" class="inline-flex items-center px-3 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10px] font-extrabold uppercase tracking-wider text-[#FDE047]">
                   0% Service Charge &bull; Store Prices Direct
                 </span>
@@ -369,12 +361,12 @@
           </div>
 
           <!-- Slide 01 Bottom 3-Column Callout Bar (Part of Slide 01 ONLY — Never Appears Under Slide 02, 03 or Custom Slides!) -->
-          <div class="slide0-ui relative z-10 w-full bg-[linear-gradient(180deg,#A4222F_0%,#7E131F_100%)] pt-1 pb-4 md:pb-5">
+          <div class="slide0-ui relative z-10 w-full bg-[linear-gradient(180deg,#A4222F_0%,#7E131F_100%)] pt-2 pb-4 md:pb-5">
             <div class="max-w-[2400px] w-full mx-auto px-3.5 sm:px-6">
-              <div class="grid grid-cols-1 md:grid-cols-[30fr_40fr_30fr] gap-2 md:gap-3.5 text-center items-center">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3.5 text-center items-stretch">
                 <div class="flex justify-center">
-                  <button type="button" onclick="heroPillGo(0)" data-no-i18n class="sticker-pill group w-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
-                    <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-none tracking-wide inline-flex items-center gap-1.5">
+                  <button type="button" onclick="heroPillGo(0)" data-no-i18n class="sticker-pill group w-full h-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
+                    <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-tight tracking-wide inline-flex items-center gap-1.5">
                       <span id="heroPillLabel0" data-cms="s0_pill0" class="text-white">TOMBIK CHICKEN DÖNER</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
                     </span>
                     <span class="text-[10.5px] font-body font-semibold text-[#FDE68A]/90 tracking-normal normal-case mt-1">
@@ -383,8 +375,8 @@
                   </button>
                 </div>
                 <div class="flex justify-center">
-                  <button type="button" onclick="heroPillGo(1)" data-no-i18n class="sticker-pill group w-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
-                    <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-none tracking-wide inline-flex items-center gap-1.5">
+                  <button type="button" onclick="heroPillGo(1)" data-no-i18n class="sticker-pill group w-full h-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
+                    <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-tight tracking-wide inline-flex items-center gap-1.5">
                       <span id="heroPillLabel1" data-cms="s0_pill1" class="text-white">CHICKEN DÖNER WRAP</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
                     </span>
                     <span class="text-[10.5px] font-body font-semibold text-[#FDE68A]/90 tracking-normal normal-case mt-1">
@@ -393,8 +385,8 @@
                   </button>
                 </div>
                 <div class="flex justify-center">
-                  <button type="button" onclick="heroPillGo(2)" data-no-i18n class="sticker-pill group w-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
-                    <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-none tracking-wide inline-flex items-center gap-1.5">
+                  <button type="button" onclick="heroPillGo(2)" data-no-i18n class="sticker-pill group w-full h-full md:max-w-[380px] inline-flex flex-col items-center justify-center px-3.5 py-2 md:px-4 md:py-2.5 rounded-2xl bg-[#1D0E0A] hover:bg-[#2C1610] text-white shadow-[0_8px_20px_rgba(24,3,8,0.45)] cursor-pointer border border-[#FACC15]/60 transition-colors">
+                    <span class="text-base sm:text-lg lg:text-[21px] font-black uppercase leading-tight tracking-wide inline-flex items-center gap-1.5">
                       <span id="heroPillLabel2" data-cms="s0_pill2" class="text-white">CHEESE DÖNERBURGER</span><span class="text-[#FACC15] text-sm group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
                     </span>
                     <span class="text-[10.5px] font-body font-semibold text-[#FDE68A]/90 tracking-normal normal-case mt-1">
@@ -449,11 +441,11 @@
         <!-- Dynamic Custom Slides Mount (Each Fills 100% of Full Viewer Height!) -->
         <div id="customSlidesMount" class="contents"></div>
 
-        <!-- Locked Slider Arrows (Anchored Inside #heroStageViewport — NEVER Shifts Vertically!) -->
-        <button type="button" onclick="stepSlide(-1)" aria-label="Previous Slide" class="absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[#FACC15]/60 bg-[#180706]/65 hover:bg-[#180706]/90 text-white flex items-center justify-center cursor-pointer transition-colors shadow-lg">
+        <!-- Locked Slider Arrows (Hidden on narrow mobile so they never overlap food labels; mobile uses 01/02/03 pills!) -->
+        <button type="button" onclick="stepSlide(-1)" aria-label="Previous Slide" class="hidden sm:flex absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#FACC15]/60 bg-[#180706]/65 hover:bg-[#180706]/90 text-white items-center justify-center cursor-pointer transition-colors shadow-lg">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <button type="button" onclick="stepSlide(1)" aria-label="Next Slide" class="absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[#FACC15]/60 bg-[#180706]/65 hover:bg-[#180706]/90 text-white flex items-center justify-center cursor-pointer transition-colors shadow-lg">
+        <button type="button" onclick="stepSlide(1)" aria-label="Next Slide" class="hidden sm:flex absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#FACC15]/60 bg-[#180706]/65 hover:bg-[#180706]/90 text-white items-center justify-center cursor-pointer transition-colors shadow-lg">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
 
@@ -500,7 +492,7 @@
           </div>
           <div class="pt-4 flex items-end justify-between gap-3 w-full">
             <div>
-              <span id="comboFromBadge" data-cms="bento_combo_badge" data-no-i18n class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[11px] font-extrabold uppercase">Best Value Direct &bull; Complete Meals</span>
+              <span id="comboFromBadge" data-cms="bento_combo_badge" data-no-i18n class="inline-block px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10.5px] font-extrabold uppercase leading-snug">Best Value Direct &bull; Complete Meals</span>
               <div data-cms="bento_combo_title" class="font-display text-2xl sm:text-3xl font-black uppercase text-stone-900 mt-1.5">VALUE COMBO MEALS</div>
               <p data-cms="bento_combo_desc" class="text-xs text-stone-600 mt-0.5">Complete meals served with golden crispy fries &amp; cold Ayran or soda.</p>
             </div>
@@ -517,7 +509,7 @@
           </div>
           <div class="pt-4 flex items-end justify-between gap-3 w-full">
             <div>
-              <span id="kofteFromBadge" data-cms="bento_kofte_badge" data-no-i18n class="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-stone-950 text-[11px] font-extrabold uppercase">100% Pure Griddle-Seared Beef</span>
+              <span id="kofteFromBadge" data-cms="bento_kofte_badge" data-no-i18n class="inline-block px-2.5 py-0.5 rounded-full bg-[#FACC15] text-stone-950 text-[10.5px] font-extrabold uppercase leading-snug">100% Pure Griddle-Seared Beef</span>
               <div data-cms="bento_kofte_title" class="font-display text-2xl sm:text-3xl font-black uppercase text-white mt-1.5">SULTAN BEEF KÖFTE</div>
               <p data-cms="bento_kofte_desc" class="text-xs text-[#F6E6C8]/85 mt-0.5">Handcrafted 100% beef meatballs — Sesame Tombik, 3-Section Grill Platter &amp; Gourmet Köfteburger.</p>
             </div>
@@ -701,39 +693,42 @@
   <!-- VIEW B: DEDICATED MENU & PICKUP PAGE (HIDDEN ON HOME)                 -->
   <!-- ===================================================================== -->
   <section id="menuView" class="hidden min-h-[70vh] bg-white">
-    <div class="bg-[#24150E] text-white py-8 border-b border-[#F7B500]/25">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="bg-[#24150E] text-white py-3.5 sm:py-6 border-b border-[#F7B500]/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
         <div>
-          <button type="button" onclick="openHomeSection('top')" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-[#F7B500] hover:underline bg-transparent border-0 cursor-pointer p-0 mb-2">
+          <button type="button" onclick="openHomeSection('top')" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-extrabold uppercase text-[#F7B500] hover:underline bg-transparent border-0 cursor-pointer p-0 mb-1.5">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             <span>Back to Home</span>
           </button>
-          <h2 data-cms="menu_hdr_title" class="font-display text-3xl sm:text-5xl font-black uppercase leading-none">MENU &amp; PICKUP</h2>
-          <p data-cms="menu_hdr_sub" class="text-xs sm:text-sm text-[#F6E6C8]/85 mt-1.5">120g Chicken Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.</p>
+          <h2 data-cms="menu_hdr_title" class="font-display text-2xl sm:text-5xl font-black uppercase leading-none">MENU &amp; PICKUP</h2>
+          <p data-cms="menu_hdr_sub" class="text-[11px] sm:text-sm text-[#F6E6C8]/85 mt-1">120g Chicken Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.</p>
         </div>
-        <button type="button" onclick="openDrawer()" class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-[#F7B500]/40 text-left cursor-pointer transition-colors">
+        <button type="button" onclick="openDrawer()" class="self-start sm:self-auto px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl bg-white/10 hover:bg-white/15 border border-[#F7B500]/40 text-left cursor-pointer transition-colors flex sm:block items-center gap-2">
           <div id="perkMini" data-no-i18n class="text-[10px] font-extrabold uppercase text-[#F7B500]">PICKUP PERK</div>
-          <div class="text-xs font-extrabold text-white mt-0.5">Free Signature Dip Auto-Included in Bag!</div>
+          <div class="text-[11px] sm:text-xs font-extrabold text-white sm:mt-0.5">Free Signature Dip Auto-Included in Bag!</div>
         </button>
       </div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-14">
-      <div class="sticky top-20 z-30 bg-white/95 backdrop-blur-md py-3 border-b border-stone-200 mb-6 space-y-2.5">
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <div class="relative flex-1 max-w-md">
-            <input id="menuSearchInput" type="search" oninput="onMenuSearch(this.value)" placeholder="Search wraps, tombik, cheese, ayran..." class="w-full pl-9 pr-8 py-2 rounded-full bg-stone-100 border border-stone-200 focus:border-[#D62828] focus:bg-white focus:outline-none text-xs font-semibold text-stone-900 placeholder-stone-400" />
-            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <button type="button" id="menuSearchClear" onclick="onMenuSearch('')" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-stone-300 text-stone-700 text-xs font-bold border-0 cursor-pointer">&times;</button>
-          </div>
-          <div id="quickTagBar" data-no-i18n class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-5 pb-14">
+      <!-- Search + Quick Tags scroll naturally so sticky bar never eats 36% of mobile viewport! -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-2.5">
+        <div class="relative flex-1 max-w-md">
+          <input id="menuSearchInput" type="search" oninput="onMenuSearch(this.value)" placeholder="Search wraps, tombik, cheese, ayran..." class="w-full pl-9 pr-8 py-2 rounded-full bg-stone-100 border border-stone-200 focus:border-[#D62828] focus:bg-white focus:outline-none text-xs font-semibold text-stone-900 placeholder-stone-400" />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <button type="button" id="menuSearchClear" onclick="onMenuSearch('')" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-stone-300 text-stone-700 text-xs font-bold border-0 cursor-pointer">&times;</button>
         </div>
-        <div id="catBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        <div id="quickTagBar" data-no-i18n class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
       </div>
 
-      <div id="menuStatus" role="status" data-no-i18n class="hidden rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 p-5 text-sm font-bold mb-6"></div>
-      <p data-cms="allergy_note" class="text-xs text-stone-600 leading-relaxed mb-8 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200">Allergy info: our kitchen handles wheat (gluten), egg, milk, sesame and soy. Please tell our team about any allergy before you order.</p>
-      <div id="menuSections" class="space-y-11"></div>
+      <!-- ONLY single-row category pills stay sticky! -->
+      <div id="menuStickyBar" style="top: var(--hdr-h, 80px)" class="sticky z-30 bg-white/95 backdrop-blur-md py-2 border-b border-stone-200 mb-4 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
+        <div id="catBar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <div id="menuStatus" role="status" data-no-i18n class="hidden rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 p-4 text-xs sm:text-sm font-bold mb-4"></div>
+      <div id="menuSections" class="space-y-8 sm:space-y-11"></div>
+      <p data-cms="allergy_note" class="text-xs text-stone-600 leading-relaxed mt-8 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200">Allergy info: our kitchen handles wheat (gluten), egg, milk, sesame and soy. Please tell our team about any allergy before you order.</p>
     </div>
   </section>
 
@@ -821,7 +816,7 @@
 
   <!-- FLOATING BOTTOM PICKUP BAR -->
   <div id="bottomBar" class="hidden fixed bottom-4 inset-x-4 z-40 max-w-3xl mx-auto">
-    <div class="rounded-full bg-[#24150E] text-white px-5 py-3 shadow-2xl border-2 border-[#FACC15] flex items-center justify-between gap-3">
+    <div onclick="openDrawer()" class="rounded-full bg-[#24150E] text-white px-5 py-3 shadow-2xl border-2 border-[#FACC15] flex items-center justify-between gap-3 cursor-pointer hover:bg-[#2F1C13] transition-colors">
       <div class="flex items-center gap-3 min-w-0">
         <span id="barCount" class="w-8 h-8 rounded-full bg-[#D62828] text-white font-extrabold text-sm flex items-center justify-center shrink-0 tabular">0</span>
         <div class="truncate">
@@ -829,7 +824,7 @@
           <span id="barSave" class="text-xs font-bold text-emerald-400 ml-2 tabular"></span>
         </div>
       </div>
-      <button type="button" id="barBtn" data-no-i18n onclick="openDrawer()" class="px-5 py-2.5 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-xs uppercase shrink-0 cursor-pointer border-0 transition-colors">Review &amp; Order</button>
+      <button type="button" id="barBtn" data-no-i18n onclick="event.stopPropagation(); openDrawer()" class="px-5 py-2.5 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-xs uppercase shrink-0 cursor-pointer border-0 transition-colors">Review &amp; Order</button>
     </div>
   </div>
 
@@ -844,19 +839,23 @@
             <h3 id="drawerTitle" data-no-i18n class="font-display text-2xl font-black uppercase leading-none mt-0.5">PICKUP BAG</h3>
           </div>
         </div>
-        <button type="button" id="drawerCloseBtn" onclick="closeDrawer()" aria-label="Close" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer border-0 transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="clearBagBtn" data-no-i18n onclick="confirmClearCart()" class="hidden px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-[11px] font-bold cursor-pointer border-0 transition-colors">Clear</button>
+          <button type="button" id="drawerCloseBtn" onclick="closeDrawer()" aria-label="Close" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer border-0 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- BAG VIEW: what the guest is about to order -->
       <div id="bagView" class="flex-1 min-h-0 flex flex-col">
-        <div class="flex-1 overflow-y-auto p-5 space-y-4 bg-stone-50">
+        <div id="bagScroll" class="flex-1 overflow-y-auto p-5 space-y-4 bg-stone-50">
           <div id="shopNotice" role="status" data-no-i18n class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold leading-snug"></div>
           <div id="unlockBox" class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2"></div>
           <div id="drawerLines" class="space-y-2.5"></div>
+          <button type="button" id="bagAddMoreBtn" data-no-i18n onclick="closeDrawer(); if (activePage !== 'menu') openMenuPage('all');" class="hidden min-h-[42px] w-full rounded-full bg-white hover:bg-stone-100 border border-dashed border-stone-300 text-stone-800 text-xs font-extrabold cursor-pointer transition-colors">+ Add More Items</button>
 
-          <div class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2">
+          <div id="etaCard" class="p-4 rounded-2xl bg-white border border-stone-200 space-y-2">
             <div class="text-xs font-extrabold uppercase text-stone-800">Estimated Arrival Time</div>
             <div id="etaChips" class="grid grid-cols-3 gap-2">
               <button type="button" onclick="pickEta('10 mins', this)" aria-pressed="true" class="eta-btn min-h-[40px] rounded-full text-xs font-extrabold bg-[#24150E] text-white border border-[#24150E] cursor-pointer">10 mins</button>
@@ -886,13 +885,9 @@
           </div>
 
           <div id="howWeb" data-no-i18n class="hidden px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-[11px] text-stone-700 leading-snug"></div>
-          <div id="howLine" data-i18n-html="howline" class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-950 leading-snug">
+          <div id="prelaunchCard" data-no-i18n class="hidden px-4 py-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs leading-relaxed"></div>
+          <div id="howLine" data-i18n-html="howline" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-950 leading-snug">
             <strong>How LINE Pickup works:</strong> Tapping below opens LINE with your order ready &mdash; tap <strong>SEND</strong> inside LINE &amp; wait for our thumbs-up reply!
-          </div>
-          <a id="lineAltLink" data-no-i18n href="#" onclick="return handleLineSendClick(event)" target="_blank" rel="noopener" class="hidden min-h-[42px] w-full rounded-full bg-white border border-[#06C755] hover:bg-emerald-50 text-[#047857] font-extrabold text-xs items-center justify-center no-underline transition-colors">Or send this order via LINE chat</a>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="copyOrderSummary()" class="min-h-[40px] rounded-full bg-stone-100 border border-stone-200 text-stone-800 text-xs font-extrabold cursor-pointer">Copy Order Text</button>
-            <button type="button" onclick="clearCart()" class="min-h-[40px] rounded-full bg-stone-100 border border-stone-200 text-[#D62828] text-xs font-extrabold cursor-pointer">Clear Bag</button>
           </div>
         </div>
 
@@ -906,7 +901,8 @@
           </div>
           <div id="coError" role="alert" data-no-i18n class="hidden px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-800 leading-snug"></div>
           <button type="button" id="placeOrderBtn" onclick="placeOrder()" data-no-i18n class="hidden min-h-[50px] w-full px-4 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-sm uppercase tracking-wide cursor-pointer border-0 transition-colors">Place Pickup Order</button>
-          <a id="lineOrderLink" data-no-i18n href="#" onclick="return handleLineSendClick(event)" target="_blank" rel="noopener" class="min-h-[46px] w-full rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center no-underline transition-colors">Send Pickup Order via LINE Official</a>
+          <button type="button" id="prelaunchBtn" disabled data-no-i18n class="hidden min-h-[48px] w-full px-4 rounded-full bg-stone-200 text-stone-500 font-extrabold text-xs uppercase tracking-wider border-0 cursor-not-allowed">Online PromptPay Ordering Opens Soon</button>
+          <a id="lineOrderLink" data-no-i18n href="#" onclick="return handleLineSendClick(event)" target="_blank" rel="noopener" class="hidden min-h-[46px] w-full rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-xs uppercase tracking-wider items-center justify-center no-underline transition-colors">Send Pickup Order via LINE Official</a>
         </div>
       </div>
 
@@ -918,13 +914,14 @@
   <!-- DISH QUICK-VIEW / 2K LIGHTBOX MODAL -->
   <div id="dishLightbox" role="dialog" aria-modal="true" aria-labelledby="dlbTitle" onclick="if(event.target===this)closeDishModal()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs items-center justify-center p-3 sm:p-6">
     <div data-no-i18n class="relative w-full max-w-xl rounded-3xl bg-white text-stone-900 shadow-2xl overflow-hidden border border-stone-200 max-h-[92vh] flex flex-col">
-      <button type="button" onclick="closeDishModal()" aria-label="Close" class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/65 hover:bg-black/85 text-white text-lg font-black flex items-center justify-center border border-white/25 cursor-pointer">&times;</button>
-      <div id="dishLightboxBody" class="overflow-y-auto"></div>
+      <button type="button" id="dlbCloseBtn" onclick="closeDishModal()" aria-label="Close" class="absolute top-3 right-5 z-20 w-10 h-10 rounded-full bg-black/65 hover:bg-black/85 text-white text-lg font-black flex items-center justify-center border border-white/25 cursor-pointer">&times;</button>
+      <div id="dishLightboxBody" class="overflow-y-auto flex-1 min-h-0"></div>
+      <div id="dishLightboxFooter" class="shrink-0 border-t border-stone-200 bg-white px-5 py-3.5 sm:px-6"></div>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toastEl" role="status" aria-live="polite" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#15803D] text-white text-xs sm:text-sm font-extrabold shadow-xl">
+  <div id="toastEl" role="status" aria-live="polite" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-[#15803D] text-white text-xs sm:text-sm font-extrabold shadow-xl">
     <span id="toastTxt">Copied!</span>
   </div>
 
@@ -1512,7 +1509,7 @@
       "AUTHENTIC DÖNER": "GERÇEK DÖNER",
       "FROM TÜRKİYE": "TÜRKİYE'DEN",
       "Fire-Carved Chicken Döner": "Ateşte Pişen Tavuk Döner",
-      "Toasted Sesame Tombik": "Susamlı Tombik Ekmek",
+      "Stone-Oven Turkish Tombik": "Taş Fırın Tombik Ekmek",
       "House-Made Signature Sauces": "Ev Yapımı İmza Soslar",
       "0% Service Charge • Store Prices Direct": "%0 Servis Ücreti • Dükkân Fiyatına",
       "MIN. 100G GRILLED MEAT": "EN AZ 100 G TAVUK DÖNER",
@@ -1840,7 +1837,6 @@
       "💪 High Protein": "💪 Yüksek Protein",
       "🍟 Value Meals": "🍟 Avantajlı Menüler",
       "Make the fries cheddar fries (45 g cheddar sauce)": "Patatesi cheddar soslu yap (45 g)",
-      "Toss fries with Bangkok Zaab spicy-lime seasoning": "Patatesi acı-limonlu Bangkok Zaab baharatıyla harmanla",
       "@menu-c462bd08": "Klasik Tavuk Döner Dürüm (120 g Tavuk)",
       "@menu-c462bd08#d": "120 g tartılı, ateşte pişip kesilen tavuk döner; ücretsiz ev yapımı sarımsak ve Kremalı Acı sos, çıtır patates, turşu ve kırmızı soğan; sıcak pres lavaşta.",
       "@menu-durum-kasarli": "Kaşarlı Tavuk Döner Dürüm (120 g Tavuk)",
@@ -1883,8 +1879,6 @@
       "@menu-kids-pilav-doner#d": "130 g tane tane tereyağlı Türk pilavı üstünde 65 g tartılı, ateşte pişip kesilen tavuk döner, turşu ve 1 ücretsiz dip sos. İçecek dahil değil.",
       "@menu-patates-yan": "Altın Çıtır Patates (120 g)",
       "@menu-patates-yan#d": "Sipariş üzerine taze kızartılan çıtır kaplamalı patates (pişmeden önce 120 g) + 1 ücretsiz dip sos (45 g).",
-      "@menu-patates-zaab": "Bangkok Zaab Baharatlı Patates (120 g)",
-      "@menu-patates-zaab#d": "Sıcakken acı-limonlu Helal Bangkok Zaab baharatıyla çalkalanmış çıtır patates (pişmeden önce 120 g) + 1 ücretsiz dip sos (45 g).",
       "@menu-patates-cheddar": "Cheddar Soslu Patates (120 g Patates + 45 g Peynir)",
       "@menu-patates-cheddar#d": "Çıtır patates (pişmeden önce 120 g) ve 45 g yoğun, kadifemsi cheddar peynir sosu.",
       "@menu-pilav-yan": "Tereyağlı Türk Pilavı (200 g)",
@@ -1925,6 +1919,8 @@
       "BTS Asok (Exit 3) & MRT Sukhumvit (Exit 1) — 3 mins walk": "BTS Asok (3. Çıkış) ve MRT Sukhumvit (1. Çıkış) — yürüyerek 3 dk",
       "@menu-combo-boss": "İstanbul Boss Menü (120 g Dürüm + Patates + 6'lı Nugget)",
       "@menu-combo-boss#d": "Tek kişilik dev ziyafet: Tavuk Döner Dürüm (120 g tartılı tavuk) + çıtır patates + 6 adet çıtır tavuk nugget + 1 ücretsiz dip sos (45 g) + köpüklü ayran ya da soğuk içecek.",
+      "@menu-combo-uclu-durum": "Üçlü Parti & Ofis Ziyafeti (3 Dürüm + 3 Patates + Hediye 6'lı Nugget + 3 İçecek)",
+      "@menu-combo-uclu-durum#d": "Üç kişilik: 3× Tavuk Döner Dürüm (3×120 g tartılı tavuk) + 3× çıtır patates + hediye 6 adet çıtır tavuk nugget + 3 ücretsiz dip sos (45'er g) + 3 köpüklü ayran ya da soğuk içecek.",
       "@menu-combo-ikili-tombik-kova": "İkili Çıtır Ziyafet Seti (2 Tombik + Cheddar Patates + 6'lı Nugget)",
       "@menu-combo-ikili-tombik-kova#d": "İki kişilik: 2× Susamlı Tombik Tavuk Döner (2×100 g tartılı tavuk) + 1 kutu gerçek cheddar soslu patates + 6 adet çıtır tavuk nugget + 2 ücretsiz dip sos (45'er g). İçecek dahil değil.",
       "@menu-combo-tombik-allstar": "Tombik All-Star Box (Tombik + Patates + 6'lı Nugget + İçecek)",
@@ -1941,7 +1937,39 @@
       "Drink 3": "İçecek 3",
       "Dip 3": "Dip sos 3",
       "Cheddar Cheese Fries": "Cheddar Soslu Patates",
-      "Cheddar Fries + Golden Fries": "Cheddar Soslu Patates + Altın Çıtır Patates"
+      "Cheddar Fries + Golden Fries": "Cheddar Soslu Patates + Altın Çıtır Patates",
+      "Toasted Sesame Tombik": "Susamlı Tombik Ekmek",
+      "Toss fries with Bangkok Zaab spicy-lime seasoning": "Patatesi acı-limonlu Bangkok Zaab baharatıyla harmanla",
+      "@menu-patates-zaab": "Bangkok Zaab Baharatlı Patates (120 g)",
+      "@menu-patates-zaab#d": "Sıcakken acı-limonlu Helal Bangkok Zaab baharatıyla çalkalanmış çıtır patates (pişmeden önce 120 g) + 1 ücretsiz dip sos (45 g).",
+      "Details & Options": "Detay ve Seçenekler",
+      "Details": "Detaylar",
+      "Added to bag": "Sepete eklendi",
+      "Removed from bag": "Sepetten çıkarıldı",
+      "Bag updated": "Sepet güncellendi",
+      "Close": "Kapat",
+      "Remove from Bag": "Sepetten Çıkar",
+      "Tap again to clear": "Emin misiniz? Tekrar dokunun",
+      "Bag cleared": "Sepet boşaltıldı",
+      "Browse Menu": "Menüye Göz At",
+      "+ Add More Items": "+ Başka Ürün Ekle",
+      "Clear": "Temizle",
+      "Clear all?": "Emin misin?",
+      "Inner Sauce": "İç Sos",
+      "Sauce inside": "İçine ekstra sos",
+      "Side fries": "Yan patates",
+      "Add on the side": "Yanına ekle",
+      "Optional": "İsteğe bağlı",
+      "Add 1st cold drink": "1. soğuk içecek ekle",
+      "Add 2nd cold drink": "2. soğuk içecek ekle",
+      "Choose one": "Birini seçin",
+      "cheese, extra meat, remove items…": "kaşar, ekstra et, malzeme çıkar…",
+      "fries, cold drink, extra dip…": "patates, soğuk içecek, ekstra dip…",
+      "Scan with any Thai banking app (0% fee). Your order goes straight to the kitchen as soon as payment arrives.": "Herhangi bir Tayland banka uygulamasıyla okutun (%0 komisyon). Ödeme düştüğü an mutfağa gider.",
+      "+ Add": "+ Ekle",
+      "<strong>Express Pickup (PromptPay QR &amp; Card / Apple Pay) opens with our Bangkok store.<\/strong> You can browse the menu, customize items and see live store prices here now.": "<strong>Online Gel-Al (PromptPay QR ve Kart / Apple Pay) Bangkok dükkânımız açılınca aktif olacak.<\/strong> Şimdilik menüyü inceleyip dükkân fiyatlarını görebilirsiniz.",
+      "PromptPay QR & Card Opens Soon": "Online QR ve Kart Siparişi Yakında",
+      "<strong>How it works:<\/strong> tap below &rarr; scan the PromptPay QR &rarr; kitchen starts cooking immediately &rarr; collect hot with your order number.": "<strong>Nasıl çalışır:<\/strong> aşağıya dokunun &rarr; PromptPay QR okutun &rarr; mutfak anında hazırlamaya başlar &rarr; sıra numaranızla sıcak teslim alın."
     });
     const TR_HTML = {
       "story1": "Osmanlı aşçıları yüzyıllarca, üst üste dizilmiş eti yatay şişte pişirdi. <strong>1800'lerin ortasında<\/strong>, bugünkü <strong>Türkiye<\/strong> topraklarında şiş dik konuma getirildi ve <strong>Döner Kebap<\/strong> doğdu — adını, ateşin karşısında <em>dönerek<\/em> pişmesinden alır. Dikey pişirmede etin kendi suyu, kesilen her dilimin üzerinden aşağı süzülür. <em>Şavurma<\/em> ve <em>gyros<\/em> onun soyundan gelir; şavurmanın adı bile Türkçe <em>çevirme<\/em> sözünden türemiştir. 1970'lerde <strong>Almanya<\/strong>'da başka bir usul yayıldı: ekmek salata ve sosla doldurulur, et arada kaybolur. Bizim yolumuz o değil.",
@@ -2024,6 +2052,8 @@
       document.getElementById('langBtnTh').setAttribute('aria-pressed', String(LANG === 'th'));
       document.getElementById('langBtnTr').setAttribute('aria-pressed', String(LANG === 'tr'));
       _paySig = '';
+      const toastEl = document.getElementById('toastEl');
+      if (toastEl) toastEl.classList.add('hidden');
       renderAll();
       renderOrderView();
     }
@@ -2032,7 +2062,7 @@
     document.getElementById('drawerLogo').src = smallOf(ASSETS.logo_icon);
     document.getElementById('copyIcon').src = smallOf(ASSETS.logo_icon);
     document.getElementById('heroWideBannerLogo').src = smallOf(ASSETS.logo_banner);
-    document.getElementById('heroCenterLogo').src = smallOf(ASSETS.logo_wide);
+    const _hcl = document.getElementById('heroCenterLogo'); if (_hcl) _hcl.src = smallOf(ASSETS.logo_wide);
     document.getElementById('footerLogo').src = smallOf(ASSETS.logo_wide);
     document.getElementById('heroStoreImg').src = smallOf(ASSETS.storefront);
     document.getElementById('spitHeritageImg').src = smallOf(ASSETS.spit_heritage);
@@ -2053,12 +2083,17 @@
     let menuSearchQuery = '';
     let activeQuickTag = '';
     let lightboxItemId = '';
+    let modalDraft = null;
+    let _modalOpener = null;
     let CUSTOM_MEDIA = { slides: [], menu_overrides: {} };
+    const CART_KEY = 'ie_cart_v1';
     const cart = {};
     const choices = {};
     let eta = '10 mins';
     let freeDip = GIFT_DIPS[0].id;
     const openOpts = new Set();
+    let _clearConfirmTimer = null;
+    let _clearConfirmArmed = false;
 
     function escapeHtml(s) {
       return String(s || '')
@@ -2406,17 +2441,17 @@
       const mBtn = document.getElementById('navBtnMenu');
       const mhBtn = document.getElementById('mobBtnHome');
       const mmBtn = document.getElementById('mobBtnMenu');
-      const mobBase = 'min-h-[34px] whitespace-nowrap cursor-pointer border-0 text-[11px] font-extrabold uppercase rounded-full ';
+      const mobBase = 'min-h-[32px] whitespace-nowrap cursor-pointer border-0 text-[10.5px] font-extrabold uppercase rounded-full ';
       if (activePage === 'menu') {
         hBtn.className = 'hover:text-[#D62828] transition-colors pb-1 bg-transparent border-0 cursor-pointer uppercase font-extrabold text-stone-800';
         mBtn.className = 'text-[#D62828] border-b-2 border-[#D62828] pb-1 bg-transparent border-t-0 border-x-0 cursor-pointer uppercase font-extrabold';
-        mhBtn.className = mobBase + 'px-3 py-1 bg-stone-200 text-stone-800';
-        mmBtn.className = mobBase + 'px-3.5 py-1 bg-[#D62828] text-white';
+        mhBtn.className = mobBase + 'px-2.5 py-1 bg-stone-200 text-stone-800';
+        mmBtn.className = mobBase + 'px-2.5 py-1 bg-[#D62828] text-white';
       } else {
         mBtn.className = 'hover:text-[#D62828] transition-colors pb-1 bg-transparent border-0 cursor-pointer uppercase font-extrabold text-stone-800';
         hBtn.className = 'text-[#D62828] border-b-2 border-[#D62828] pb-1 bg-transparent border-t-0 border-x-0 cursor-pointer uppercase font-extrabold';
-        mhBtn.className = mobBase + 'px-3 py-1 bg-[#24150E] text-white';
-        mmBtn.className = mobBase + 'px-3.5 py-1 bg-stone-200 text-[#D62828]';
+        mhBtn.className = mobBase + 'px-2.5 py-1 bg-[#24150E] text-white';
+        mmBtn.className = mobBase + 'px-2.5 py-1 bg-stone-200 text-[#D62828]';
       }
     }
 
@@ -2424,7 +2459,9 @@
       activePage = 'home';
       document.getElementById('menuView').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('top')?.classList.remove('hidden');
       syncNavActive();
+      syncHeaderHeight();
       if (!secId || secId === 'top') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -2433,12 +2470,26 @@
       }
     }
 
+    function syncHeaderHeight() {
+      const hdr = document.querySelector('header');
+      if (hdr) document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+    }
+
     function openMenuPage(catId) {
       activePage = 'menu';
       filterCat = catId || 'all';
+      menuSearchQuery = '';
+      activeQuickTag = '';
+      const inp = document.getElementById('menuSearchInput');
+      if (inp) inp.value = '';
+      const clr = document.getElementById('menuSearchClear');
+      if (clr) clr.classList.add('hidden');
       document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('top')?.classList.add('hidden');
       document.getElementById('menuView').classList.remove('hidden');
       syncNavActive();
+      syncHeaderHeight();
+      renderQuickTags();
       renderCatBar();
       renderMenu();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2899,59 +2950,96 @@
       const imgSrc = smallOf(imgOf(m));
       const soldOut = Boolean(m.sold_out);
       const title = nameOf(m);
-      return `<article class="menu-card rounded-2xl bg-white border border-stone-200/90 overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow ${soldOut ? 'opacity-75' : ''}">
-        <div>
-          <div onclick="openDishModal('${id}')" class="group relative aspect-[4/3] bg-white overflow-hidden cursor-zoom-in">
+      const sv = Number(m.save) || 0;
+      const hasOpts = groupsFor(m).length > 0;
+      return `<article class="menu-card rounded-2xl bg-white border border-stone-200/90 overflow-hidden flex flex-row sm:flex-col justify-between p-2.5 sm:p-0 gap-3 sm:gap-0 hover:shadow-md transition-shadow ${soldOut ? 'opacity-75' : ''}">
+        <div class="shrink-0 sm:shrink sm:w-full">
+          <div role="button" tabindex="0" onclick="openDishModal('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDishModal('${id}')}" class="group relative w-[104px] h-[104px] sm:w-full sm:h-auto sm:aspect-[4/3] rounded-xl sm:rounded-none bg-stone-50 overflow-hidden cursor-pointer">
             <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" width="800" height="600" loading="lazy" decoding="async" onerror="imgFallback(this)" class="w-full h-full object-cover block group-hover:scale-[1.03] transition-transform duration-300" />
             ${soldOut
-              ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-stone-900/90 text-white text-[11px] font-extrabold uppercase">${T('Sold Out', 'หมด')}</span>`
-              : (m.save > 0 ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#15803D] text-white text-[11px] font-extrabold tabular">${T('Save', 'ประหยัด')} ${Number(m.save) || 0} ฿</span>` : '')
+              ? `<span class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-stone-900/90 text-white text-[9.5px] sm:text-[11px] font-extrabold uppercase">${T('Sold Out', 'หมด')}</span>`
+              : (sv > 0 ? `<span class="absolute top-1.5 left-1.5 sm:left-auto sm:top-2.5 sm:right-2.5 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#15803D] text-white text-[9.5px] sm:text-[11px] font-extrabold tabular">-${sv} ฿</span>` : '')
             }
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/55 text-white/95 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">${T('2K Zoom', 'ซูม 2K')}</span>
-          </div>
-          <div class="p-4 pb-3">
-            <h3 onclick="openDishModal('${id}')" class="menu-name text-sm sm:text-base font-extrabold text-stone-900 leading-snug cursor-pointer hover:text-[#D62828] transition-colors">${escapeHtml(title)}</h3>
-            <p class="text-xs text-stone-600 mt-1 leading-relaxed">${escapeHtml(descOf(m))}</p>
-            ${allergenLine(m)}
+            <span class="hidden sm:inline-block absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-black/60 text-white/95 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">${hasOpts ? T('Details & Options', 'รายละเอียด & ตัวเลือก') : T('Details', 'รายละเอียด')}</span>
           </div>
         </div>
-        <div class="px-4 pb-4 pt-3 border-t border-stone-200/80 flex items-center justify-between gap-2">
-          <div class="tabular flex items-baseline gap-2">
-            <span class="price-store font-display text-2xl sm:text-3xl font-black text-[#D62828] leading-none">${Number(m.s) || 0} ฿</span>
-            ${m.a > m.s ? `<span class="text-xs text-stone-500 line-through">${T('App', 'ในแอป')} ${Number(m.a) || 0} ฿</span>` : ''}
+        <div class="flex-1 min-w-0 flex flex-col justify-between sm:h-full">
+          <div class="sm:p-4 sm:pb-3">
+            <h3 onclick="openDishModal('${id}')" class="menu-name text-[13.5px] sm:text-base font-extrabold text-stone-900 leading-snug cursor-pointer hover:text-[#D62828] transition-colors">${escapeHtml(title)}</h3>
+            <p class="text-[11.5px] sm:text-xs text-stone-600 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">${escapeHtml(descOf(m))}</p>
+            <div class="hidden sm:block">${allergenLine(m)}</div>
           </div>
-          ${soldOut ? `
-            <span class="min-h-[40px] px-4 py-1.5 rounded-full bg-stone-200 text-stone-500 font-extrabold text-xs inline-flex items-center select-none">
-              ${T('Sold Out', 'หมด')}
-            </span>
-          ` : (q > 0 ? `
-            <div class="flex items-center gap-1.5 bg-[#24150E] text-white p-1 rounded-full">
-              <button type="button" onclick="chgQty('${id}', -1)" aria-label="${T('Remove one', 'ลดจำนวน')}" class="w-9 h-9 rounded-full bg-white/15 text-white text-base font-black cursor-pointer border-0">−</button>
-              <span class="w-6 text-center font-extrabold text-sm tabular" aria-live="polite">${q}</span>
-              <button type="button" onclick="chgQty('${id}', 1)" aria-label="${T('Add one more', 'เพิ่มจำนวน')}" class="w-9 h-9 rounded-full bg-[#D62828] text-white text-base font-black cursor-pointer border-0">+</button>
+          <div class="pt-2 sm:px-4 sm:pb-4 sm:pt-3 sm:border-t sm:border-stone-200/80 space-y-1.5 sm:space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="tabular flex items-baseline gap-1.5 sm:gap-2">
+                <span class="price-store font-display text-xl sm:text-3xl font-black text-[#D62828] leading-none">${Number(m.s) || 0} ฿</span>
+                ${m.a > m.s ? `<span class="text-[10.5px] sm:text-xs text-stone-500 line-through">${Number(m.a) || 0} ฿</span>` : ''}
+              </div>
+              ${soldOut ? `
+                <span class="min-h-[34px] sm:min-h-[40px] px-3 sm:px-4 py-1 rounded-full bg-stone-200 text-stone-500 font-extrabold text-[11px] sm:text-xs inline-flex items-center select-none">
+                  ${T('Sold Out', 'หมด')}
+                </span>
+              ` : (q > 0 ? `
+                <div class="flex items-center gap-1 bg-[#24150E] text-white p-0.5 sm:p-1 rounded-full">
+                  <button type="button" onclick="chgQty('${id}', -1)" aria-label="${T('Remove one', 'ลดจำนวน')}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 text-white text-base font-black cursor-pointer border-0">−</button>
+                  <span class="w-5 sm:w-6 text-center font-extrabold text-xs sm:text-sm tabular" aria-live="polite">${q}</span>
+                  <button type="button" onclick="chgQty('${id}', 1)" aria-label="${T('Add one more', 'เพิ่มจำนวน')}" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#D62828] text-white text-base font-black cursor-pointer border-0">+</button>
+                </div>
+              ` : `
+                <button type="button" onclick="chgQty('${id}', 1)" class="add-btn min-h-[36px] sm:min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-[11.5px] sm:text-xs cursor-pointer border-0 transition-colors">
+                  <span class="sm:hidden">${T('+ Add', '+ เพิ่ม', '+ Ekle')}</span><span class="hidden sm:inline">${T('+ Add Pickup', '+ เพิ่มลงรายการ')}</span>
+                </button>
+              `)}
             </div>
-          ` : `
-            <button type="button" onclick="chgQty('${id}', 1)" class="add-btn min-h-[40px] px-4 py-1.5 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-xs cursor-pointer border-0 transition-colors">
-              ${T('+ Add Pickup', '+ เพิ่มลงรายการ')}
-            </button>
-          `)}
+            ${!soldOut && q > 0 && hasOpts ? `
+              <button type="button" onclick="openDishModal('${id}')" class="w-full min-h-[32px] sm:min-h-[34px] px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 border border-stone-200 text-stone-800 text-[11px] font-extrabold cursor-pointer transition-colors">
+                ${T('Customize', 'ปรับแต่ง')}
+              </button>
+            ` : ''}
+          </div>
         </div>
       </article>`;
+    }
+
+    function cloneUnits(units) {
+      return (units || []).map(u => ({ opts: Array.isArray(u && u.opts) ? [...u.opts] : [] }));
+    }
+
+    function initModalDraft(m) {
+      const existingQty = cart[m.id] || 0;
+      const startQty = existingQty > 0 ? existingQty : 1;
+      const baseUnits = existingQty > 0 ? cloneUnits(choices[m.id]) : [];
+      const units = normalizeUnits(m, baseUnits, startQty);
+      const origUnits = existingQty > 0 ? cloneUnits(units) : [];
+      return {
+        id: m.id,
+        existed: existingQty > 0,
+        qty: startQty,
+        units,
+        origSig: JSON.stringify([existingQty, origUnits])
+      };
     }
 
     function openDishModal(id) {
       const m = MENU.find(x => x.id === id);
       if (!m) return;
+      _modalOpener = document.activeElement;
       lightboxItemId = m.id;
+      modalDraft = initModalDraft(m);
       renderDishModalBody();
+      const body = document.getElementById('dishLightboxBody');
+      if (body) body.scrollTop = 0;
       const el = document.getElementById('dishLightbox');
       el.classList.remove('hidden');
       el.classList.add('flex');
       document.body.style.overflow = 'hidden';
+      const closeBtn = document.getElementById('dlbCloseBtn');
+      if (closeBtn) closeBtn.focus();
     }
 
     function closeDishModal() {
       lightboxItemId = '';
+      modalDraft = null;
       const el = document.getElementById('dishLightbox');
       if (!el) return;
       el.classList.add('hidden');
@@ -2959,44 +3047,136 @@
       if (document.getElementById('drawerBackdrop').classList.contains('hidden')) {
         document.body.style.overflow = '';
       }
+      if (_modalOpener && typeof _modalOpener.focus === 'function') _modalOpener.focus();
+      _modalOpener = null;
+    }
+
+    function chgModalQty(d) {
+      const m = MENU.find(x => x.id === lightboxItemId);
+      if (!m || !modalDraft || m.sold_out) return;
+      const minQty = modalDraft.existed ? 0 : 1;
+      const next = Math.max(minQty, modalDraft.qty + d);
+      if (next === modalDraft.qty) return;
+      modalDraft.qty = next;
+      modalDraft.units = normalizeUnits(m, modalDraft.units, next);
+      renderDishModalBody();
+    }
+
+    function toggleModalOpt(unitIdx, gi, key) {
+      const m = MENU.find(x => x.id === lightboxItemId);
+      if (!m || !modalDraft) return;
+      const u = modalDraft.units[unitIdx];
+      const g = groupsFor(m)[gi];
+      if (!u || !g || !Array.isArray(u.opts)) return;
+      applyToggleOpt(g, u, key);
+      renderDishModalBody();
+    }
+
+    function setModalChoice(unitIdx, gi, value) {
+      const m = MENU.find(x => x.id === lightboxItemId);
+      if (!m || !modalDraft) return;
+      const u = modalDraft.units[unitIdx];
+      const g = groupsFor(m)[gi];
+      if (!u || !g || !Array.isArray(u.opts)) return;
+      applySetChoice(g, u, value);
+      renderDishModalBody();
+    }
+
+    function commitDishModal() {
+      const m = MENU.find(x => x.id === lightboxItemId);
+      if (!m || !modalDraft) return closeDishModal();
+      if (m.sold_out) return closeDishModal();
+      const draftUnits = modalDraft.qty > 0 ? normalizeUnits(m, modalDraft.units, modalDraft.qty) : [];
+      const changed = JSON.stringify([modalDraft.qty, draftUnits]) !== modalDraft.origSig;
+      const existed = modalDraft.existed;
+      const nextQty = modalDraft.qty;
+      if (nextQty <= 0) {
+        delete cart[m.id];
+        delete choices[m.id];
+      } else {
+        cart[m.id] = nextQty;
+        if (draftUnits.length) choices[m.id] = cloneUnits(draftUnits);
+        else delete choices[m.id];
+      }
+      coError = '';
+      closeDishModal();
+      renderMenu();
+      syncCartUI();
+      if (!existed && nextQty > 0) toast(T('Added to bag', 'เพิ่มลงรายการแล้ว'));
+      else if (existed && nextQty <= 0) toast(T('Removed from bag', 'นำออกจากรายการแล้ว'));
+      else if (changed) toast(T('Bag updated', 'อัปเดตรายการแล้ว'));
     }
 
     function renderDishModalBody() {
       const m = MENU.find(x => x.id === lightboxItemId);
       const body = document.getElementById('dishLightboxBody');
-      if (!m || !body) return;
-      const q = cart[m.id] || 0;
-      const id = jsId(m.id);
+      const foot = document.getElementById('dishLightboxFooter');
+      if (!m || !body || !foot) return;
+      if (!modalDraft || modalDraft.id !== m.id) modalDraft = initModalDraft(m);
+      else if (modalDraft.qty > 0) modalDraft.units = normalizeUnits(m, modalDraft.units, modalDraft.qty);
+      const sc = body.scrollTop;
       const soldOut = Boolean(m.sold_out);
       const title = nameOf(m);
+      const sv = Number(m.save) || 0;
+      const optsMarkup = (!soldOut && modalDraft.qty > 0) ? choiceHtml(m, modalDraft.qty, modalDraft.units, true) : '';
       body.innerHTML = `
-        <div class="relative aspect-[4/3] bg-white overflow-hidden">
-          <img src="${escapeHtml(imgOf(m))}" alt="${escapeHtml(title)}" onerror="imgFallback(this)" class="w-full h-full object-cover block" />
-          ${!soldOut && m.save > 0 ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#15803D] text-white text-xs font-extrabold tabular shadow-md">${T('Save', 'ประหยัด')} ${Number(m.save) || 0} ฿ ${T('vs. Apps', 'เทียบกับแอป')}</span>` : ''}
+        <div class="relative aspect-[16/10] max-h-[30vh] sm:max-h-[33vh] w-full bg-white overflow-hidden">
+          <img src="${escapeHtml(imgOf(m))}" alt="${escapeHtml(title)}" onerror="imgFallback(this)" class="w-full h-full object-contain bg-white block" />
+          ${!soldOut && sv > 0 ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#15803D] text-white text-xs font-extrabold tabular shadow-md">${T(`Save ${sv} ฿ vs. Apps`, `ประหยัด ${sv} ฿ เทียบกับแอป`, `Uygulamalara göre ${sv} ฿ tasarruf`)}</span>` : ''}
         </div>
-        <div class="p-5 sm:p-6 space-y-4">
+        <div class="px-5 pt-4 pb-5 sm:px-6 sm:pt-4 sm:pb-5 space-y-2.5">
           <div>
             <h3 id="dlbTitle" class="font-display text-2xl sm:text-3xl font-black uppercase text-stone-900 leading-tight">${escapeHtml(title)}</h3>
-            <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">${escapeHtml(descOf(m))}</p>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">${escapeHtml(descOf(m))}</p>
             ${allergenLine(m)}
           </div>
-          <div class="pt-3 border-t border-stone-200 flex items-center justify-between gap-3">
-            <div class="tabular flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-              <span class="font-display text-3xl sm:text-4xl font-black text-[#D62828] leading-none whitespace-nowrap">${Number(m.s) || 0} ฿</span>
-              ${m.a > m.s ? `<span class="text-xs text-stone-500 line-through whitespace-nowrap">${T('App', 'ในแอป')} ${Number(m.a) || 0} ฿</span>` : ''}
-            </div>
-            ${soldOut ? `
-              <span class="min-h-[44px] px-5 py-2 rounded-full bg-stone-200 text-stone-500 font-extrabold text-xs inline-flex items-center">${T('Sold Out', 'หมด')}</span>
-            ` : (q > 0 ? `
-              <div class="flex items-center gap-2 bg-[#24150E] text-white p-1.5 rounded-full">
-                <button type="button" onclick="chgQty('${id}', -1)" class="w-9 h-9 rounded-full bg-white/15 text-white text-base font-black cursor-pointer border-0">−</button>
-                <span class="w-7 text-center font-extrabold text-sm tabular">${q}</span>
-                <button type="button" onclick="chgQty('${id}', 1)" class="w-9 h-9 rounded-full bg-[#D62828] text-white text-base font-black cursor-pointer border-0">+</button>
-              </div>
-            ` : `
-              <button type="button" onclick="chgQty('${id}', 1)" class="min-h-[44px] px-6 py-2 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer border-0">${T('+ Add Pickup', '+ เพิ่มลงรายการ')}</button>
-            `)}
+          <div class="tabular flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1">
+            <span class="font-display text-2xl sm:text-3xl font-black text-[#D62828] leading-none whitespace-nowrap">${Number(m.s) || 0} ฿</span>
+            ${m.a > m.s ? `<span class="text-xs text-stone-500 line-through whitespace-nowrap">${T('App', 'ในแอป')} ${Number(m.a) || 0} ฿</span>` : ''}
           </div>
+          ${optsMarkup}
+        </div>`;
+      body.scrollTop = sc;
+
+      if (soldOut) {
+        foot.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <span class="min-h-[44px] px-5 py-2 rounded-full bg-stone-200 text-stone-500 font-extrabold text-xs inline-flex items-center">${T('Sold Out', 'หมด')}</span>
+            <button type="button" onclick="closeDishModal()" class="min-h-[44px] px-6 py-2 rounded-full bg-[#24150E] hover:bg-stone-800 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer border-0 transition-colors">${T('Close', 'ปิด')}</button>
+          </div>`;
+        return;
+      }
+
+      const draftUnits = modalDraft.qty > 0 ? modalDraft.units : [];
+      const draftExtra = draftUnits.slice(0, modalDraft.qty).reduce((s, u) => s + unitExtra(m, u), 0);
+      const draftTotal = (Number(m.s) || 0) * modalDraft.qty + draftExtra;
+      const changed = JSON.stringify([modalDraft.qty, draftUnits]) !== modalDraft.origSig;
+      const minQty = modalDraft.existed ? 0 : 1;
+      const minusOff = modalDraft.qty <= minQty;
+      let ctaText, ctaCls;
+      if (!modalDraft.existed) {
+        ctaText = T(`Add to Bag · ${draftTotal} ฿`, `เพิ่มลงรายการ · ${draftTotal} ฿`, `Sepete Ekle · ${draftTotal} ฿`);
+        ctaCls = 'bg-[#D62828] hover:bg-[#B91C1C] text-white';
+      } else if (modalDraft.qty <= 0) {
+        ctaText = T('Remove from Bag', 'นำออกจากรายการ');
+        ctaCls = 'bg-stone-900 hover:bg-[#B91C1C] text-white';
+      } else if (changed) {
+        ctaText = T(`Update Bag · ${draftTotal} ฿`, `อัปเดตรายการ · ${draftTotal} ฿`, `Sepeti Güncelle · ${draftTotal} ฿`);
+        ctaCls = 'bg-[#D62828] hover:bg-[#B91C1C] text-white';
+      } else {
+        ctaText = T(`Done · ${draftTotal} ฿`, `ตกลง · ${draftTotal} ฿`, `Tamam · ${draftTotal} ฿`);
+        ctaCls = 'bg-[#24150E] hover:bg-stone-800 text-white';
+      }
+      foot.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5 bg-[#24150E] text-white p-1 rounded-full shrink-0">
+            <button type="button" onclick="chgModalQty(-1)" ${minusOff ? 'disabled' : ''} aria-label="${T('Remove one', 'ลดจำนวน')}" class="w-9 h-9 rounded-full bg-white/15 text-white text-base font-black border-0 ${minusOff ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer hover:bg-white/25'}">−</button>
+            <span class="w-7 text-center font-extrabold text-sm tabular" aria-live="polite">${modalDraft.qty}</span>
+            <button type="button" onclick="chgModalQty(1)" aria-label="${T('Add one more', 'เพิ่มจำนวน')}" class="w-9 h-9 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white text-base font-black cursor-pointer border-0">+</button>
+          </div>
+          <button type="button" id="dlbCommitBtn" onclick="commitDishModal()" class="flex-1 min-h-[46px] px-4 py-2.5 rounded-full ${ctaCls} font-extrabold text-xs sm:text-sm uppercase tracking-wide cursor-pointer border-0 transition-colors tabular">
+            ${ctaText}
+          </button>
         </div>`;
     }
 
@@ -3034,7 +3214,7 @@
             </div>
             ${sub ? `<p class="text-xs sm:text-sm mt-1.5 leading-relaxed ${subCls}">${escapeHtml(sub)}</p>` : ''}
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(cardHtml).join('')}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">${list.map(cardHtml).join('')}</div>
         </section>`;
       }).join('');
       document.getElementById('menuSections').innerHTML = html || `
@@ -3096,16 +3276,15 @@
     function lineExtra(m, q) {
       return (choices[m.id] || []).slice(0, q).reduce((s, u) => s + unitExtra(m, u), 0);
     }
-    function syncChoices(m, q) {
+    function normalizeUnits(m, rawUnits, q) {
       const gs = groupsFor(m);
-      if (!gs.length || q <= 0) { delete choices[m.id]; return; }
+      if (!gs.length || q <= 0) return [];
       const valid = new Set();
       gs.forEach(g => itemsOf(g).forEach(it => valid.add(it[0])));
-      const units = (choices[m.id] || []).slice(0, q);
-      while (units.length < q) units.push({});
+      const units = (rawUnits || []).slice(0, q).map(u => ({ opts: Array.isArray(u && u.opts) ? u.opts.filter(k => valid.has(k)) : null }));
+      while (units.length < q) units.push({ opts: null });
       units.forEach(u => {
         if (!Array.isArray(u.opts)) u.opts = defaultOpts(m, gs);
-        else u.opts = u.opts.filter(k => valid.has(k));
         gs.forEach(g => {
           const keys = itemsOf(g).map(it => it[0]);
           const sel = u.opts.filter(k => keys.includes(k));
@@ -3122,13 +3301,14 @@
           }
         });
       });
-      choices[m.id] = units;
+      return units;
     }
-    function toggleOpt(id, unitIdx, gi, key) {
-      const m = MENU.find(x => x.id === id);
-      const u = (choices[id] || [])[unitIdx];
-      const g = m && groupsFor(m)[gi];
-      if (!u || !g || !Array.isArray(u.opts)) return;
+    function syncChoices(m, q) {
+      const units = normalizeUnits(m, choices[m.id], q);
+      if (!units.length) delete choices[m.id];
+      else choices[m.id] = units;
+    }
+    function applyToggleOpt(g, u, key) {
       const keys = itemsOf(g).map(it => it[0]);
       if (!keys.includes(key)) return;
       const noneIt = g.kind === 'sauce' ? itemsOf(g).find(isNone) : null;
@@ -3143,6 +3323,19 @@
       }
       /* Every sauce switched off means "no sauce": say so instead of leaving the row empty. */
       if (g.kind === 'sauce' && none && !keys.some(k => u.opts.includes(k))) u.opts.push(none);
+    }
+    function applySetChoice(g, u, value) {
+      const keys = itemsOf(g).map(it => it[0]);
+      if (!keys.includes(value)) return;
+      u.opts = u.opts.filter(k => !keys.includes(k));
+      u.opts.push(value);
+    }
+    function toggleOpt(id, unitIdx, gi, key) {
+      const m = MENU.find(x => x.id === id);
+      const u = (choices[id] || [])[unitIdx];
+      const g = m && groupsFor(m)[gi];
+      if (!u || !g || !Array.isArray(u.opts)) return;
+      applyToggleOpt(g, u, key);
       syncCartUI();
     }
     function setOptOpen(tag, open) { if (open) openOpts.add(tag); else openOpts.delete(tag); }
@@ -3151,10 +3344,7 @@
       const u = (choices[id] || [])[unitIdx];
       const g = m && groupsFor(m)[gi];
       if (!u || !g || !Array.isArray(u.opts)) return;
-      const keys = itemsOf(g).map(it => it[0]);
-      if (!keys.includes(value)) return;
-      u.opts = u.opts.filter(k => !keys.includes(k));
-      u.opts.push(value);
+      applySetChoice(g, u, value);
       syncCartUI();
     }
     const REQ_LABEL = {
@@ -3164,14 +3354,15 @@
       drink: ['Drink', 'เครื่องดื่ม'], drink2: ['Drink 2', 'เครื่องดื่มที่ 2'], drink3: ['Drink 3', 'เครื่องดื่มที่ 3'],
       dip: ['Dip', 'ดิปซอส'], dip2: ['Dip 2', 'ดิปซอสถ้วยที่ 2'], dip3: ['Dip 3', 'ดิปซอสถ้วยที่ 3'], var: ['Type', 'ชนิด']
     };
-    function selectHtml(m, ui, gi, g, u) {
+    function selectHtml(m, ui, gi, g, u, inModal) {
       const items = itemsOf(g).filter(it => !isNone(it));
       const cur = (items.find(it => u.opts.includes(it[0])) || [])[0];
       const lbl = REQ_LABEL[g.kind] || REQ_LABEL.var;
       const inc = g.kind === 'var' ? '' : ' · ' + T('included', 'รวมในราคา');
+      const onChg = inModal ? `setModalChoice(${ui}, ${gi}, this.value)` : `setChoice('${jsId(m.id)}', ${ui}, ${gi}, this.value)`;
       return `<label class="block min-w-0">
         <span class="block text-[10px] font-extrabold uppercase tracking-wide text-stone-500 mb-0.5">${T(lbl[0], lbl[1])}${inc}</span>
-        <select onchange="setChoice('${jsId(m.id)}', ${ui}, ${gi}, this.value)" class="choice-select w-full">
+        <select onchange="${onChg}" class="choice-select w-full">
           ${items.map(it => `<option value="${escapeHtml(it[0])}"${it[0] === cur ? ' selected' : ''}>${escapeHtml(optLabel(it))}${it[1] ? ` (+${it[1]} ฿)` : ''}</option>`).join('')}
         </select>
       </label>`;
@@ -3191,14 +3382,19 @@
         <div class="choice-fixed"><span class="choice-fixed-tick" aria-hidden="true">✓</span><span class="truncate">${escapeHtml(friesLabel(f))}</span><span class="choice-fixed-tag">${T('Included', 'รวมในชุด')}</span></div>
       </div>`;
     }
-    const OPT_SECS = [
-      ['sauce', 'Sauce inside · free', 'ซอสด้านใน · ฟรี'],
+    const isSideFriesKey = key => /^yan_patates/i.test(String(key || ''));
+    const isTopSauce = g => g && g.kind === 'sauce' && Boolean(g.single);
+    const CUSTOMIZE_SECS = [
+      ['sauce', 'Sauce inside', 'ซอสด้านใน'],
       ['veg', 'Add fresh · free', 'เพิ่มผักสด · ฟรี'],
       ['opt', 'Your way', 'ตามใจคุณ'],
-      ['extra', 'Add extras', 'เพิ่มพิเศษ'],
-      ['xdip', 'Extra dip cup', 'ดิปซอสเพิ่ม'],
+      ['extra', 'Add extras', 'เพิ่มพิเศษ']
+    ];
+    const SIDE_SECS = [
+      ['sidefries', 'Side fries', 'เฟรนช์ฟรายส์เพิ่ม'],
       ['xdrink', 'Add a cold drink', 'เพิ่มเครื่องดื่มเย็น'],
-      ['pick', 'Choose one · optional', 'เลือก 1 อย่าง · ไม่บังคับ']
+      ['xdip', 'Extra dip cup', 'ดิปซอสเพิ่ม'],
+      ['pick', 'Choose one', 'เลือก 1 อย่าง']
     ];
     /* What the guest changed on one unit, by section (the default house sauce alone is not a change). */
     function unitPicks(m, u) {
@@ -3214,55 +3410,114 @@
         req: gs.filter(g => REQUIRED_KINDS.has(g.kind)).map(g => ({ g, it: itemsOf(g).find(it => sel.has(it[0])) })).filter(x => x.it)
       };
     }
-    function optsHtml(m, ui, u) {
-      const gs = groupsFor(m).map((g, gi) => ({ g, gi })).filter(x => !REQUIRED_KINDS.has(x.g.kind));
-      if (!gs.length) return '';
-      const tag = `${jsId(m.id)}_${ui}`;
-      const picks = unitPicks(m, u);
-      const picked = [...picks.sauce, ...picks.veg, ...picks.opt, ...picks.extra, ...picks.xdip, ...picks.xdrink].map(optLabel);
-      const extra = [...picks.sauce, ...picks.veg, ...picks.opt, ...picks.extra, ...picks.xdip, ...picks.xdrink].reduce((t, it) => t + (Number(it[1]) || 0), 0);
-      const paid = gs.some(x => x.g.kind === 'extra');
-      const hint = picked.length ? picked.join(' · ')
-        : (paid ? T('extra chicken, cheese, sauces, dips…', 'เพิ่มไก่ ชีส ซอส ดิป…') : T('extra dips & more…', 'ดิปซอสเพิ่ม และอื่นๆ…'));
-      const secs = OPT_SECS.map(([kind, en, th]) => {
-        const matched = gs.filter(x => x.g.kind === kind);
+    function topSauceHtml(m, ui, gsAll, u, inModal) {
+      const topS = gsAll.filter(x => isTopSauce(x.g));
+      if (!topS.length) return '';
+      const chipClick = (gi, key) => inModal ? `toggleModalOpt(${ui}, ${gi}, '${jsId(key)}')` : `toggleOpt('${jsId(m.id)}', ${ui}, ${gi}, '${jsId(key)}')`;
+      return topS.map(({ g, gi }) => {
+        const chips = itemsOf(g).map(it => {
+          const on = u.opts.includes(it[0]);
+          return `<button type="button" onclick="${chipClick(gi, it[0])}" aria-pressed="${on}" class="opt-chip${on ? ' on' : ''}">${escapeHtml(optLabel(it))}${it[1] ? `<span class="opt-price">+${it[1]} ฿</span>` : ''}</button>`;
+        }).join('');
+        return `<div class="mt-2">
+          <div class="text-[10px] font-extrabold uppercase tracking-wide text-stone-500 mb-1">${T('Inner Sauce', 'ซอสด้านใน', 'İç Sos')} · ${T('included', 'รวมในราคา')}</div>
+          <div class="flex flex-wrap gap-1.5">${chips}</div>
+        </div>`;
+      }).join('');
+    }
+    function optsHtml(m, ui, u, inModal) {
+      const allGs = groupsFor(m).map((g, gi) => ({ g, gi })).filter(x => !REQUIRED_KINDS.has(x.g.kind) && !isTopSauce(x.g));
+      if (!allGs.length) return '';
+      const optBadge = `<span class="opt-opt-tag">${T('Optional', 'ไม่บังคับ', 'İsteğe bağlı')}</span>`;
+      const chipClick = (gi, key) => inModal ? `toggleModalOpt(${ui}, ${gi}, '${jsId(key)}')` : `toggleOpt('${jsId(m.id)}', ${ui}, ${gi}, '${jsId(key)}')`;
+      const renderChips = (gi, items) => items.map(it => {
+        const on = u.opts.includes(it[0]);
+        return `<button type="button" onclick="${chipClick(gi, it[0])}" aria-pressed="${on}" class="opt-chip${on ? ' on' : ''}">${escapeHtml(optLabel(it))}${it[1] ? `<span class="opt-price">+${it[1]} ฿</span>` : ''}</button>`;
+      }).join('');
+      const selSet = new Set(u.opts || []);
+
+      const custItems = [];
+      const custSecs = CUSTOMIZE_SECS.map(([kind, en, th]) => {
+        const matched = allGs.filter(x => x.g.kind === kind);
+        if (!matched.length) return '';
+        const chips = matched.map(({ g, gi }) => {
+          const list = itemsOf(g).filter(it => kind !== 'extra' || !isSideFriesKey(it[0]));
+          list.filter(it => selSet.has(it[0])).forEach(it => custItems.push(it));
+          return renderChips(gi, list);
+        }).join('');
+        return chips ? `<div><div class="opt-sec"><span>${T(en, th)}</span>${optBadge}</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>` : '';
+      }).filter(Boolean).join('');
+
+      const sideItems = [];
+      const sideSecs = SIDE_SECS.map(([kind, en, th]) => {
+        if (kind === 'sidefries') {
+          const matched = allGs.filter(x => x.g.kind === 'extra');
+          const chips = matched.map(({ g, gi }) => {
+            const list = itemsOf(g).filter(it => isSideFriesKey(it[0]));
+            list.filter(it => selSet.has(it[0])).forEach(it => sideItems.push(it));
+            return renderChips(gi, list);
+          }).join('');
+          return chips ? `<div><div class="opt-sec"><span>${T(en, th, 'Yan patates')}</span>${optBadge}</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>` : '';
+        }
+        const matched = allGs.filter(x => x.g.kind === kind);
         if (!matched.length) return '';
         if (kind === 'xdrink' && matched.length > 1) {
           return matched.map(({ g, gi }, idx) => {
-            const subEn = idx === 0 ? 'Add 1st cold drink · optional' : `Add ${idx + 1}nd cold drink · optional`;
-            const subTh = `เพิ่มเครื่องดื่มเย็นแก้วที่ ${idx + 1} · ไม่บังคับ`;
-            const chips = itemsOf(g).map(it => {
-              const on = u.opts.includes(it[0]);
-              return `<button type="button" onclick="toggleOpt('${jsId(m.id)}', ${ui}, ${gi}, '${jsId(it[0])}')" aria-pressed="${on}" class="opt-chip${on ? ' on' : ''}">${escapeHtml(optLabel(it))}${it[1] ? `<span class="opt-price">+${it[1]} ฿</span>` : ''}</button>`;
-            }).join('');
-            return chips ? `<div><div class="opt-sec">${T(subEn, subTh)}</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>` : '';
+            const subEn = idx === 0 ? 'Add 1st cold drink' : `Add ${idx + 1}nd cold drink`;
+            const subTh = `เพิ่มเครื่องดื่มเย็นแก้วที่ ${idx + 1}`;
+            const list = itemsOf(g);
+            list.filter(it => selSet.has(it[0])).forEach(it => sideItems.push(it));
+            const chips = renderChips(gi, list);
+            return chips ? `<div><div class="opt-sec"><span>${T(subEn, subTh)}</span>${optBadge}</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>` : '';
           }).join('');
         }
-        const chips = matched.map(({ g, gi }) => itemsOf(g).map(it => {
-          const on = u.opts.includes(it[0]);
-          return `<button type="button" onclick="toggleOpt('${jsId(m.id)}', ${ui}, ${gi}, '${jsId(it[0])}')" aria-pressed="${on}" class="opt-chip${on ? ' on' : ''}">${escapeHtml(optLabel(it))}${it[1] ? `<span class="opt-price">+${it[1]} ฿</span>` : ''}</button>`;
-        }).join('')).join('');
-        return chips ? `<div><div class="opt-sec">${T(en, th)}</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>` : '';
-      }).join('');
-      return `<details class="opt-box"${openOpts.has(tag) ? ' open' : ''} ontoggle="setOptOpen('${jsId(tag)}', this.open)">
-        <summary><span class="opt-title">${T('Customize', 'ปรับแต่ง')}</span><span class="opt-hint${picked.length ? ' has' : ''}">${escapeHtml(hint)}</span>${extra ? `<span class="opt-sum">+${extra} ฿</span>` : ''}</summary>
-        <div class="space-y-2.5 pt-1">${secs}</div>
-      </details>`;
+        const chips = matched.map(({ g, gi }) => {
+          const list = itemsOf(g);
+          list.filter(it => selSet.has(it[0])).forEach(it => sideItems.push(it));
+          return renderChips(gi, list);
+        }).join('');
+        return chips ? `<div><div class="opt-sec"><span>${T(en, th)}</span>${optBadge}</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>` : '';
+      }).filter(Boolean).join('');
+
+      let out = '';
+      if (custSecs) {
+        const tag = `${inModal ? 'modal_' : ''}${jsId(m.id)}_${ui}_cust`;
+        const picked = custItems.map(optLabel);
+        const extra = custItems.reduce((t, it) => t + (Number(it[1]) || 0), 0);
+        const hint = picked.length ? picked.join(' · ') : T('cheese, extra meat, remove items…', 'ชีส เพิ่มเนื้อ ไม่ใส่ผัก…', 'kaşar, ekstra et, malzeme çıkar…');
+        out += `<details class="opt-box"${openOpts.has(tag) ? ' open' : ''} ontoggle="setOptOpen('${jsId(tag)}', this.open)">
+          <summary><span class="opt-title">${T('Customize', 'ปรับแต่ง')}</span><span class="opt-hint${picked.length ? ' has' : ''}">${escapeHtml(hint)}</span>${extra ? `<span class="opt-sum">+${extra} ฿</span>` : optBadge}</summary>
+          <div class="space-y-2.5 pt-1">${custSecs}</div>
+        </details>`;
+      }
+      if (sideSecs) {
+        const tag = `${inModal ? 'modal_' : ''}${jsId(m.id)}_${ui}_side`;
+        const picked = sideItems.map(optLabel);
+        const extra = sideItems.reduce((t, it) => t + (Number(it[1]) || 0), 0);
+        const hint = picked.length ? picked.join(' · ') : T('fries, cold drink, extra dip…', 'ฟรายส์ เครื่องดื่มเย็น ดิปเพิ่ม…', 'patates, soğuk içecek, ekstra dip…');
+        out += `<details class="opt-box"${openOpts.has(tag) ? ' open' : ''} ontoggle="setOptOpen('${jsId(tag)}', this.open)">
+          <summary><span class="opt-title">${T('Add on the side', 'สั่งเพิ่มคู่กัน', 'Yanına ekle')}</span><span class="opt-hint${picked.length ? ' has' : ''}">${escapeHtml(hint)}</span>${extra ? `<span class="opt-sum">+${extra} ฿</span>` : optBadge}</summary>
+          <div class="space-y-2.5 pt-1">${sideSecs}</div>
+        </details>`;
+      }
+      return out;
     }
-    function choiceHtml(m, q) {
-      const units = choices[m.id];
-      if (!units) return '';
+    function choiceHtml(m, q, unitsArg, inModal) {
+      const units = unitsArg !== undefined ? unitsArg : choices[m.id];
+      if (!units || !units.length) return '';
       const fries = friesFor(m);
-      const req = groupsFor(m).map((g, gi) => ({ g, gi })).filter(x => REQUIRED_KINDS.has(x.g.kind));
+      const gsAll = groupsFor(m).map((g, gi) => ({ g, gi }));
+      const req = gsAll.filter(x => REQUIRED_KINDS.has(x.g.kind));
       const isMeal = req.some(x => /^drink/.test(x.g.kind));
-      return `<div class="mt-2.5 pt-2.5 border-t border-stone-200 space-y-3">${units.map((u, ui) => `
+      return `<div class="mt-2.5 pt-2.5 border-t border-stone-200 space-y-3">${units.slice(0, q).map((u, ui) => `
         <div>
           ${q > 1 ? `<div class="text-[11px] font-extrabold text-stone-700 tabular mb-1">${isMeal ? T('Meal', 'ชุดที่') : T('No.', 'ชิ้นที่')} ${ui + 1}</div>` : ''}
           ${(fries || req.length) ? `<div class="grid grid-cols-2 gap-2">
             ${friesHtml(fries)}
-            ${req.map(x => selectHtml(m, ui, x.gi, x.g, u)).join('')}
+            ${req.map(x => selectHtml(m, ui, x.gi, x.g, u, inModal)).join('')}
           </div>` : ''}
-          ${optsHtml(m, ui, u)}
+          ${topSauceHtml(m, ui, gsAll, u, inModal)}
+          ${optsHtml(m, ui, u, inModal)}
         </div>`).join('')}</div>`;
     }
     const enLabel = (list, id) => (list.find(o => o.id === id) || {}).en || id;
@@ -3272,20 +3527,93 @@
     /* Gift dips the shop can hand out right now (live: only the ones the POS has in stock). */
     function giftOptions() { return GIFT_DIPS.filter(g => !LIVE || (SHOP.gift_ids || []).includes(g.menu)); }
 
+    function saveCart() {
+      const hasItems = Object.keys(cart).length > 0;
+      if (!hasItems) { lsSet(CART_KEY, ''); return; }
+      try {
+        lsSet(CART_KEY, JSON.stringify({ cart, choices, eta, freeDip }));
+      } catch (_e) { /* storage full or private mode */ }
+    }
+    function loadSavedCart() {
+      const raw = lsGet(CART_KEY);
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        if (d && d.cart && typeof d.cart === 'object') {
+          Object.entries(d.cart).forEach(([id, q]) => {
+            const n = Math.floor(Number(q) || 0);
+            if (n > 0 && MENU.some(m => m.id === id && !m.sold_out)) cart[id] = n;
+          });
+        }
+        if (d && d.choices && typeof d.choices === 'object') {
+          Object.entries(d.choices).forEach(([id, units]) => {
+            if (cart[id] && Array.isArray(units)) choices[id] = cloneUnits(units);
+          });
+        }
+        if (d && ['10 mins', '15 mins', '25 mins'].includes(d.eta)) {
+          eta = d.eta;
+          document.querySelectorAll('#etaChips .eta-btn').forEach(b => {
+            const on = (b.getAttribute('onclick') || '').includes(`'${eta}'`);
+            b.className = on
+              ? 'eta-btn min-h-[40px] rounded-full text-xs font-extrabold bg-[#24150E] text-white border border-[#24150E] cursor-pointer'
+              : 'eta-btn min-h-[40px] rounded-full text-xs font-extrabold bg-stone-100 text-stone-800 border border-stone-200 cursor-pointer';
+            b.setAttribute('aria-pressed', String(on));
+          });
+        }
+        if (d && GIFT_DIPS.some(g => g.id === d.freeDip)) freeDip = d.freeDip;
+      } catch (_e) { lsSet(CART_KEY, ''); }
+    }
+
+    function resetClearConfirm() {
+      clearTimeout(_clearConfirmTimer);
+      _clearConfirmTimer = null;
+      _clearConfirmArmed = false;
+      const btn = document.getElementById('clearBagBtn');
+      if (btn) {
+        btn.textContent = T('Clear', 'ล้าง', 'Temizle');
+        btn.className = 'px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-[11px] font-bold cursor-pointer border-0 transition-colors' + (btn.classList.contains('hidden') ? ' hidden' : '');
+      }
+    }
+
+    function confirmClearCart() {
+      const { qty } = calcTotals();
+      if (qty <= 0) return;
+      if (!_clearConfirmArmed) {
+        _clearConfirmArmed = true;
+        const btn = document.getElementById('clearBagBtn');
+        if (btn) {
+          btn.textContent = T('Clear all?', 'ล้างทั้งหมด?', 'Emin misin?');
+          btn.className = 'px-3 py-1.5 rounded-full bg-[#D62828] text-white text-[11px] font-extrabold cursor-pointer border-0 transition-colors';
+        }
+        clearTimeout(_clearConfirmTimer);
+        _clearConfirmTimer = setTimeout(resetClearConfirm, 3500);
+        return;
+      }
+      clearCart();
+      toast(T('Bag cleared', 'ล้างรายการแล้ว', 'Sepet temizlendi'));
+    }
+
     function chgQty(id, d) {
       const item = MENU.find(x => x.id === id);
       if (d > 0 && item && item.sold_out) return;
       cart[id] = Math.max(0, (cart[id] || 0) + d);
       if (!cart[id]) delete cart[id];
       coError = '';
+      if (lightboxItemId === id && item) modalDraft = initModalDraft(item);
       renderMenu();
       syncCartUI();
       if (lightboxItemId) renderDishModalBody();
     }
 
     function clearCart() {
+      resetClearConfirm();
       Object.keys(cart).forEach(k => delete cart[k]);
       Object.keys(choices).forEach(k => delete choices[k]);
+      saveCart();
+      if (lightboxItemId) {
+        const cur = MENU.find(x => x.id === lightboxItemId);
+        if (cur) modalDraft = initModalDraft(cur);
+      }
       renderMenu();
       syncCartUI();
       if (lightboxItemId) renderDishModalBody();
@@ -3392,6 +3720,8 @@
         <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden"><div class="h-full bg-[#D62828]" style="width:${pct}%"></div></div>
         <div class="text-xs text-stone-600">${T(`Add <strong>${min - store} ฿</strong> more to get a FREE signature dip with your pickup order!`, `สั่งเพิ่มอีก <strong>${min - store} ฿</strong> เพื่อรับดิปซอสฟรีกับออเดอร์รับเอง!`, `Gel-Al siparişinizde BEDAVA özel dip sos için <strong>${min - store} ฿</strong> daha ekleyin!`)}</div>`;
 
+      const bagScroll = document.getElementById('bagScroll');
+      const prevScroll = bagScroll ? bagScroll.scrollTop : 0;
       document.getElementById('drawerLines').innerHTML = lines.length ? lines.map(({ m, q, ex }) => `
         <div class="p-3 rounded-2xl bg-white border border-stone-200">
           <div class="flex items-center gap-3">
@@ -3408,17 +3738,36 @@
           </div>
           ${choiceHtml(m, q)}
         </div>`).join('')
-        : `<div class="p-6 rounded-2xl bg-white border border-dashed border-stone-200 text-center text-xs text-stone-600">${T('Your pickup bag is empty. Add items from the menu to order ahead.', 'ยังไม่มีรายการ เลือกเมนูเพื่อสั่งล่วงหน้ารับที่ร้าน')}</div>`;
+        : `<div class="p-6 rounded-2xl bg-white border border-dashed border-stone-200 text-center space-y-3">
+            <div class="text-xs text-stone-600">${T('Your pickup bag is empty. Add items from the menu to order ahead.', 'ยังไม่มีรายการ เลือกเมนูเพื่อสั่งล่วงหน้ารับที่ร้าน')}</div>
+            <button type="button" onclick="closeDrawer(); openMenuPage('all')" class="min-h-[40px] px-5 py-2 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white text-xs font-extrabold uppercase cursor-pointer border-0 transition-colors">${T('Browse Menu', 'ดูเมนู')}</button>
+          </div>`;
+      if (bagScroll) bagScroll.scrollTop = prevScroll;
+
+      const addMore = document.getElementById('bagAddMoreBtn');
+      if (addMore) {
+        addMore.textContent = T('+ Add More Items', '+ เพิ่มเมนูอื่น');
+        addMore.classList.toggle('hidden', qty <= 0);
+      }
+      const etaCard = document.getElementById('etaCard');
+      if (etaCard) etaCard.classList.toggle('hidden', qty <= 0);
+      const clearBtn = document.getElementById('clearBagBtn');
+      if (clearBtn) {
+        const showClear = qty > 0 && !tracking;
+        clearBtn.classList.toggle('hidden', !showClear);
+      }
+      if (!_clearConfirmArmed) resetClearConfirm();
+      saveCart();
 
       document.getElementById('drawerTotal').textContent = `${store} ฿`;
       document.getElementById('drawerSavedBadge').textContent = saved > 0 ? T(`Saved ${saved} ฿`, `ประหยัด ${saved} ฿`, `${saved} ฿ tasarruf`) : '';
       const lineHref = qty > 0 ? `https://line.me/R/oaMessage/${encodeURIComponent(CONFIG.lineId)}/?${encodeURIComponent(buildLineText())}` : '#';
-      ['lineOrderLink', 'lineAltLink'].forEach(id => {
-        const el = document.getElementById(id);
-        el.href = lineHref;
-        el.classList.toggle('opacity-50', qty <= 0);
-        if (qty > 0) el.removeAttribute('aria-disabled'); else el.setAttribute('aria-disabled', 'true');
-      });
+      const lineEl = document.getElementById('lineOrderLink');
+      if (lineEl) {
+        lineEl.href = lineHref;
+        lineEl.classList.toggle('opacity-50', qty <= 0);
+        if (qty > 0) lineEl.removeAttribute('aria-disabled'); else lineEl.setAttribute('aria-disabled', 'true');
+      }
       renderCheckout();
     }
 
@@ -3458,6 +3807,7 @@
       if (closeBtn) closeBtn.focus();
     }
     function closeDrawer() {
+      resetClearConfirm();
       const d = document.getElementById('drawerBackdrop');
       d.classList.add('hidden');
       d.classList.remove('flex');
@@ -3490,16 +3840,6 @@
       el.textContent = open ? T('● Open Now (BKK)', '● เปิดอยู่ตอนนี้') : T('● Closed Now', '● ปิดอยู่ขณะนี้');
       el.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ' + (open ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-stone-700/60 text-stone-300 border border-white/15');
     }
-    function copyOrderSummary() {
-      const { qty } = calcTotals();
-      if (qty <= 0) {
-        toast(T('Your pickup bag is empty — add items first!', 'ยังไม่มีรายการ — กรุณาเลือกเมนูก่อน'));
-        return;
-      }
-      if (navigator.clipboard) navigator.clipboard.writeText(buildLineText()).catch(() => {});
-      toast(T('Order summary copied to clipboard!', 'คัดลอกรายการสั่งแล้ว!'));
-    }
-
     /* ===================================================================== */
     /* ORDER AHEAD: bag → shop POS (POST /qr/api/order) → live order status   */
     /* The POS prices the bag itself; this page never decides what is paid.   */
@@ -3571,13 +3911,19 @@
       );
     }
 
-    function payOptionHtml(mth) {
+    function payOptionHtml(mth, single = false) {
       const on = payChoice === mth;
       const [title, sub] = mth === 'promptpay'
-        ? [T('Pay now · PromptPay QR', 'ชำระตอนนี้ · QR พร้อมเพย์'),
-           T('Scan with any Thai banking app. Your order goes to the kitchen as soon as the payment arrives.', 'สแกนด้วยแอปธนาคารไทย ออเดอร์เข้าครัวทันทีเมื่อยอดเงินเข้า')]
-        : [T('Pay at pickup', 'จ่ายที่ร้านตอนมารับ'),
-           T('Cash, card or QR at the counter. We start cooking as soon as the shop confirms your order.', 'เงินสด บัตร หรือ QR ที่เคาน์เตอร์ ร้านเริ่มปรุงทันทีเมื่อยืนยันออเดอร์')];
+        ? [T('Pay now · PromptPay QR', 'ชำระตอนนี้ · QR พร้อมเพย์', 'Şimdi öde · PromptPay QR'),
+           T('Scan with any Thai banking app (0% fee). Your order goes straight to the kitchen as soon as payment arrives.', 'สแกนด้วยแอปธนาคารไทย (ฟรีค่าธรรมเนียม) ออเดอร์เข้าครัวทันทีเมื่อยอดเงินเข้า', 'Herhangi bir Tayland banka uygulamasıyla okutun (%0 komisyon). Ödeme düştüğü an mutfağa gider.')]
+        : [T('Pay at pickup', 'จ่ายที่ร้านตอนมารับ', 'Kasada öde'),
+           T('Cash, card or QR at the counter. We start cooking as soon as the shop confirms your order.', 'เงินสด บัตร หรือ QR ที่เคาน์เตอร์ ร้านเริ่มปรุงทันทีเมื่อยืนยันออเดอร์', 'Tezgahta nakit, kart veya QR. Dükkan onayladığı an pişirmeye başlarız.')];
+      if (single) {
+        return `<div class="p-3 rounded-2xl border border-[#24150E] bg-[#FBF7F0]">
+          <div class="flex items-center gap-2 text-xs font-extrabold text-stone-900"><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#15803D] text-white text-[10px]">✓</span>${title}</div>
+          <div class="text-[11px] text-stone-600 leading-snug mt-1 pl-6">${sub}</div>
+        </div>`;
+      }
       return `<button type="button" onclick="pickPay('${mth}')" aria-pressed="${on}" class="w-full text-left p-3 rounded-2xl border cursor-pointer transition-colors ${on ? 'border-[#24150E] bg-[#FBF7F0] ring-2 ring-[#24150E]' : 'border-stone-300 bg-white hover:border-stone-500'}">
         <span class="flex items-center gap-2 text-xs font-extrabold text-stone-900"><span class="w-4 h-4 rounded-full border-2 shrink-0 ${on ? 'border-[#24150E] bg-[#24150E] shadow-[inset_0_0_0_3px_#fff]' : 'border-stone-400 bg-white'}"></span>${title}</span>
         <span class="block text-[11px] text-stone-600 leading-snug mt-1 pl-6">${sub}</span>
@@ -3601,7 +3947,8 @@
       const sig = [LANG, methods.join(), payChoice].join('|');
       if (sig !== _paySig) {
         _paySig = sig;
-        document.getElementById('payChoices').innerHTML = methods.map(payOptionHtml).join('');
+        const single = methods.length === 1;
+        document.getElementById('payChoices').innerHTML = methods.map(m => payOptionHtml(m, single)).join('');
       }
       setText('coPhoneLabel', (SHOP.require_phone || (SHOP.require_phone_counter && payChoice === 'counter')) ? T('Phone', 'เบอร์โทร') : T('Phone (optional)', 'เบอร์โทร (ไม่บังคับ)'));
       document.getElementById('coName').placeholder = T('e.g. Anna', 'เช่น สมชาย');
@@ -3616,25 +3963,51 @@
       btn.disabled = !can;
       btn.classList.toggle('opacity-50', !can);
       btn.classList.toggle('cursor-not-allowed', !can);
-      btn.textContent = placing ? T('Sending your order…', 'กำลังส่งออเดอร์…')
-        : payChoice === 'promptpay' ? T(`Order & Pay ${store} ฿ · PromptPay`, `สั่งและชำระ ${store} ฿ · พร้อมเพย์`, `Sipariş Ver ve ${store} ฿ Öde · PromptPay`)
+      btn.textContent = placing ? T('Sending your order…', 'กำลังส่งออเดอร์…', 'Sipariş gönderiliyor…')
+        : payChoice === 'promptpay' ? T(`Order & Pay ${store} ฿ · PromptPay QR`, `สั่งและชำระ ${store} ฿ · QR พร้อมเพย์`, `Sipariş Ver ve ${store} ฿ Öde · PromptPay QR`)
           : T(`Place Pickup Order · ${store} ฿`, `ส่งออเดอร์รับที่ร้าน · ${store} ฿`, `Gel-Al Siparişini Ver · ${store} ฿`);
 
-      /* LINE is the way to order when the shop takes no orders on this page, and a quiet alternative otherwise. */
+      /* Static preview (no POS API configured yet): show clean pre-launch card instead of LINE chat clutter.
+         Emergency LINE fallback appears ONLY if a live POS endpoint unexpectedly goes offline during open hours. */
       const closed = closedNow();
-      document.getElementById('lineOrderLink').classList.toggle('hidden', web || closed);
-      document.getElementById('lineOrderLink').classList.toggle('flex', !web && !closed);
-      setText('lineOrderLink', T('Send Pickup Order via LINE Official', 'ส่งออเดอร์ผ่าน LINE Official'));
-      document.getElementById('lineAltLink').classList.toggle('hidden', !web || closed);
-      document.getElementById('lineAltLink').classList.toggle('flex', web && !closed);
-      setText('lineAltLink', T('Or send this order via LINE chat', 'หรือส่งออเดอร์นี้ทางแชต LINE'));
-      document.getElementById('howLine').classList.toggle('hidden', web || closed);
+      const emergencyLine = !web && !closed && HAS_API;
+      const prelaunch = !web && !closed && !HAS_API;
+      const lineBtn = document.getElementById('lineOrderLink');
+      if (lineBtn) {
+        lineBtn.classList.toggle('hidden', !emergencyLine);
+        lineBtn.classList.toggle('flex', emergencyLine);
+        setText('lineOrderLink', T('Send Pickup Order via LINE Official', 'ส่งออเดอร์ผ่าน LINE Official', 'LINE Official ile Gönder'));
+      }
+      document.getElementById('howLine').classList.toggle('hidden', !emergencyLine || qty <= 0);
+      const preCard = document.getElementById('prelaunchCard');
+      if (preCard) {
+        preCard.classList.toggle('hidden', !prelaunch || qty <= 0);
+        preCard.innerHTML = T(
+          '<strong>Express Pickup (PromptPay QR &amp; Card / Apple Pay) opens with our Bangkok store.</strong> You can browse the menu, customize items and see live store prices here now.',
+          '<strong>ระบบสั่งรับเอง (QR พร้อมเพย์ และบัตรเครดิต / Apple Pay) จะเปิดใช้งานเมื่อร้านในกรุงเทพฯ เปิดให้บริการ</strong> สามารถดูเมนูและราคาหน้าร้านได้ที่นี่',
+          '<strong>Online Gel-Al (PromptPay QR ve Kart / Apple Pay) Bangkok dükkânımız açılınca aktif olacak.</strong> Şimdilik menüyü inceleyip dükkân fiyatlarını görebilirsiniz.'
+        );
+      }
+      const preBtn = document.getElementById('prelaunchBtn');
+      if (preBtn) {
+        preBtn.classList.toggle('hidden', !prelaunch);
+        preBtn.textContent = qty > 0
+          ? T(`PromptPay QR & Card Opens Soon · ${store} ฿`, `เร็วๆ นี้ · ชำระผ่าน QR และบัตร ${store} ฿`, `Online QR ve Kart Siparişi Yakında · ${store} ฿`)
+          : T('PromptPay QR & Card Opens Soon', 'เร็วๆ นี้ · ชำระผ่าน QR และบัตร', 'Online QR ve Kart Siparişi Yakında');
+      }
       const howWeb = document.getElementById('howWeb');
-      howWeb.classList.toggle('hidden', !web);
-      howWeb.innerHTML = T(
-        '<strong>How it works:</strong> send your order &rarr; pay by PromptPay or at the counter &rarr; this page shows your pickup number &rarr; collect it hot.',
-        '<strong>ขั้นตอน:</strong> ส่งออเดอร์ &rarr; ชำระด้วยพร้อมเพย์หรือจ่ายที่ร้าน &rarr; หน้านี้จะแสดงหมายเลขรับอาหาร &rarr; มารับร้อนๆ ที่ร้าน'
-      );
+      howWeb.classList.toggle('hidden', !web || qty <= 0);
+      howWeb.innerHTML = payChoice === 'promptpay'
+        ? T(
+            '<strong>How it works:</strong> tap below &rarr; scan the PromptPay QR &rarr; kitchen starts cooking immediately &rarr; collect hot with your order number.',
+            '<strong>ขั้นตอน:</strong> กดด้านล่าง &rarr; สแกน QR พร้อมเพย์ &rarr; ครัวเริ่มปรุงทันที &rarr; มารับร้อนๆ ตามหมายเลขคิว',
+            '<strong>Nasıl çalışır:</strong> aşağıya dokunun &rarr; PromptPay QR okutun &rarr; mutfak anında hazırlamaya başlar &rarr; sıra numaranızla sıcak teslim alın.'
+          )
+        : T(
+            '<strong>How it works:</strong> send your order &rarr; pay by PromptPay or at the counter &rarr; this page shows your pickup number &rarr; collect it hot.',
+            '<strong>ขั้นตอน:</strong> ส่งออเดอร์ &rarr; ชำระด้วยพร้อมเพย์หรือจ่ายที่ร้าน &rarr; หน้านี้จะแสดงหมายเลขรับอาหาร &rarr; มารับร้อนๆ ที่ร้าน',
+            '<strong>Nasıl çalışır:</strong> siparişi gönderin &rarr; PromptPay veya kasada ödeyin &rarr; sıra numaranızla sıcak teslim alın.'
+          );
     }
 
     async function placeOrder() {
@@ -3907,6 +4280,8 @@
       bag.classList.toggle('hidden', show);
       bag.classList.toggle('flex', !show);
       view.classList.toggle('hidden', !show);
+      const clearBtn = document.getElementById('clearBagBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', show || calcTotals().qty <= 0);
       setText('drawerTitle', show ? T('YOUR ORDER', 'ออเดอร์ของคุณ') : T('PICKUP BAG', 'รายการสั่งรับเอง'));
       view.innerHTML = show ? orderHtml(order) : '';
     }
@@ -3920,6 +4295,7 @@
         /* The shop has it now: the bag is done. */
         Object.keys(cart).forEach(k => delete cart[k]);
         Object.keys(choices).forEach(k => delete choices[k]);
+        saveCart();
         renderMenu();
       }
       if (changed) {
@@ -4048,6 +4424,7 @@
     if (window.location.hash === '#menu') {
       activePage = 'menu';
       document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('top')?.classList.add('hidden');
       document.getElementById('menuView').classList.remove('hidden');
     }
     syncNavActive();
@@ -4055,9 +4432,12 @@
     /* First paint comes from the menu embedded in the page. When the shop's POS serves this page it embeds   */
     /* its live menu (SNAPSHOT.live); a page hosted elsewhere starts from its own copy and then asks the POS. */
     applyCatalog(SNAPSHOT, Boolean(SNAPSHOT.live));
+    loadSavedCart();
     /* A copy with no POS behind it (GitHub Pages) has nothing to wait for: the opening hours decide at once. */
     if (SNAPSHOT.live || !HAS_API) _menuTried = true;
     setLang(LANG);
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight, { passive: true });
     loadCustomMedia();
     setInterval(updateBkkOpenBadge, 60000);
     if (HAS_API) {
