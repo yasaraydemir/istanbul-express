@@ -1,0 +1,26 @@
+{
+  "name": "ISTANBUL EXPRESS — Authentic Turkish Döner | Bangkok",
+  "short_name": "Istanbul Express",
+  "description": "Fire-carved 100% halal chicken döner wraps, sesame Tombik sandwiches, dönerburgers & butter rice in Bangkok.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#24150E",
+  "theme_color": "#24150E",
+  "icons": [
+    {
+      "src": "logos/favicon_48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "logos/uygulama_ikonu_180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "logos/istanbul_express_ikon_500.png",
+      "sizes": "500x500",
+      "type": "image/png"
+    }
+  ]
+}

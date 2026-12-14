@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISTANBUL EXPRESS — Authentic Döner from Türkiye | Bangkok</title>
-  <meta name="description" content="Istanbul Express, Bangkok: fire-carved halal chicken döner wraps, sesame Tombik sandwiches, dönerburgers and real-butter Turkish rice. Order ahead at store prices and pick up hot in 10 minutes." />
+  <meta name="description" content="Istanbul Express, Bangkok: fire-carved halal chicken döner wraps, sesame Tombik sandwiches, dönerburgers and real-butter Turkish rice. เคบับไก่ฮาลาลต้นตำรับตุรกี กรุงเทพฯ — Order ahead at store prices and pick up hot in 10 minutes." />
   <meta name="theme-color" content="#24150E" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https:; base-uri 'self'; object-src 'none';" />
+  <link rel="canonical" href="https://yasaraydemir.github.io/istanbul-express/" />
+  <link rel="manifest" href="manifest.json" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https:; base-uri 'self'; object-src 'none';" />
   <!-- Dürüm intro gate (engine: intro/durum-intro.js). Shown on every page load; ?intro=1 forces, ?intro=0 disables. -->
   <!-- Never shown to bots, reduced-motion users, deep links (#menu), the editor (?edit=1) or a customer with an open order. -->
   <style>html.ie-intro-on::before{content:"";position:fixed;inset:0;z-index:2147482999;background:#170806}</style>
@@ -25,7 +27,7 @@
         var ok = f === '1' || (INTRO_LIVE && f !== '0' && q.get('edit') !== '1' && !w.location.hash &&
           !/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent) &&
           !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
-          !ls.getItem('ie_order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) >= INTRO_EVERY_MS);
+          !ls.getItem('ie_order') && !q.get('order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) >= INTRO_EVERY_MS);
         if (!ok || !w.WebGL2RenderingContext) return;
         var v = '24', b = 'intro/';
         w.__IE_INTRO = 1; w.__IE_INTRO_V = v;
@@ -50,17 +52,38 @@
   <meta property="og:title" content="Istanbul Express — Authentic Döner from Türkiye | Bangkok" />
   <meta property="og:description" content="Fire-carved halal chicken döner, pressed wraps, sesame Tombik sandwiches and Turkish butter rice. Order ahead, pick up in 10 minutes." />
   <meta property="og:url" content="https://yasaraydemir.github.io/istanbul-express/" />
-  <meta property="og:image" content="https://yasaraydemir.github.io/istanbul-express/og_preview.jpg?v=2" />
+  <meta property="og:image" content="https://yasaraydemir.github.io/istanbul-express/og_preview.jpg?v=3" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="606" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://yasaraydemir.github.io/istanbul-express/og_preview.jpg?v=2" />
+  <meta name="twitter:image" content="https://yasaraydemir.github.io/istanbul-express/og_preview.jpg?v=3" />
+  <script type="application/ld+json" id="ieStructuredData">
+    {
+      "@context": "https://schema.org",
+      "@type": "FastFoodRestaurant",
+      "name": "Istanbul Express",
+      "alternateName": "อิสตันบูล เอ็กซ์เพรส เคบับตุรกี กรุงเทพฯ",
+      "description": "Authentic Turkish fire-carved 100% halal chicken döner wraps, toasted sesame Tombik sandwiches, dönerburgers & butter rice in Bangkok.",
+      "url": "https://yasaraydemir.github.io/istanbul-express/",
+      "image": "https://yasaraydemir.github.io/istanbul-express/og_preview.jpg?v=3",
+      "servesCuisine": ["Turkish", "Döner Kebab", "Halal"],
+      "priceRange": "฿฿",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Asok Montri Rd (Sukhumvit 21), Khlong Toei Nuea, Watthana",
+        "addressLocality": "Bangkok",
+        "postalCode": "10110",
+        "addressCountry": "TH"
+      },
+      "openingHours": "Mo-Su 11:30-02:00"
+    }
+  </script>
   <link rel="icon" type="image/png" sizes="48x48" href="logos/favicon_48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="logos/uygulama_ikonu_180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kanit:wght@600;700&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css?v=1" />
   <style>
     .font-display {
       font-family: 'Oswald', 'Segoe UI Black', 'Arial Black', sans-serif;
@@ -104,12 +127,9 @@
     }
     @media (max-width: 639px) {
       .hi-tag { font-size: 7px; padding: .3em .7em; }
-      .hi-tag--main { font-size: 7.5px; padding: .34em .75em; }
+      /* phone: the 3 large touch callout cards sit directly below the photo, so hide duplicate main labels over the food */
+      .hi-tag--main { display: none; }
       .hi-sub { display: none; }
-      /* phone: keep the outer name tags clear of the slider arrows, and the bottom captions inside the photo */
-      .hi-tag[data-for="tombik"] { margin-left: 38px; }
-      .hi-tag[data-for="burger"] { margin-left: -38px; margin-top: -3px; }
-      .hi-tag[data-for="durum"] { margin-top: 5px; }
       .hi-tag--group { transform: translate(-50%, -64%); }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -246,15 +266,15 @@
   <!-- 2. FULL-WIDTH SIGNATURE ESPRESSO BRAND BANNER + DIRECT REWARD STRIP    -->
   <!-- ===================================================================== -->
   <div id="top" class="brand-fascia w-full border-t-2 border-b-2 border-[#F7B500]/75 shadow-lg relative overflow-hidden">
-    <!-- Wide Single-Line Fascia Banner on Desktop Only (≥1024px — mobile & tablet already show the crisp navbar logo directly above!) -->
+    <!-- Wide Single-Line Fascia Banner on Desktop Only (slim height so the full 4K Hero stage fits above the fold at 1440×900) -->
     <div class="hidden lg:block w-full border-y border-[#D62828]/55">
-      <div class="max-w-6xl mx-auto px-8 py-4 flex flex-col items-center justify-center">
+      <div class="max-w-6xl mx-auto px-8 py-1.5 flex flex-col items-center justify-center">
         <img
           id="heroWideBannerLogo"
           data-cms-img="logo_banner" data-w="2000" data-h="320" data-alpha="1"
           src="kucuk/logos/istanbul_express_tek_satir_2000.webp"
           alt="Istanbul Express — Döner Kebap"
-          class="w-full max-w-[960px] h-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+          class="w-auto max-w-[540px] max-h-[48px] h-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]"
         />
       </div>
     </div>
@@ -285,6 +305,13 @@
           <!-- Mobile & Tablet Stacked Top Headline (< lg) — Belongs Strictly to Slide 01 -->
           <div class="slide0-ui lg:hidden relative z-20 w-full bg-[#44040C] pt-12 sm:pt-14 pb-2.5 px-4 text-center">
             <div class="max-w-xl mx-auto">
+              <!-- Compact Mobile Halal Seal (visible on phones too — Bangkok mobile traffic is 80-90%) -->
+              <div class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-1 mb-2 rounded-full bg-[#24150E]/95 border border-[#FACC15]/70 shadow-sm">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0">
+                  <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span data-cms="halal_badge" class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#FACC15]">100% HALAL CHICKEN &bull; NO PORK &bull; NO ALCOHOL</span>
+              </div>
               <h1 class="font-display text-3xl sm:text-[38px] font-bold uppercase tracking-[0.015em] leading-[1.08] hero-text-shadow">
                 <span data-cms="s0_h1_white" class="text-white">AUTHENTIC DÖNER</span>
                 <span class="text-[#FACC15]"> <span data-cms="s0_h1_gold">FROM TÜRKİYE</span></span>
@@ -1075,7 +1102,6 @@
       "menu_photos/menu-combo-tombik-allstar.jpg": "kucuk/menu_photos/menu-combo-tombik-allstar.webp",
       "menu_photos/menu-combo-tombik-klasik.jpg": "kucuk/menu_photos/menu-combo-tombik-klasik.webp",
       "menu_photos/menu-combo-tombik-spicy.jpg": "kucuk/menu_photos/menu-combo-tombik-spicy.webp",
-      "menu_photos/menu-combo-uclu-durum.jpg": "kucuk/menu_photos/menu-combo-uclu-durum.webp",
       "menu_photos/menu-doner-box-patates.jpg": "kucuk/menu_photos/menu-doner-box-patates.webp",
       "menu_photos/menu-durum-kasarli.jpg": "kucuk/menu_photos/menu-durum-kasarli.webp",
       "menu_photos/menu-durum-mega.jpg": "kucuk/menu_photos/menu-durum-mega.webp",
@@ -1191,7 +1217,6 @@
       "doner_50g": ["Extra chicken döner 50 g", "เพิ่มไก่เคบับ 50 ก."],
       "kofte_1ad": ["+1 beef köfte", "เพิ่มมีทบอลเนื้อ 1 ชิ้น"],
       "kofte_2ad": ["+2 beef köfte", "เพิ่มมีทบอลเนื้อ 2 ชิ้น"],
-      "jalapeno_20g": ["Jalapeño slices on the side", "ฮาลาปิโนดอง (แยกถ้วย)"],
       "yan_patates_120g": ["Side fries (120g)", "เฟรนช์ฟรายส์เสิร์ฟแยก 1 กล่อง (120 ก.)"],
       "up_cheddar_fries": ["Make the fries cheddar fries (45 g cheddar sauce)", "เปลี่ยนเฟรนช์ฟรายส์เป็นเชดดาร์ชีสฟรายส์ (ซอสเชดดาร์ 45 ก.)"],
       "up_zaab_fries": ["Toss fries with Bangkok Zaab spicy-lime seasoning", "คลุกผงวิงซ์แซ่บสำหรับเฟรนช์ฟรายส์"],
@@ -1269,7 +1294,6 @@
       "veg_ust_domates": ["Tomato", "มะเขือเทศ"],
       "veg_ust_lahana": ["Red Cabbage", "กะหล่ำปลีม่วง"],
       "veg_ust_ksogan": ["Red Onion", "หอมใหญ่สีม่วง"],
-      "jalapeno_fries_20g": ["Jalapeño slices on the side", "ฮาลาปิโนดอง (แยกถ้วย)"],
       "cut_half": ["Cut in half", "ผ่าครึ่ง"],
       "yn_ayran": ["Ayran", "ไอยรัน"],
       "yn_cola": ["Coca-Cola Original", "โค้กออริจินัล"],
@@ -1389,7 +1413,6 @@
       '100% Beef Sultan Köfte': 'มีทบอลสุลต่านเนื้อวัวแท้ 100%',
       'House-Made Signature Sauces': 'ซอสโฮมเมดสูตรร้าน',
       '0% Service Charge • Store Prices Direct': 'ราคาสุทธิ 0% ค่าบริการ • ราคาหน้าร้านไม่บวกเพิ่ม',
-      'Stone-Oven Turkish Tombik': 'ขนมปังทอมบิกเตาหินตุรกี',
       '120g Chicken Wraps • Net Prices · 0% Service Charge • Ready hot in 10 minutes.': 'แรปไก่ชั่งเนื้อเน้นๆ 120g • ราคาสุทธิ ไม่มีค่าบริการเพิ่ม • พร้อมรับร้อนๆ ใน 10 นาที',
       'MIN. 100G GRILLED MEAT': 'เนื้อไก่ย่างขั้นต่ำ 100g',
       'MIN. 120G GRILLED MEAT': 'เนื้อไก่ย่างขั้นต่ำ 120g',
@@ -1509,7 +1532,7 @@
       "AUTHENTIC DÖNER": "GERÇEK DÖNER",
       "FROM TÜRKİYE": "TÜRKİYE'DEN",
       "Fire-Carved Chicken Döner": "Ateşte Pişen Tavuk Döner",
-      "Stone-Oven Turkish Tombik": "Taş Fırın Tombik Ekmek",
+      "Toasted Sesame Tombik": "Kızarmış Susamlı Tombik",
       "House-Made Signature Sauces": "Ev Yapımı İmza Soslar",
       "0% Service Charge • Store Prices Direct": "%0 Servis Ücreti • Dükkân Fiyatına",
       "MIN. 100G GRILLED MEAT": "EN AZ 100 G TAVUK DÖNER",
@@ -1832,7 +1855,7 @@
       "Min. 120g Weighed Chicken • Classic, Cheese & Mega XL": "En az 120 g tartılı tavuk • Klasik, Kaşarlı ve Mega XL",
       "CHEESE DÖNERBURGER": "CHEESE DÖNERBURGER",
       "Min. 100g Weighed Chicken • Potato Bun & Cheddar": "En az 100 g tartılı tavuk • Patatesli ekmek ve cheddar",
-      "🌶 Spicy": "🌶 Acılı",
+      "🌶️ Spicy": "🌶️ Acılı",
       "🧀 Cheese": "🧀 Peynirli",
       "💪 High Protein": "💪 Yüksek Protein",
       "🍟 Value Meals": "🍟 Avantajlı Menüler",
@@ -2861,7 +2884,7 @@
     }
 
     const QUICK_TAGS = [
-      { id: 'spicy', en: '🌶 Spicy', th: '🌶 เผ็ดแซ่บ', test: m => /spicy|chili|พริก|เผ็ด/i.test(`${m.id} ${m.en} ${m.en_d} ${m.th}`) },
+      { id: 'spicy', en: '🌶️ Spicy', th: '🌶️ เผ็ดแซ่บ', test: m => /spicy|chili|zaab|พริก|เผ็ด|แซ่บ/i.test(`${m.id} ${m.en} ${m.en_d} ${m.th}`) },
       { id: 'cheese', en: '🧀 Cheese', th: '🧀 ชีสยืด', test: m => /cheese|cheddar|kasarli|burger|ชีส/i.test(`${m.id} ${m.en} ${m.en_d} ${m.th}`) },
       { id: 'protein', en: '💪 High Protein', th: '💪 โปรตีนแน่น', test: m => /mega|gym|kofte|170g|250g/i.test(`${m.id} ${m.en} ${m.en_d}`) },
       { id: 'combo', en: '🍟 Value Meals', th: '🍟 ชุดสุดคุ้ม', test: m => m.cat === 'combo' || m.cat === 'kids' }
@@ -2958,7 +2981,7 @@
             <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" width="800" height="600" loading="lazy" decoding="async" onerror="imgFallback(this)" class="w-full h-full object-cover block group-hover:scale-[1.03] transition-transform duration-300" />
             ${soldOut
               ? `<span class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-stone-900/90 text-white text-[9.5px] sm:text-[11px] font-extrabold uppercase">${T('Sold Out', 'หมด')}</span>`
-              : (sv > 0 ? `<span class="absolute top-1.5 left-1.5 sm:left-auto sm:top-2.5 sm:right-2.5 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#15803D] text-white text-[9.5px] sm:text-[11px] font-extrabold tabular">-${sv} ฿</span>` : '')
+              : (sv > 0 ? `<span title="${T('Save vs delivery apps', 'ประหยัดกว่าสั่งผ่านแอป', 'Uygulamalara göre tasarruf')}" class="absolute top-1.5 left-1.5 sm:left-auto sm:top-2.5 sm:right-2.5 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#15803D] text-white text-[9.5px] sm:text-[11px] font-extrabold tabular">-${sv} ฿</span>` : '')
             }
             <span class="hidden sm:inline-block absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-black/60 text-white/95 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">${hasOpts ? T('Details & Options', 'รายละเอียด & ตัวเลือก') : T('Details', 'รายละเอียด')}</span>
           </div>
@@ -2971,9 +2994,9 @@
           </div>
           <div class="pt-2 sm:px-4 sm:pb-4 sm:pt-3 sm:border-t sm:border-stone-200/80 space-y-1.5 sm:space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="tabular flex items-baseline gap-1.5 sm:gap-2">
+              <div class="tabular flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
                 <span class="price-store font-display text-xl sm:text-3xl font-black text-[#D62828] leading-none">${Number(m.s) || 0} ฿</span>
-                ${m.a > m.s ? `<span class="text-[10.5px] sm:text-xs text-stone-500 line-through">${Number(m.a) || 0} ฿</span>` : ''}
+                ${m.a > m.s ? `<span class="text-[10px] sm:text-[11.5px] text-stone-500 line-through whitespace-nowrap">${T('App', 'ในแอป', 'Uyg.')} ${Number(m.a) || 0} ฿</span>` : ''}
               </div>
               ${soldOut ? `
                 <span class="min-h-[34px] sm:min-h-[40px] px-3 sm:px-4 py-1 rounded-full bg-stone-200 text-stone-500 font-extrabold text-[11px] sm:text-xs inline-flex items-center select-none">
@@ -3360,7 +3383,8 @@
       const lbl = REQ_LABEL[g.kind] || REQ_LABEL.var;
       const inc = g.kind === 'var' ? '' : ' · ' + T('included', 'รวมในราคา');
       const onChg = inModal ? `setModalChoice(${ui}, ${gi}, this.value)` : `setChoice('${jsId(m.id)}', ${ui}, ${gi}, this.value)`;
-      return `<label class="block min-w-0">
+      const fullSpan = /^sauce/.test(g.kind) ? ' sm:col-span-2' : '';
+      return `<label class="block min-w-0${fullSpan}">
         <span class="block text-[10px] font-extrabold uppercase tracking-wide text-stone-500 mb-0.5">${T(lbl[0], lbl[1])}${inc}</span>
         <select onchange="${onChg}" class="choice-select w-full">
           ${items.map(it => `<option value="${escapeHtml(it[0])}"${it[0] === cur ? ' selected' : ''}>${escapeHtml(optLabel(it))}${it[1] ? ` (+${it[1]} ฿)` : ''}</option>`).join('')}
@@ -3377,7 +3401,7 @@
     }
     function friesHtml(f) {
       if (!f) return '';
-      return `<div class="col-span-2 min-w-0">
+      return `<div class="sm:col-span-2 min-w-0">
         <span class="block text-[10px] font-extrabold uppercase tracking-wide text-stone-500 mb-0.5">${T('Fries', 'เฟรนช์ฟรายส์')}</span>
         <div class="choice-fixed"><span class="choice-fixed-tick" aria-hidden="true">✓</span><span class="truncate">${escapeHtml(friesLabel(f))}</span><span class="choice-fixed-tag">${T('Included', 'รวมในชุด')}</span></div>
       </div>`;
@@ -3512,7 +3536,7 @@
       return `<div class="mt-2.5 pt-2.5 border-t border-stone-200 space-y-3">${units.slice(0, q).map((u, ui) => `
         <div>
           ${q > 1 ? `<div class="text-[11px] font-extrabold text-stone-700 tabular mb-1">${isMeal ? T('Meal', 'ชุดที่') : T('No.', 'ชิ้นที่')} ${ui + 1}</div>` : ''}
-          ${(fries || req.length) ? `<div class="grid grid-cols-2 gap-2">
+          ${(fries || req.length) ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
             ${friesHtml(fries)}
             ${req.map(x => selectHtml(m, ui, x.gi, x.g, u, inModal)).join('')}
           </div>` : ''}
@@ -3916,8 +3940,11 @@
       const [title, sub] = mth === 'promptpay'
         ? [T('Pay now · PromptPay QR', 'ชำระตอนนี้ · QR พร้อมเพย์', 'Şimdi öde · PromptPay QR'),
            T('Scan with any Thai banking app (0% fee). Your order goes straight to the kitchen as soon as payment arrives.', 'สแกนด้วยแอปธนาคารไทย (ฟรีค่าธรรมเนียม) ออเดอร์เข้าครัวทันทีเมื่อยอดเงินเข้า', 'Herhangi bir Tayland banka uygulamasıyla okutun (%0 komisyon). Ödeme düştüğü an mutfağa gider.')]
-        : [T('Pay at pickup', 'จ่ายที่ร้านตอนมารับ', 'Kasada öde'),
-           T('Cash, card or QR at the counter. We start cooking as soon as the shop confirms your order.', 'เงินสด บัตร หรือ QR ที่เคาน์เตอร์ ร้านเริ่มปรุงทันทีเมื่อยืนยันออเดอร์', 'Tezgahta nakit, kart veya QR. Dükkan onayladığı an pişirmeye başlarız.')];
+        : mth === 'card'
+          ? [T('Pay now · Card / Apple Pay', 'ชำระตอนนี้ · บัตรเครดิต / Apple Pay', 'Şimdi öde · Kredi Kartı / Apple Pay'),
+             T('Visa, Mastercard or Apple Pay via secure Beam Checkout. Your order goes straight to the kitchen once paid.', 'รองรับ Visa, Mastercard และ Apple Pay ผ่านหน้าชำระเงินปลอดภัย Beam ออเดอร์เข้าครัวทันทีเมื่อชำระเสร็จ', 'Güvenli Beam Checkout ile Visa, Mastercard veya Apple Pay. Ödeme tamamlandığı an mutfağa gider.')]
+          : [T('Pay at pickup', 'จ่ายที่ร้านตอนมารับ', 'Kasada öde'),
+             T('Cash, card or QR at the counter. We start cooking as soon as the shop confirms your order.', 'เงินสด บัตร หรือ QR ที่เคาน์เตอร์ ร้านเริ่มปรุงทันทีเมื่อยืนยันออเดอร์', 'Tezgahta nakit, kart veya QR. Dükkan onayladığı an pişirmeye başlarız.')];
       if (single) {
         return `<div class="p-3 rounded-2xl border border-[#24150E] bg-[#FBF7F0]">
           <div class="flex items-center gap-2 text-xs font-extrabold text-stone-900"><span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#15803D] text-white text-[10px]">✓</span>${title}</div>
@@ -3965,7 +3992,8 @@
       btn.classList.toggle('cursor-not-allowed', !can);
       btn.textContent = placing ? T('Sending your order…', 'กำลังส่งออเดอร์…', 'Sipariş gönderiliyor…')
         : payChoice === 'promptpay' ? T(`Order & Pay ${store} ฿ · PromptPay QR`, `สั่งและชำระ ${store} ฿ · QR พร้อมเพย์`, `Sipariş Ver ve ${store} ฿ Öde · PromptPay QR`)
-          : T(`Place Pickup Order · ${store} ฿`, `ส่งออเดอร์รับที่ร้าน · ${store} ฿`, `Gel-Al Siparişini Ver · ${store} ฿`);
+          : payChoice === 'card' ? T(`Order & Pay ${store} ฿ · Card / Apple Pay`, `สั่งและชำระ ${store} ฿ · บัตร / Apple Pay`, `Sipariş Ver ve ${store} ฿ Öde · Kart / Apple Pay`)
+            : T(`Place Pickup Order · ${store} ฿`, `ส่งออเดอร์รับที่ร้าน · ${store} ฿`, `Gel-Al Siparişini Ver · ${store} ฿`);
 
       /* Static preview (no POS API configured yet): show clean pre-launch card instead of LINE chat clutter.
          Emergency LINE fallback appears ONLY if a live POS endpoint unexpectedly goes offline during open hours. */
@@ -4003,11 +4031,17 @@
             '<strong>ขั้นตอน:</strong> กดด้านล่าง &rarr; สแกน QR พร้อมเพย์ &rarr; ครัวเริ่มปรุงทันที &rarr; มารับร้อนๆ ตามหมายเลขคิว',
             '<strong>Nasıl çalışır:</strong> aşağıya dokunun &rarr; PromptPay QR okutun &rarr; mutfak anında hazırlamaya başlar &rarr; sıra numaranızla sıcak teslim alın.'
           )
-        : T(
-            '<strong>How it works:</strong> send your order &rarr; pay by PromptPay or at the counter &rarr; this page shows your pickup number &rarr; collect it hot.',
-            '<strong>ขั้นตอน:</strong> ส่งออเดอร์ &rarr; ชำระด้วยพร้อมเพย์หรือจ่ายที่ร้าน &rarr; หน้านี้จะแสดงหมายเลขรับอาหาร &rarr; มารับร้อนๆ ที่ร้าน',
-            '<strong>Nasıl çalışır:</strong> siparişi gönderin &rarr; PromptPay veya kasada ödeyin &rarr; sıra numaranızla sıcak teslim alın.'
-          );
+        : payChoice === 'card'
+          ? T(
+              '<strong>How it works:</strong> tap below &rarr; complete secure Card / Apple Pay on Beam &rarr; kitchen starts cooking automatically &rarr; collect hot with your order number.',
+              '<strong>ขั้นตอน:</strong> กดด้านล่าง &rarr; ชำระด้วยบัตรหรือ Apple Pay บนหน้า Beam &rarr; ครัวเริ่มปรุงอัตโนมัติ &rarr; มารับร้อนๆ ตามหมายเลขคิว',
+              '<strong>Nasıl çalışır:</strong> aşağıya dokunun &rarr; Beam sayfasında Kart / Apple Pay ile ödeyin &rarr; mutfak otomatik hazırlamaya başlar &rarr; sıra numaranızla sıcak teslim alın.'
+            )
+          : T(
+              '<strong>How it works:</strong> send your order &rarr; pay by PromptPay, card or cash at the counter &rarr; this page shows your pickup number &rarr; collect it hot.',
+              '<strong>ขั้นตอน:</strong> ส่งออเดอร์ &rarr; ชำระด้วยพร้อมเพย์ บัตร หรือเงินสดที่ร้าน &rarr; หน้านี้จะแสดงหมายเลขรับอาหาร &rarr; มารับร้อนๆ ที่ร้าน',
+              '<strong>Nasıl çalışır:</strong> siparişi gönderin &rarr; kasada PromptPay, kart veya nakit ödeyin &rarr; sıra numaranızla sıcak teslim alın.'
+            );
     }
 
     async function placeOrder() {
@@ -4048,6 +4082,7 @@
         phone,
         note: document.getElementById('coNote').value.trim(),
         lang: LANG,
+        return_url: window.location.origin + window.location.pathname,
         expect_total: store      /* the POS refuses the order if its own total differs (a price changed meanwhile) */
       };
       /* Idempotency key: the same bag re-sent (lost reply, double tap, retry after "could not reach the shop")
@@ -4179,11 +4214,13 @@
     function orderHtml(o) {
       const st = o.status;
       const num = o.order_no ? `#${o.order_no}` : o.code;
-      const unpaidExpired = o.pay === 'promptpay'
+      const unpaidExpired = (o.pay === 'promptpay' || o.pay === 'card')
         ? T('We did not see a payment in time, so the order was not sent to the kitchen. If you did pay, please show your payment slip at the counter.', 'ไม่พบยอดชำระภายในเวลาที่กำหนด ออเดอร์จึงยังไม่ถูกส่งเข้าครัว หากชำระแล้ว กรุณาแสดงสลิปที่เคาน์เตอร์')
         : T('The shop could not confirm in time. Please order at the counter, or try again.', 'ร้านยืนยันไม่ทันเวลา กรุณาสั่งที่เคาน์เตอร์ หรือลองใหม่อีกครั้ง');
       const HEAD = {
-        pay: ['bg-[#1D4ED8]', T('PAY TO CONFIRM', 'ชำระเงินเพื่อยืนยัน'), T('Scan the QR below. Your order goes to the kitchen as soon as the payment arrives.', 'สแกน QR ด้านล่าง ออเดอร์จะเข้าครัวทันทีเมื่อยอดเงินเข้า')],
+        pay: ['bg-[#1D4ED8]', T('PAY TO CONFIRM', 'ชำระเงินเพื่อยืนยัน'), o.pay === 'card'
+          ? T('Tap the secure Beam button below to pay with Card or Apple Pay. Your order goes straight to the kitchen as soon as payment clears.', 'กดปุ่ม Beam ด้านล่างเพื่อชำระด้วยบัตรเครดิตหรือ Apple Pay ออเดอร์จะเข้าครัวทันทีเมื่อชำระสำเร็จ', 'Kart veya Apple Pay ile ödemek için aşağıdaki güvenli Beam düğmesine dokunun. Ödeme onaylandığı an siparişiniz mutfağa gider.')
+          : T('Scan the QR below. Your order goes to the kitchen as soon as the payment arrives.', 'สแกน QR ด้านล่าง ออเดอร์จะเข้าครัวทันทีเมื่อยอดเงินเข้า')],
         wait: ['bg-[#B45309]', T('ORDER SENT', 'ส่งออเดอร์แล้ว'), T('Waiting for the shop to confirm — usually under a minute. Please keep this page open.', 'กำลังรอร้านยืนยัน — ปกติไม่เกิน 1 นาที กรุณาเปิดหน้านี้ค้างไว้')],
         preparing: ['bg-[#15803D]', T('CONFIRMED — WE ARE COOKING', 'ยืนยันแล้ว — กำลังปรุง'), o.pickup_at
           ? T(`Ready at about ${escapeHtml(o.pickup_at)}. Show this number at the counter.`, `พร้อมรับประมาณ ${escapeHtml(o.pickup_at)} น. แสดงหมายเลขนี้ที่เคาน์เตอร์`, `Yaklaşık ${escapeHtml(o.pickup_at)} civarında hazır. Bu numarayı kasada gösterin.`)
@@ -4197,7 +4234,7 @@
       }[st] || ['bg-stone-800', '', ''];
       const active = ACTIVE_STATES.includes(st);
       const step = st === 'ready' || st === 'done' ? 3 : st === 'preparing' ? 2 : 1;
-      const stepNames = [T('Sent', 'ส่งแล้ว'), o.pay === 'promptpay' ? T('Paid', 'ชำระแล้ว') : T('Confirmed', 'ยืนยันแล้ว'), T('Ready', 'พร้อมรับ')];
+      const stepNames = [T('Sent', 'ส่งแล้ว'), (o.pay === 'promptpay' || o.pay === 'card') ? T('Paid', 'ชำระแล้ว') : T('Confirmed', 'ยืนยันแล้ว'), T('Ready', 'พร้อมรับ')];
       const steps = active || st === 'done' ? `<div class="grid grid-cols-3 gap-1.5 text-center">
         ${stepNames.map((nm, i) => `<div>
           <div class="h-1.5 rounded-full ${i < step ? 'bg-[#15803D]' : 'bg-stone-200'}"></div>
@@ -4207,24 +4244,38 @@
 
       let payBox = '';
       if (st === 'pay') {
-        const qr = o.qr_png
-          ? `<img src="data:image/png;base64,${escapeHtml(o.qr_png)}" alt="PromptPay QR" class="block w-full h-auto" />`
-          : (Array.isArray(o.qr) ? qrSvg(o.qr) : '');
-        payBox = `<div class="p-4 rounded-2xl bg-white border border-stone-200 text-center space-y-3">
-          <div class="text-xs font-extrabold uppercase text-stone-800">${T('Scan to pay with PromptPay', 'สแกนจ่ายด้วยพร้อมเพย์')}</div>
-          <div class="mx-auto w-56 max-w-full p-2.5 rounded-2xl bg-white border-2 border-[#1D4ED8]">${qr}</div>
-          <div class="font-display text-4xl font-black text-[#D62828] tabular leading-none">${Number(o.total) || 0} ฿</div>
-          ${o.pp_name || o.pp_id ? `<div class="text-xs text-stone-700">${T('Pay to', 'ชื่อบัญชี')}: <strong>${escapeHtml(o.pp_name || '')}</strong>${o.pp_id ? ` <span class="text-stone-500 tabular">(${escapeHtml(o.pp_id)})</span>` : ''}</div>` : ''}
-          <ol class="text-left text-[11.5px] text-stone-600 leading-snug space-y-1 list-decimal pl-5">
-            <li>${T('Open your banking app and choose Scan / QR.', 'เปิดแอปธนาคาร แล้วเลือก สแกน / QR')}</li>
-            <li>${T('The amount is already filled in — check the name and confirm.', 'ยอดเงินถูกกรอกให้แล้ว — ตรวจสอบชื่อบัญชีแล้วกดยืนยัน')}</li>
-            <li>${o.auto
-              ? T('Keep this page open: it shows your pickup number by itself once the payment arrives.', 'เปิดหน้านี้ค้างไว้: ระบบจะแสดงหมายเลขรับอาหารให้อัตโนมัติเมื่อยอดเข้า')
-              : T('Keep this page open: our team confirms the payment and your pickup number appears here.', 'เปิดหน้านี้ค้างไว้: ร้านจะยืนยันยอด แล้วหมายเลขรับอาหารจะแสดงที่นี่')}</li>
-          </ol>
-          ${Array.isArray(o.qr) ? `<button type="button" onclick="saveQr()" class="min-h-[40px] w-full rounded-full bg-stone-100 border border-stone-200 text-stone-800 text-xs font-extrabold cursor-pointer">${T('On this phone? Save the QR image', 'ใช้มือถือเครื่องนี้? บันทึกรูป QR')}</button>` : ''}
-          <div class="text-[11px] font-bold text-stone-600">${T('Time left to pay', 'เวลาที่เหลือในการชำระ')}: <span id="orderCountdown" class="tabular text-[#B91C1C]">${mmss(orderLeft())}</span></div>
-        </div>`;
+        if (o.pay === 'card' && o.pay_url && /^https?:\/\//.test(o.pay_url)) {
+          payBox = `<div class="p-4 rounded-2xl bg-white border border-stone-200 text-center space-y-3">
+            <div class="text-xs font-extrabold uppercase text-stone-800">${T('Secure Card & Apple Pay Checkout', 'ชำระเงินปลอดภัยด้วยบัตร / Apple Pay', 'Güvenli Kart ve Apple Pay Ödemesi')}</div>
+            <div class="font-display text-4xl font-black text-[#D62828] tabular leading-none">${Number(o.total) || 0} ฿</div>
+            <a id="beamCardPayLink" href="${escapeHtml(o.pay_url)}" target="_blank" rel="noopener" class="min-h-[48px] w-full px-4 py-3 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-extrabold uppercase flex items-center justify-center gap-2 no-underline shadow-sm transition-colors">
+              ${T('Pay Now · Card / Apple Pay →', 'ชำระตอนนี้ · บัตร / Apple Pay →', 'Şimdi Öde · Kart / Apple Pay →')}
+            </a>
+            <div class="text-[11px] text-stone-600 leading-snug">
+              ${T('Opens Beam secure checkout (Visa, Mastercard, Apple Pay). Return here after paying — your pickup number appears automatically.', 'เปิดหน้าชำระเงินปลอดภัย Beam (Visa, Mastercard, Apple Pay) หลังชำระเสร็จกลับมาหน้านี้ หมายเลขรับอาหารจะขึ้นอัตโนมัติ', 'Güvenli Beam ödeme sayfası açılır (Visa, Mastercard, Apple Pay). Ödeme sonrası buraya dönün — sıra numaranız otomatik görünür.')}
+            </div>
+            <div class="text-[11px] font-bold text-stone-600">${T('Time left to pay', 'เวลาที่เหลือในการชำระ')}: <span id="orderCountdown" class="tabular text-[#B91C1C]">${mmss(orderLeft())}</span></div>
+          </div>`;
+        } else {
+          const qr = o.qr_png
+            ? `<img src="data:image/png;base64,${escapeHtml(o.qr_png)}" alt="PromptPay QR" class="block w-full h-auto" />`
+            : (Array.isArray(o.qr) ? qrSvg(o.qr) : '');
+          payBox = `<div class="p-4 rounded-2xl bg-white border border-stone-200 text-center space-y-3">
+            <div class="text-xs font-extrabold uppercase text-stone-800">${T('Scan to pay with PromptPay', 'สแกนจ่ายด้วยพร้อมเพย์')}</div>
+            <div class="mx-auto w-56 max-w-full p-2.5 rounded-2xl bg-white border-2 border-[#1D4ED8]">${qr}</div>
+            <div class="font-display text-4xl font-black text-[#D62828] tabular leading-none">${Number(o.total) || 0} ฿</div>
+            ${o.pp_name || o.pp_id ? `<div class="text-xs text-stone-700">${T('Pay to', 'ชื่อบัญชี')}: <strong>${escapeHtml(o.pp_name || '')}</strong>${o.pp_id ? ` <span class="text-stone-500 tabular">(${escapeHtml(o.pp_id)})</span>` : ''}</div>` : ''}
+            <ol class="text-left text-[11.5px] text-stone-600 leading-snug space-y-1 list-decimal pl-5">
+              <li>${T('Open your banking app and choose Scan / QR.', 'เปิดแอปธนาคาร แล้วเลือก สแกน / QR')}</li>
+              <li>${T('The amount is already filled in — check the name and confirm.', 'ยอดเงินถูกกรอกให้แล้ว — ตรวจสอบชื่อบัญชีแล้วกดยืนยัน')}</li>
+              <li>${o.auto
+                ? T('Keep this page open: it shows your pickup number by itself once the payment arrives.', 'เปิดหน้านี้ค้างไว้: ระบบจะแสดงหมายเลขรับอาหารให้อัตโนมัติเมื่อยอดเข้า')
+                : T('Keep this page open: our team confirms the payment and your pickup number appears here.', 'เปิดหน้านี้ค้างไว้: ร้านจะยืนยันยอด แล้วหมายเลขรับอาหารจะแสดงที่นี่')}</li>
+            </ol>
+            ${Array.isArray(o.qr) ? `<button type="button" onclick="saveQr()" class="min-h-[40px] w-full rounded-full bg-stone-100 border border-stone-200 text-stone-800 text-xs font-extrabold cursor-pointer">${T('On this phone? Save the QR image', 'ใช้มือถือเครื่องนี้? บันทึกรูป QR')}</button>` : ''}
+            <div class="text-[11px] font-bold text-stone-600">${T('Time left to pay', 'เวลาที่เหลือในการชำระ')}: <span id="orderCountdown" class="tabular text-[#B91C1C]">${mmss(orderLeft())}</span></div>
+          </div>`;
+        }
       }
 
       const lines = (o.lines || []).map(ln => {
@@ -4367,8 +4418,17 @@
         toast(T('Could not cancel. Check your connection and try again.', 'ยกเลิกไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'));
       }
     }
-    /* A reload (or coming back from the banking app in a new tab) picks the running order up again. */
+    /* A reload (or returning from Beam / banking app via ?order=<token>) picks the running order up again. */
     async function restoreOrder() {
+      const qTok = new URLSearchParams(window.location.search).get('order') || '';
+      if (qTok && /^[A-Za-z0-9_-]{16,64}$/.test(qTok)) {
+        lsSet(ORDER_KEY, qTok);
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.delete('order');
+          window.history.replaceState({}, '', u.toString());
+        } catch (_e) {}
+      }
       const tok = lsGet(ORDER_KEY);
       if (!tok || !HAS_API || order) return;
       try {
@@ -4378,36 +4438,36 @@
         if (!ACTIVE_STATES.includes(o.status)) {
           lsSet(ORDER_KEY, '');
           /* An order that timed out or was closed is shown once more instead of vanishing: a guest who has just
-             paid by PromptPay must not come back to an empty bag with no explanation. A picked-up order is not shown. */
+             paid online must not come back to an empty bag with no explanation. A picked-up order is not shown. */
           if (['expired', 'rejected', 'cancelled'].includes(o.status)) {
             setOrder(o, true);
             lsSet(ORDER_KEY, '');   /* shown once; the next reload starts clean */
-            if (o.pay === 'promptpay' && o.status === 'expired') {
+            if ((o.pay === 'promptpay' || o.pay === 'card') && o.status === 'expired') {
               toast(T('This order timed out. If you already paid, show your transfer slip at the counter — we will make it right.',
                 'ออเดอร์นี้หมดเวลาแล้ว หากโอนเงินแล้ว กรุณาแสดงสลิปที่เคาน์เตอร์ ทางร้านจะดูแลให้'));
             }
           }
           return;
         }
-        setOrder(o, o.status === 'pay' || o.status === 'wait');
-        if (o.status !== 'pay' && o.status !== 'wait') renderOrderView();
+        setOrder(o, Boolean(qTok) || o.status === 'pay' || o.status === 'wait');
+        if (!qTok && o.status !== 'pay' && o.status !== 'wait') renderOrderView();
       } catch (_e) { /* offline: nothing to show yet */ }
     }
 
-    /* Structured data for search engines, built from the same CONFIG the page shows. */
-    (function injectStructuredData() {
-      const s = document.createElement('script');
-      s.type = 'application/ld+json';
-      s.textContent = JSON.stringify({
+    /* Keep static JSON-LD in <head> synced with runtime CONFIG overrides (e.g. from /admin). */
+    (function syncStructuredData() {
+      const el = document.getElementById('ieStructuredData');
+      if (!el) return;
+      el.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FastFoodRestaurant',
         name: 'Istanbul Express',
-        servesCuisine: ['Turkish', 'Döner Kebab'],
+        alternateName: 'อิสตันบูล เอ็กซ์เพรส เคบับตุรกี กรุงเทพฯ',
+        servesCuisine: ['Turkish', 'Döner Kebab', 'Halal'],
         priceRange: '฿฿',
         address: { '@type': 'PostalAddress', streetAddress: CONFIG.address, addressLocality: 'Bangkok', addressCountry: 'TH' },
         openingHours: `Mo-Su ${CONFIG.hoursOpen}-${CONFIG.hoursClose}`
       });
-      document.head.appendChild(s);
     })();
 
     document.getElementById('coName').value = lsGet('ie_name');
