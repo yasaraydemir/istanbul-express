@@ -29,7 +29,7 @@
           !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
           !ls.getItem('ie_order') && !q.get('order') && Date.now() - (+ls.getItem('ie_intro_ts') || 0) >= INTRO_EVERY_MS);
         if (!ok || !w.WebGL2RenderingContext) return;
-        var v = '24', b = 'intro/';
+        var v = '25', b = 'intro/';
         w.__IE_INTRO = 1; w.__IE_INTRO_V = v;
         h.classList.add('ie-intro-on');
         /* Intro textures: desktop and tablet get the 1.5x colour pair, phones the light one. */
@@ -482,7 +482,7 @@
                 <span class="text-[#FACC15]"> <span data-cms="s0_h1_gold">FROM TÜRKİYE</span></span>
               </h1>
               <p class="text-[11px] sm:text-[12.5px] font-semibold tracking-wide text-[#FFFBEB]/95 mt-2 hero-text-shadow leading-snug">
-                <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_mid">Toasted Sesame Tombik</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_right">House-Made Signature Sauces</span>
+                <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_mid">Stacked Fresh Every Morning</span> <span class="text-[#FACC15] mx-1">&bull;</span> <span data-cms="s0_sub_right">House-Made Signature Sauces</span>
               </p>
               <div class="mt-2">
                 <span data-cms="s0_zero_badge" class="inline-flex items-center px-3 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 text-[10px] font-extrabold uppercase tracking-wider text-[#FDE047]">
@@ -503,7 +503,7 @@
                     <span class="text-[#FACC15]"> <span data-cms="s0_h1_gold">FROM TÜRKİYE</span></span>
                   </div>
                   <p style="font-size:clamp(9.5px,.94vw,12.5px)" class="font-semibold tracking-wide text-[#FFFBEB]/95 mt-1 max-w-xl mx-auto hero-text-shadow">
-                    <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span id="heroTagMid" data-cms="s0_sub_mid" data-no-i18n>Toasted Sesame Tombik</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span data-cms="s0_sub_right">House-Made Signature Sauces</span>
+                    <span data-cms="s0_sub_left">Fire-Carved Chicken Döner</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span id="heroTagMid" data-cms="s0_sub_mid" data-no-i18n>Stacked Fresh Every Morning</span> <span class="text-[#FACC15] mx-1.5">&bull;</span> <span data-cms="s0_sub_right">House-Made Signature Sauces</span>
                   </p>
                   <div class="mt-1 hidden lg:block">
                     <span data-cms="s0_zero_badge" style="font-size:clamp(8.5px,.84vw,11px)" class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-[#180706]/90 border border-[#FACC15]/45 font-extrabold uppercase tracking-wider text-[#FDE047] shadow-xs">
@@ -1642,6 +1642,7 @@
       'AUTHENTIC DÖNER': 'เคบับต้นตำรับ',
       'FROM TÜRKİYE': 'จากตุรกี',
       'Fire-Carved Chicken Döner': 'เคบับไก่ย่างไฟ สไลซ์สดจากแท่ง',
+      'Stacked Fresh Every Morning': 'เรียงเนื้อสดใหม่ทุกเช้า',
       'Toasted Sesame Tombik': 'ขนมปังงาทอมบิกย่างกรอบ',
       '100% Beef Sultan Köfte': 'มีทบอลสุลต่านเนื้อวัวแท้ 100%',
       'House-Made Signature Sauces': 'ซอสโฮมเมดสูตรร้าน',
@@ -1784,6 +1785,7 @@
       "FROM TÜRKİYE": "TÜRKİYE'DEN",
       "Fire-Carved Chicken Döner": "Ateşte Pişen Tavuk Döner",
       "Toasted Sesame Tombik": "Kızarmış Susamlı Tombik",
+      "Stacked Fresh Every Morning": "Her Sabah Taze Şiş",
       "House-Made Signature Sauces": "Ev Yapımı İmza Soslar",
       "0% Service Charge • Store Prices Direct": "%0 Servis Ücreti • Dükkân Fiyatına",
       "MIN. 100G GRILLED MEAT": "EN AZ 100 G TAVUK DÖNER",
@@ -2523,7 +2525,7 @@
         setText('heroPillSub' + i, T(p.sub, p.sub_th));
         setText('heroTagName' + i, T(p.en, p.th));
       });
-      setText('heroTagMid', T('Toasted Sesame Tombik', 'ขนมปังงาทอมบิกย่างกรอบ'));
+      setText('heroTagMid', T('Stacked Fresh Every Morning', 'เรียงเนื้อสดใหม่ทุกเช้า', 'Her Sabah Taze Şiş'));
       const pillarKofte = document.getElementById('pillarKofte');
       if (pillarKofte) { pillarKofte.classList.toggle('hidden', !withKofte); pillarKofte.classList.toggle('flex', withKofte); }
       const pillarCombo = document.getElementById('pillarCombo');

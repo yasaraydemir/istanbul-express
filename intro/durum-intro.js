@@ -48,8 +48,10 @@
     sub: 'ห่อแป้งย่างร้อนๆ',
     hint: COARSE ? 'กดค้างเพื่อดูข้างใน' : 'คลิกค้างเพื่อดูข้างใน',
     keep: 'กดค้างไว้…',
-    hintDown: 'ลากลงเพื่อเปิดดูข้างใน',
-    hintSide: 'ลากไปทางขวาเพื่อเปิดดูข้างใน',
+    hintDown: COARSE ? 'ปัดลงเพื่อเปิดดูข้างใน ↓' : 'คลิกค้างแล้วลากลง ↓',
+    hintSide: COARSE ? 'ปัดไปทางขวาเพื่อเปิดดูข้างใน →' : 'คลิกค้างแล้วลากไปทางขวา →',
+    zipTagDown: COARSE ? 'ปัดลง' : 'ลากลง',
+    zipTagSide: COARSE ? 'ปัดขวา' : 'ลากขวา',
     keepZip: 'ลากต่อไป…',
     letGo: 'ปล่อยเพื่อเปิด',
     done: 'ยินดีต้อนรับสู่ Istanbul Express',
@@ -61,8 +63,10 @@
     sub: 'Preste kızarmış · sıcak servis',
     hint: COARSE ? 'İçine bakmak için basılı tutun' : 'İçine bakmak için tıklayıp basılı tutun',
     keep: 'Basılı tutun…',
-    hintDown: 'Açmak için aşağı sürükleyin',
-    hintSide: 'Açmak için sağa sürükleyin',
+    hintDown: COARSE ? 'Parmağınla aşağı kaydır ↓' : 'Fareyle aşağı sürükle ↓',
+    hintSide: COARSE ? 'Parmağınla sağa kaydır →' : 'Fareyle sağa sürükle →',
+    zipTagDown: COARSE ? 'KAYDIR' : 'SÜRÜKLE',
+    zipTagSide: COARSE ? 'KAYDIR' : 'SÜRÜKLE',
     keepZip: 'Devam edin…',
     letGo: 'Açmak için bırakın',
     done: "Istanbul Express'e hoş geldiniz",
@@ -74,8 +78,10 @@
     sub: 'Flat-pressed · served hot',
     hint: COARSE ? 'Press & hold to look inside' : 'Click & hold to look inside',
     keep: 'Keep holding…',
-    hintDown: 'Drag down to unwrap',
-    hintSide: 'Drag right to unwrap',
+    hintDown: COARSE ? 'Swipe down to unwrap ↓' : 'Click & drag down to unwrap ↓',
+    hintSide: COARSE ? 'Swipe right to unwrap →' : 'Click & drag right to unwrap →',
+    zipTagDown: COARSE ? 'SWIPE' : 'DRAG',
+    zipTagSide: COARSE ? 'SWIPE' : 'DRAG',
     keepZip: 'Keep going…',
     letGo: 'Let go to open',
     done: 'Welcome to Istanbul Express',
@@ -140,21 +146,23 @@
     '.iei-skip:hover{background:rgba(214,40,40,.85);border-color:transparent}' +
     '.iei-skip:focus-visible{outline:3px solid #FACC15;outline-offset:2px}' +
     '.iei-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;' +
-    'padding:0 18px calc(env(safe-area-inset-bottom,0px) + 20px);pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .6s ease .25s,transform .6s ease .25s}' +
+    'padding:0 18px calc(env(safe-area-inset-bottom,0px) + 28px);pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .6s ease .25s,transform .6s ease .25s}' +
     '#ieIntro.iei-on .iei-bottom{opacity:1;transform:none}' +
     '.iei-sub{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FACC15}' +
     '.iei-title{font-family:"Oswald","Segoe UI Black","Arial Black",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;' +
-    'font-size:clamp(24px,6vw,44px);line-height:1.05;text-shadow:0 2px 0 rgba(74,6,4,.92),0 8px 24px rgba(0,0,0,.5)}' +
+    'font-size:clamp(22px,4.5vw,40px);line-height:1.05;text-shadow:0 2px 0 rgba(74,6,4,.92),0 8px 24px rgba(0,0,0,.5)}' +
     '#ieIntro[lang=th] .iei-title{font-family:"Kanit","Oswald","Leelawadee UI",sans-serif;letter-spacing:0;line-height:1.25}' +
     '#ieIntro[lang=th] .iei-sub{letter-spacing:.02em}' +
-    '.iei-hint{display:flex;align-items:center;gap:12px;margin-top:8px;font-weight:700;font-size:14px;line-height:1.25;text-shadow:0 1px 6px rgba(0,0,0,.7)}' +
-    '.iei-ring{position:relative;width:50px;height:50px;flex:none}' +
+    '.iei-hint{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:7px 18px 7px 9px;border-radius:999px;' +
+    'background:rgba(23,8,6,.86);border:1.5px solid rgba(250,204,21,.85);box-shadow:0 8px 24px rgba(0,0,0,.55);' +
+    'font-weight:800;font-size:14px;letter-spacing:.02em;line-height:1.2;color:#FFFBEB;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}' +
+    '.iei-ring{position:relative;width:36px;height:36px;flex:none}' +
     '.iei-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}' +
     '.iei-ring circle{fill:none;stroke-width:4}' +
-    '.iei-ring .b{stroke:rgba(255,255,255,.2)}' +
+    '.iei-ring .b{stroke:rgba(255,255,255,.22)}' +
     '.iei-ring .f{stroke:#FACC15;stroke-linecap:round}' +
-    '.iei-ring i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;' +
-    'box-shadow:0 0 0 5px rgba(255,255,255,.2);animation:ieiTap 1.5s ease-in-out infinite}' +
+    '.iei-ring i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FACC15;' +
+    'box-shadow:0 0 0 4px rgba(250,204,21,.25);animation:ieiTap 1.5s ease-in-out infinite}' +
     '#ieIntro.iei-down .iei-ring i,#ieIntro.iei-done .iei-ring i{animation:none;background:#FACC15;box-shadow:0 0 14px 3px rgba(250,204,21,.7)}' +
     '@keyframes ieiTap{0%,100%{transform:scale(1)}45%{transform:scale(.62)}}' +
     '.iei-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}' +
@@ -165,11 +173,16 @@
     'font-weight:800;font-size:12px;line-height:1.15;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s ease;' +
     '-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);will-change:transform}' +
     '.iei-lab.on{opacity:1}' +
-    '.iei-zip{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(23,8,6,.66);' +
-    'border:2px solid #FACC15;box-shadow:0 0 18px 4px rgba(250,204,21,.42);display:flex;align-items:center;justify-content:center;' +
+    '.iei-zip{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(23,8,6,.78);' +
+    'border:2px solid #FACC15;box-shadow:0 0 20px 5px rgba(250,204,21,.48);display:flex;align-items:center;justify-content:center;' +
     'pointer-events:none;opacity:0;transition:opacity .3s ease;will-change:transform}' +
     '.iei-zip.on{opacity:1}' +
     '.iei-zip svg{width:24px;height:24px;animation:ieiNudge 1.1s ease-in-out infinite}' +
+    '.iei-zip-tag{position:absolute;left:0;top:0;padding:4px 10px;border-radius:999px;background:#FACC15;color:#170806;' +
+    'font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45);' +
+    'pointer-events:none;opacity:0;transition:opacity .25s ease;will-change:transform}' +
+    '.iei-zip-tag.on{opacity:1}' +
+    '#ieIntro.iei-down .iei-zip-tag{opacity:0}' +
     '#ieIntro.iei-down .iei-zip svg{animation:none}' +
     '@keyframes ieiNudge{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}' +
     '.iei-pulse{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none;opacity:0;transition:opacity .4s ease}' +
@@ -177,7 +190,7 @@
     '.iei-pulse:before,.iei-pulse:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);animation:ieiPulse 1.7s ease-out infinite}' +
     '.iei-pulse:after{animation-delay:.85s}' +
     '@keyframes ieiPulse{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.15);opacity:0}}' +
-    '@media (max-height:520px){.iei-title{font-size:22px}.iei-sub{display:none}.iei-hint{margin-top:2px}.iei-ring{width:40px;height:40px}}';
+    '@media (max-height:560px){.iei-bottom{padding-bottom:14px;gap:4px}.iei-title{font-size:20px}.iei-sub{display:none}.iei-hint{margin-top:2px;font-size:12.5px;padding:5px 14px 5px 8px}.iei-ring{width:30px;height:30px}}';
 
   var styleEl = D.createElement('style');
   styleEl.textContent = css;
@@ -197,6 +210,7 @@
     '<div class="iei-pulse" aria-hidden="true"></div>' +
     '<div class="iei-zip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6l7 7 7-7M5 12l7 7 7-7" fill="none" stroke="#FACC15" ' +
     'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+    '<div class="iei-zip-tag" aria-hidden="true"></div>' +
     '<div class="iei-top"><img class="iei-logo" alt="Istanbul Express" src="' + ROOT + 'logos/istanbul_express_tek_satir_1000.png">' +
     '<button type="button" class="iei-skip"></button></div>' +
     '<div class="iei-bottom"><div class="iei-sub"></div><div class="iei-title"></div>' +
@@ -206,6 +220,7 @@
   var svg = root.querySelector('.iei-lines');
   var pulseEl = root.querySelector('.iei-pulse');
   var zipEl = root.querySelector('.iei-zip');
+  var zipTagEl = root.querySelector('.iei-zip-tag');
   var skipBtn = root.querySelector('.iei-skip');
   var hintEl = root.querySelector('.iei-hint-t');
   var ringF = root.querySelector('.iei-ring .f');
@@ -289,6 +304,7 @@
     root.classList.add('iei-out');
     pulseEl.classList.remove('on');
     zipEl.classList.remove('on');
+    zipTagEl.classList.remove('on');
     setTimeout(teardown, fast ? 320 : 760);
   }
   function bail() { markSeen(); teardown(); }
@@ -324,6 +340,7 @@
     Cy = top + ah / 2 - (sphi * ox + cphi * oy) * scBase;
     labels.forEach(function (l) { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; });
     S.land = t > 0.5;
+    if (zipTagEl) zipTagEl.textContent = S.land ? (T.zipTagSide + ' →') : (T.zipTagDown + ' ↓');
     if (!S.down && !S.key && (S.phase === 'play' || S.phase === 'load')) hintEl.textContent = hintText();
   }
   function toScreen(x, y) {
@@ -840,6 +857,9 @@
       var showZip = S.phase === 'play' && kin > 0.6;
       if (showZip !== zipEl.classList.contains('on')) zipEl.classList.toggle('on', showZip);
       if (showZip) zipEl.style.transform = 'translate(' + zh[0].toFixed(1) + 'px,' + zh[1].toFixed(1) + 'px) rotate(' + (phi * 180 / Math.PI - 90).toFixed(1) + 'deg)';
+      var showTag = showZip && !S.everDown;
+      if (showTag !== zipTagEl.classList.contains('on')) zipTagEl.classList.toggle('on', showTag);
+      if (showTag) zipTagEl.style.transform = 'translate(' + (zh[0] + (S.land ? 32 : -zipTagEl.offsetWidth / 2)).toFixed(1) + 'px,' + (zh[1] + (S.land ? -12 : -52)).toFixed(1) + 'px)';
     }
     if (pulseEl.classList.contains('on')) {
       var tp = ZIP ? zh : toScreen(TEASE[0], TEASE[1]);
