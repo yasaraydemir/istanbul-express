@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#24150E" />
+<title>ISTANBUL EXPRESS — Menu, Location &amp; Reviews</title>
+<link rel="icon" href="../logos/favicon_48.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kanit:wght@600;700&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --espresso: #24150E;
+    --cream: #EFE0C4;
+    --cream-light: #FAF6EE;
+    --red: #D62828;
+    --gold: #F7B500;
+    --text: #24150E;
+    --muted: #6E584B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(214, 40, 40, 0.22) 0%, rgba(36, 21, 14, 0) 68%),
+      linear-gradient(180deg, #2B1710 0%, #180C07 100%);
+    color: var(--cream);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px 28px;
+  }
+  html[lang="th"] body { font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif; }
+  .shell {
+    width: 100%;
+    max-width: 450px;
+    background: var(--cream-light);
+    color: var(--text);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    border: 1.5px solid rgba(247, 181, 0, 0.42);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero {
+    background:
+      radial-gradient(ellipse 75% 85% at 50% 100%, rgba(214, 40, 40, 0.24) 0%, transparent 72%),
+      linear-gradient(180deg, #2C1810 0%, #1C0F0A 100%);
+    color: var(--cream);
+    padding: 18px 22px 24px;
+    text-align: center;
+    border-bottom: 4px solid var(--red);
+  }
+  .top-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+  .lang-bar {
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(239, 224, 196, 0.22);
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: #E7D5B6;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--espresso);
+  }
+  .logo {
+    width: 186px;
+    max-width: 62%;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  .subtitle {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #E7D5B6;
+    line-height: 1.4;
+  }
+  .badges {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(247, 181, 0, 0.14);
+    border: 1px solid rgba(247, 181, 0, 0.44);
+    color: var(--gold);
+  }
+  .content {
+    padding: 20px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    padding: 15px 16px;
+    border-radius: 15px;
+    font-weight: 800;
+    font-size: 15px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    border: 1.5px solid transparent;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary {
+    background: linear-gradient(135deg, #D62828 0%, #B91C1C 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(214, 40, 40, 0.28);
+  }
+  .btn.secondary {
+    background: #FFFFFF;
+    color: var(--text);
+    border-color: #E3D7C3;
+    box-shadow: 0 4px 12px rgba(36, 21, 14, 0.05);
+  }
+  .btn.secondary:hover { border-color: var(--gold); }
+  .btn .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn .sub {
+    display: block;
+    font-size: 11.8px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  .btn.secondary .sub { color: var(--muted); opacity: 1; }
+  .icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .primary .icon-box { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+  .secondary .icon-box { background: #F5ECDC; color: var(--espresso); }
+  .review-block {
+    background: #F3E8D5;
+    border: 1.5px solid #DECAA8;
+    border-radius: 16px;
+    padding: 15px 14px 14px;
+    margin-top: 2px;
+  }
+  .review-title {
+    font-family: 'Oswald', 'Kanit', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--espresso);
+    margin-bottom: 3px;
+    text-align: center;
+  }
+  html[lang="th"] .review-title { font-family: 'Kanit', sans-serif; text-transform: none; letter-spacing: 0; font-size: 16px; }
+  .review-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .rbtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 13px 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13.5px;
+    text-align: center;
+    border: 1.5px solid transparent;
+    background: #FFFFFF;
+    color: var(--text);
+    box-shadow: 0 3px 10px rgba(36, 21, 14, 0.06);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .rbtn:hover { transform: translateY(-1px); }
+  .rbtn.google { border-color: #D5E3FB; }
+  .rbtn.wongnai { border-color: #C3E8F9; }
+  .rbtn.google:hover { border-color: #4285F4; }
+  .rbtn.wongnai:hover { border-color: #00A5E3; }
+  .rbtn-head { display: inline-flex; align-items: center; gap: 6px; }
+  .rbtn .rsub { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .rbtn.disabled, .btn.disabled { opacity: 0.72; cursor: pointer; }
+  .foot {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 0 18px 18px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1B100B;
+    color: #FAF4E8;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    border: 1px solid rgba(247, 181, 0, 0.55);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="top-row">
+        <div class="lang-bar" role="group" aria-label="Language">
+          <button class="lang-btn" id="btnEn" type="button">EN</button>
+          <button class="lang-btn" id="btnTh" type="button">ไทย</button>
+          <button class="lang-btn" id="btnTr" type="button">TR</button>
+        </div>
+      </div>
+      <img class="logo" src="../kucuk/logos/istanbul_express_uzun_1000.webp" alt="ISTANBUL EXPRESS" />
+      <p class="subtitle" data-i18n="heroSub">Real Turkish Chicken Döner · Bangkok</p>
+      <div class="badges">
+        <span class="badge" data-i18n="b1">100% HALAL CHICKEN</span>
+        <span class="badge" data-i18n="b2">NO PORK · NO LARD</span>
+        <span class="badge" id="hoursBadge">11:30 – 02:00</span>
+      </div>
+    </header>
+
+    <section class="content">
+      <a class="btn primary" id="linkMenu" href="../">
+        <span class="left">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          <span>
+            <span data-i18n="menuTitle">Full Menu &amp; Counter Pickup</span>
+            <span class="sub" data-i18n="menuSub">In-store prices · Fresh off the spit</span>
+          </span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+
+      <a class="btn secondary" id="linkMaps" href="#">
+        <span class="left">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span>
+            <span data-i18n="mapsTitle">Find Our Shop (Google Maps)</span>
+            <span class="sub" data-i18n="mapsSub">Directions, opening hours &amp; photos</span>
+          </span>
+        </span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+
+      <div class="review-block">
+        <div class="review-title" data-i18n="revTitle">How was your döner?</div>
+        <div class="review-sub" data-i18n="revSub">Share your experience on Google or Wongnai</div>
+        <div class="review-grid">
+          <a class="rbtn google" id="linkGoogleRev" href="#">
+            <span class="rbtn-head">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Google Maps</span>
+            </span>
+            <span class="rsub" data-i18n="gSub">Review on Google</span>
+          </a>
+          <a class="rbtn wongnai" id="linkWongnaiRev" href="#">
+            <span class="rbtn-head">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#00A5E3"/>
+                <path d="M6.4 8.2h2.3l1.4 5.2 1.3-4.6h1.2l1.3 4.6 1.4-5.2h2.3l-2.5 8.1h-2.1l-1-3.8-1 3.8H8.9L6.4 8.2Z" fill="#FFFFFF"/>
+              </svg>
+              <span>Wongnai</span>
+            </span>
+            <span class="rsub" data-i18n="wSub">Review on Wongnai</span>
+          </a>
+        </div>
+      </div>
+
+      <a class="btn secondary" id="linkIg" href="#" target="_blank" rel="noopener">
+        <span class="left">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span>
+            <span id="igHandle">@istanbulexpress.bkk</span>
+            <span class="sub" data-i18n="igSub">Follow our kitchen on Instagram</span>
+          </span>
+        </span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </section>
+
+    <footer class="foot" data-i18n="foot">
+      ISTANBUL EXPRESS · Original Turkish Recipe · Bangkok
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../links.js"></script>
+  <script>
+    (function () {
+      const cfg = window.IE_LINKS || {};
+      const COPY = {
+        en: {
+          heroSub: 'Real Turkish Chicken Döner · Bangkok',
+          b1: '100% HALAL CHICKEN',
+          b2: 'NO PORK · NO LARD',
+          menuTitle: 'Full Menu & Counter Pickup',
+          menuSub: 'In-store prices · Fresh off the spit',
+          mapsTitle: 'Find Our Shop (Google Maps)',
+          mapsSub: 'Directions, opening hours & photos',
+          revTitle: 'How was your döner?',
+          revSub: 'Share your experience on Google or Wongnai',
+          gSub: 'Review on Google',
+          wSub: 'Review on Wongnai',
+          igSub: 'Follow our kitchen on Instagram',
+          foot: 'ISTANBUL EXPRESS · Original Turkish Recipe · Bangkok',
+          soon: 'Link goes live on opening day'
+        },
+        th: {
+          heroSub: 'เคบับไก่ตุรกีแท้ · กรุงเทพฯ',
+          b1: 'ไก่ฮาลาล 100%',
+          b2: 'ไม่มีหมู · ไม่มีน้ำมันหมู',
+          menuTitle: 'ดูเมนูทั้งหมดและสั่งรับหน้าร้าน',
+          menuSub: 'ราคาหน้าร้าน · หั่นสดร้อนๆ จากเตา',
+          mapsTitle: 'แผนที่ร้าน (Google Maps)',
+          mapsSub: 'เส้นทางมาร้าน เวลาเปิด-ปิด และรูปภาพ',
+          revTitle: 'เคบับวันนี้เป็นอย่างไรบ้าง?',
+          revSub: 'ร่วมรีวิวประสบการณ์ของคุณบน Google หรือ Wongnai',
+          gSub: 'รีวิวบน Google',
+          wSub: 'รีวิวบน Wongnai',
+          igSub: 'ติดตามข่าวสารร้านบน Instagram',
+          foot: 'ISTANBUL EXPRESS · สูตรต้นตำรับตุรกี · กรุงเทพฯ',
+          soon: 'ลิงก์จะเปิดใช้งานในวันเปิดร้าน'
+        },
+        tr: {
+          heroSub: 'Gerçek Türk Tavuk Döneri · Bangkok',
+          b1: '%100 HELAL TAVUK',
+          b2: 'DOMUZ ETİ YOK',
+          menuTitle: 'Tüm Menü ve Gel-Al Sipariş',
+          menuSub: 'Dükkân fiyatları · Şişten taze kesim',
+          mapsTitle: 'Dükkân Konumu (Google Maps)',
+          mapsSub: 'Yol tarifi, çalışma saatleri ve fotoğraflar',
+          revTitle: 'Dönerimiz nasıldı?',
+          revSub: 'Deneyiminizi Google veya Wongnai üzerinden paylaşın',
+          gSub: 'Google Yorumu',
+          wSub: 'Wongnai Yorumu',
+          igSub: 'Instagram hesabımızı takip et',
+          foot: 'ISTANBUL EXPRESS · Orijinal Türk Tarifi · Bangkok',
+          soon: 'Bağlantı açılış günü aktif olacak'
+        }
+      };
+
+      const saved = (function () { try { return localStorage.getItem('ie_lang') || ''; } catch (_e) { return ''; } })();
+      const nav = (navigator.language || '').toLowerCase();
+      let lang = COPY[saved] ? saved : (nav.startsWith('th') ? 'th' : nav.startsWith('tr') ? 'tr' : 'en');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function setLang(l) {
+        lang = COPY[l] ? l : 'en';
+        try { localStorage.setItem('ie_lang', lang); } catch (_e) {}
+        document.documentElement.lang = lang;
+        document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+        document.getElementById('btnTh').classList.toggle('active', lang === 'th');
+        document.getElementById('btnTr').classList.toggle('active', lang === 'tr');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (COPY[lang][k]) el.textContent = COPY[lang][k];
+        });
+      }
+
+      function bindLink(id, url) {
+        const el = document.getElementById(id);
+        if (url) {
+          el.href = url;
+          el.target = '_blank';
+          el.rel = 'noopener';
+        } else {
+          el.classList.add('disabled');
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(COPY[lang].soon);
+          });
+        }
+      }
+
+      if (cfg.hours) document.getElementById('hoursBadge').textContent = cfg.hours;
+      if (cfg.menuUrl) document.getElementById('linkMenu').href = cfg.menuUrl;
+      if (cfg.instagramHandle) document.getElementById('igHandle').textContent = cfg.instagramHandle;
+
+      bindLink('linkMaps', cfg.googleMapsUrl);
+      bindLink('linkGoogleRev', cfg.googleReviewUrl);
+      bindLink('linkWongnaiRev', cfg.wongnaiReviewUrl);
+      bindLink('linkIg', cfg.instagramUrl);
+
+      document.getElementById('btnEn').addEventListener('click', () => setLang('en'));
+      document.getElementById('btnTh').addEventListener('click', () => setLang('th'));
+      document.getElementById('btnTr').addEventListener('click', () => setLang('tr'));
+      setLang(lang);
+    })();
+  </script>
+</body>
+</html>

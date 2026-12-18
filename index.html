@@ -198,6 +198,176 @@
     }
     .co-input:focus { outline: 3px solid #FACC15; outline-offset: 1px; border-color: #24150E; }
     .co-input::placeholder { color: #a8a29e; font-weight: 500; }
+    /* Slide 01 seamless edge blend at any monitor width */
+    .hero-s1-bg {
+      background: linear-gradient(180deg, #42030B 0%, #390208 10%, #2B0103 23.1%, #81141A 23.6%, #85161D 40%, #8C1920 60%, #951C25 80%, #A2202E 100%);
+    }
+    .hero-s1-img {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 1.2%, #000 98.8%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 1.2%, #000 98.8%, transparent 100%);
+    }
+    .hero-s1-bar {
+      background: linear-gradient(180deg, #A2202E 0%, #7E131F 100%);
+    }
+    /* Slide 02: Flagship Value Combo Meals Showcase */
+    .combo-slide-stage {
+      background:
+        radial-gradient(ellipse 64% 78% at 72% 48%, rgba(214, 40, 40, 0.42) 0%, rgba(122, 20, 27, 0.22) 48%, transparent 78%),
+        radial-gradient(ellipse 46% 58% at 18% 18%, rgba(247, 181, 0, 0.14) 0%, transparent 65%),
+        linear-gradient(135deg, #1B0B08 0%, #3B0E10 52%, #7A141C 100%);
+    }
+    .combo-slide-inner {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: clamp(56px, 6.5vh, 92px) clamp(56px, 5vw, 88px) 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .combo-slide-h2 {
+      font-size: clamp(32px, 4.1vw, 66px);
+      line-height: 0.96;
+      letter-spacing: 0.015em;
+    }
+    .combo-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .combo-tile {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 22px 46px rgba(14, 4, 4, 0.48);
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .combo-tile:hover {
+      transform: translateY(-4px);
+      border-color: #FACC15;
+      box-shadow: 0 28px 54px rgba(14, 4, 4, 0.62);
+    }
+    .combo-tile--hero {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .combo-tile-media {
+      position: relative;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+    }
+    .combo-tile--hero .combo-tile-media {
+      width: 60%;
+      aspect-ratio: 16 / 10;
+      padding: 10px 14px;
+    }
+    .combo-tile:not(.combo-tile--hero) .combo-tile-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+    }
+    .combo-tile-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .combo-tile-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #D62828;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .combo-tile-bar {
+      background: #1C0D09;
+      color: #FFFFFF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 2px solid rgba(250, 204, 21, 0.28);
+    }
+    .combo-tile--hero .combo-tile-bar {
+      width: 40%;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 22px;
+      border-top: 0;
+      border-left: 2px solid rgba(250, 204, 21, 0.3);
+      gap: 10px;
+    }
+    .combo-tile-name {
+      font-family: 'Oswald', 'Kanit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.12;
+      color: #FFFFFF;
+    }
+    .combo-tile--hero .combo-tile-name {
+      font-size: clamp(20px, 1.9vw, 28px);
+    }
+    .combo-tile-sub {
+      font-size: 11.5px;
+      color: #E7D5B6;
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+    .combo-tile-price {
+      flex-shrink: 0;
+      background: #FACC15;
+      color: #1C0D09;
+      font-family: 'Oswald', 'Kanit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-tile--hero .combo-tile-price {
+      font-size: 22px;
+      padding: 6px 15px;
+    }
+    @media (max-width: 1023px) {
+      .combo-slide-inner {
+        grid-template-columns: 1fr;
+        padding: 58px 28px 28px;
+        gap: 20px;
+      }
+      .combo-tile--hero .combo-tile-media { width: 54%; aspect-ratio: 4 / 3; }
+      .combo-tile--hero .combo-tile-bar { width: 46%; padding: 14px 16px; }
+    }
+    @media (max-width: 639px) {
+      .combo-slide-inner { padding: 54px 16px 20px; gap: 14px; }
+      .combo-slide-h2 { font-size: 28px; }
+      .combo-tile-secondary { display: none; }
+      .combo-tile--hero { flex-direction: column; }
+      .combo-tile--hero .combo-tile-media { width: 100%; aspect-ratio: 16 / 10; }
+      .combo-tile--hero .combo-tile-bar { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; border-left: 0; border-top: 2px solid rgba(250, 204, 21, 0.3); padding: 12px 14px; }
+      .combo-tile--hero .combo-tile-name { font-size: 17px; }
+      .combo-tile--hero .combo-tile-price { font-size: 16px; padding: 4px 10px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
@@ -233,15 +403,10 @@
           <button type="button" id="langBtnTr" onclick="setLang('tr')" lang="tr" class="min-h-[32px] px-2.5 rounded-full bg-transparent text-stone-700 cursor-pointer border-0 font-extrabold">TR</button>
         </div>
 
-        <!-- Google review pill: stays hidden until CONFIG.googlePlaceId is filled in -->
-        <a id="reviewPill" href="#" target="_blank" rel="noopener" aria-label="Write a Google review" class="hidden min-h-[40px] sm:min-h-[42px] px-3 sm:px-4 py-2 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 font-extrabold text-xs items-center gap-1.5 no-underline shadow-xs transition-colors">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          <span class="hidden sm:inline">Google Review</span>
+        <!-- Review pill (Google Maps & Wongnai review page) -->
+        <a id="reviewPill" href="review/" aria-label="Review us on Google &amp; Wongnai" class="hidden sm:inline-flex min-h-[40px] sm:min-h-[42px] px-3 sm:px-4 py-2 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 font-extrabold text-xs items-center gap-1.5 no-underline shadow-xs transition-colors">
+          <svg class="w-4 h-4 shrink-0 text-[#24150E]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
+          <span>Review Us</span>
         </a>
 
         <button type="button" onclick="jumpToMenuOrCart()" class="min-h-[40px] sm:min-h-[42px] px-3.5 sm:px-5 py-2 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-xs inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer border-0 shadow-xs transition-colors">
@@ -327,9 +492,9 @@
             </div>
           </div>
 
-          <!-- Full-Scale 4K Stage (100% Unshrunk!) -->
-          <div class="relative w-full bg-[linear-gradient(180deg,#44040C_0%,#2C0205_23%,#83151C_23.3%,#A4222F_100%)]">
-            <div class="relative w-full max-w-[2400px] mx-auto aspect-[3840/1940] overflow-hidden bg-[#44040C]">
+          <!-- Full-Scale 4K Stage (100% Unshrunk & Edge-Matched Across All Monitor Widths!) -->
+          <div class="relative w-full hero-s1-bg">
+            <div class="relative w-full max-w-[2400px] mx-auto aspect-[3840/1940] overflow-hidden">
               <!-- Desktop Overlaid Headline Between Sides Box & Cold Drinks -->
               <div class="slide0-ui hidden lg:block absolute top-3.5 inset-x-0 z-20 px-4 text-center pointer-events-none">
                 <div class="max-w-3xl mx-auto">
@@ -359,7 +524,7 @@
                 fetchpriority="high"
                 decoding="async"
                 alt="Toasted Turkish sesame Tombik chicken döner, molten-cheese chicken döner wrap, potato-bun cheese dönerburger, 5 signature dips, crispy sides and cold drinks"
-                class="w-full h-full object-cover block"
+                class="w-full h-full object-cover block hero-s1-img"
               />
 
               <!-- Named hotspots over the stage photo: each item glows and its name tag lights up on hover/focus.
@@ -387,8 +552,8 @@
             </div>
           </div>
 
-          <!-- Slide 01 Bottom 3-Column Callout Bar (Part of Slide 01 ONLY — Never Appears Under Slide 02, 03 or Custom Slides!) -->
-          <div class="slide0-ui relative z-10 w-full bg-[linear-gradient(180deg,#A4222F_0%,#7E131F_100%)] pt-2 pb-4 md:pb-5">
+          <!-- Slide 01 Bottom 3-Column Callout Bar (Part of Slide 01 ONLY — Never Appears Under Slide 02 or Custom Slides!) -->
+          <div class="slide0-ui relative z-10 w-full hero-s1-bar pt-2 pb-4 md:pb-5">
             <div class="max-w-[2400px] w-full mx-auto px-3.5 sm:px-6">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-3.5 text-center items-stretch">
                 <div class="flex justify-center">
@@ -429,46 +594,87 @@
           <img id="slide0OverrideImg" data-cms-img="builtin_0" data-w="3840" data-h="2140" src="" alt="Istanbul Express" class="hidden absolute inset-0 z-25 w-full h-full object-cover object-center" />
         </div>
 
-        <!-- SLIDE 02: Real Storefront (Expanded Larger to Fill 100% of Full Viewer Height — Zero Tombik Bar Underneath!) -->
-        <div id="slide_1" class="hero-slide-item hidden absolute inset-0 z-20 w-full h-full items-end bg-[#180706]">
-          <img id="heroStoreImg" data-cms-img="builtin_1" data-w="3840" data-h="2140" src="kucuk/logos/ie_40m2_dis_cephe_v5.webp" alt="Istanbul Express Restaurant" class="absolute inset-0 w-full h-full object-cover object-center" />
-          <div id="slide1Grad" class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 pointer-events-none"></div>
-          <div id="slide1Copy" class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-14 pb-6 sm:pb-12 lg:pb-16 text-white">
-            <span id="slide2Badge" data-no-i18n class="px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FACC15] text-stone-950 text-[10px] sm:text-xs font-extrabold uppercase">BANGKOK &bull; SUKHUMVIT 21</span>
-            <h2 data-cms="s1_title" class="font-display text-xl sm:text-4xl lg:text-6xl font-black uppercase mt-1.5 sm:mt-2.5 hero-text-shadow leading-none">3 MINUTES FROM BTS ASOK &amp; MRT SUKHUMVIT</h2>
-            <p id="slide2Desc" data-cms="s1_desc" data-no-i18n class="hidden sm:block text-xs sm:text-base text-stone-200 max-w-2xl mt-2">Open Daily 11:30 – 02:00 • Freshly carved chicken döner, value combo meals &amp; 10-minute Pickup.</p>
-            <div class="mt-3 sm:mt-5 flex flex-wrap gap-2.5 sm:gap-3">
-              <button type="button" onclick="scrollToContact()" data-cms="s1_btn1" class="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">Get Directions</button>
-              <button type="button" onclick="openMenuPage('all')" data-cms="s1_btn2" class="px-4 py-2 sm:px-6 sm:py-3 rounded-full bg-white hover:bg-stone-100 text-stone-950 font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">View Menu</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 03: 10-Min LINE Pickup Exclusive Perk (Expanded Larger to Fill 100% of Full Viewer Height — Zero Tombik Bar Underneath!) -->
-        <div id="slide_2" class="hero-slide-item hidden absolute inset-0 z-20 w-full h-full bg-gradient-to-br from-[#24150E] via-[#581612] to-[#991B1B] items-center">
-          <div id="slide2Copy" class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-14 grid grid-cols-12 gap-4 sm:gap-8 items-center text-white">
-            <div class="col-span-7 space-y-1.5 sm:space-y-4">
-              <span data-cms="s2_badge" class="inline-block px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FACC15] text-stone-950 text-[9px] sm:text-xs font-black uppercase">10-MIN PICKUP PERK</span>
-              <h2 data-cms="s2_title" class="font-display text-lg sm:text-4xl lg:text-6xl font-black uppercase leading-none">SKIP THE LINE, PAY STORE PRICES + FREE SIGNATURE DIP!</h2>
-              <p id="slide3Desc" data-cms="s2_desc" data-no-i18n class="hidden sm:block text-xs lg:text-base text-stone-200 leading-relaxed">
-                Build your pickup bag right here at true store prices and send it straight to our kitchen. No codes, no app markups — 1 FREE house signature dip cup is automatically included!
+        <!-- SLIDE 02: Flagship Value Combo Meals Showcase (Replaces Storefront & Old Slide 03) -->
+        <div id="slide_1" class="hero-slide-item hidden absolute inset-0 z-20 w-full h-full combo-slide-stage" style="align-items:flex-start;">
+          <div id="slide1Copy" class="combo-slide-inner relative z-10 text-white">
+            <!-- Left: Bold Combo Offer Copy -->
+            <div class="space-y-3 sm:space-y-5">
+              <span id="slideComboBadge" data-no-i18n class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FACC15] text-stone-950 text-[10px] sm:text-xs font-black uppercase tracking-wider">VALUE COMBO MEALS &bull; FROM 199 ฿</span>
+              <h2 data-cms="s1_title" class="font-display combo-slide-h2 font-black uppercase hero-text-shadow">
+                <span class="block text-white">COMPLETE DÖNER COMBOS.</span>
+                <span class="block text-[#FACC15]">STORE PRICES DIRECT.</span>
+              </h2>
+              <p id="slideComboDesc" data-cms="s1_desc" data-no-i18n class="text-xs sm:text-base text-[#F6E6C8]/90 max-w-xl leading-relaxed">
+                Pair fire-carved chicken döner with golden crispy fries and an ice-cold drink. Order direct for 10-minute pickup with zero delivery-app markups.
               </p>
-              <div class="flex flex-wrap gap-2 sm:gap-3 pt-1">
-                <button type="button" onclick="openMenuPage('all')" data-cms="s2_btn1" class="px-3.5 py-1.5 sm:px-6 sm:py-3 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-[10px] sm:text-xs uppercase cursor-pointer border-0 transition-colors">Start Pickup Order</button>
-                <button type="button" onclick="openMenuPage('combo')" data-cms="s2_btn2" class="hidden sm:inline-block px-5 py-3 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 font-extrabold text-xs uppercase cursor-pointer border-0 transition-colors">See Combo Meals</button>
+              <div class="hidden sm:flex flex-wrap gap-2 pt-0.5 text-[11px] font-extrabold text-[#FFFBEB]">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FACC15]/35">
+                  <svg class="w-3.5 h-3.5 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Fries &amp; Cold Coke Included</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#FACC15]/35">
+                  <svg class="w-3.5 h-3.5 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Free Signature Dip on 139 ฿+</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2.5 sm:gap-3 pt-1">
+                <button type="button" onclick="openMenuPage('combo')" data-cms="s1_btn1" class="px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-stone-950 font-extrabold text-xs sm:text-sm uppercase cursor-pointer border-0 shadow-lg transition-colors">See Combo Meals</button>
+                <button type="button" onclick="openMenuPage('all')" data-cms="s1_btn2" class="px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full bg-[#D62828] hover:bg-[#B91C1C] text-white font-extrabold text-xs sm:text-sm uppercase cursor-pointer border border-[#FACC15]/45 shadow-lg transition-colors">Start Pickup Order</button>
               </div>
             </div>
-            <div class="col-span-5">
-              <img id="slideComboImg" data-cms-img="slide2_card" data-w="1600" data-h="1200" src="" alt="Duo Wrap Meal" class="w-full max-h-[80%] rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-[#F7B500]/40 shadow-2xl object-cover aspect-[4/3]" />
+
+            <!-- Right: 3-Card Real Studio Combo Showcase -->
+            <div class="combo-gallery">
+              <button type="button" onclick="openMenuPage('combo')" class="combo-tile combo-tile--hero" aria-label="Duo Wrap King Feast">
+                <div class="combo-tile-media">
+                  <span class="combo-tile-tag">BEST FOR 2</span>
+                  <img id="slideComboHeroImg" src="kucuk/menu_photos/menu-combo-ikili-durum.webp" alt="Duo Wrap King Feast — 2 Chicken Döner Wraps, Cheddar Fries, 6 Nuggets, 2 Coca-Cola Cans and 2 Dips" loading="lazy" />
+                </div>
+                <div class="combo-tile-bar">
+                  <div>
+                    <div class="combo-tile-name">DUO WRAP KING FEAST</div>
+                    <div class="combo-tile-sub">2 Wraps &bull; Cheddar Fries &bull; 6 Nuggets &bull; 2 Cokes &bull; 2 Dips</div>
+                  </div>
+                  <span id="slidePriceDuo" data-no-i18n class="combo-tile-price">479 ฿</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="openMenuPage('combo')" class="combo-tile combo-tile-secondary" aria-label="Istanbul Boss Meal">
+                <div class="combo-tile-media">
+                  <span class="combo-tile-tag">TOP PICK</span>
+                  <img id="slideComboBossImg" src="kucuk/menu_photos/menu-combo-boss.webp" alt="Istanbul Boss Meal — 120g Wrap, Crispy Fries, 6 Nuggets, Coca-Cola and Signature Dip" loading="lazy" />
+                </div>
+                <div class="combo-tile-bar">
+                  <div class="min-w-0">
+                    <div class="combo-tile-name">ISTANBUL BOSS MEAL</div>
+                    <div class="combo-tile-sub">120g Wrap &bull; Fries &bull; 6 Nuggets &bull; Coke</div>
+                  </div>
+                  <span id="slidePriceBoss" data-no-i18n class="combo-tile-price">279 ฿</span>
+                </div>
+              </button>
+
+              <button type="button" onclick="openMenuPage('combo')" class="combo-tile combo-tile-secondary" aria-label="Tombik Chicken Döner Meal">
+                <div class="combo-tile-media">
+                  <span class="combo-tile-tag">FROM 199 ฿</span>
+                  <img id="slideComboTombikImg" src="kucuk/menu_photos/menu-combo-tombik-klasik.webp" alt="Tombik Chicken Döner Meal — Sesame Tombik, Crispy Fries and Cold Coca-Cola" loading="lazy" />
+                </div>
+                <div class="combo-tile-bar">
+                  <div class="min-w-0">
+                    <div class="combo-tile-name">TOMBIK DÖNER MEAL</div>
+                    <div class="combo-tile-sub">100g Tombik &bull; Crispy Fries &bull; Coke</div>
+                  </div>
+                  <span id="slidePriceTombik" data-no-i18n class="combo-tile-price">199 ฿</span>
+                </div>
+              </button>
             </div>
           </div>
-          <img id="slide2OverrideImg" data-cms-img="builtin_2" data-w="3840" data-h="2140" src="" alt="Istanbul Express" class="hidden absolute inset-0 z-20 w-full h-full object-cover object-center" />
+          <img id="slide1OverrideImg" data-cms-img="builtin_1" data-w="3840" data-h="2140" src="" alt="Istanbul Express Combo Meals" class="hidden absolute inset-0 z-20 w-full h-full object-cover object-center" />
         </div>
 
         <!-- Dynamic Custom Slides Mount (Each Fills 100% of Full Viewer Height!) -->
         <div id="customSlidesMount" class="contents"></div>
 
-        <!-- Locked Slider Arrows (Hidden on narrow mobile so they never overlap food labels; mobile uses 01/02/03 pills!) -->
+        <!-- Locked Slider Arrows (Hidden on narrow mobile so they never overlap food labels; mobile uses 01/02 pills!) -->
         <button type="button" onclick="stepSlide(-1)" aria-label="Previous Slide" class="hidden sm:flex absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#FACC15]/60 bg-[#180706]/65 hover:bg-[#180706]/90 text-white items-center justify-center cursor-pointer transition-colors shadow-lg">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
@@ -476,11 +682,10 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
 
-        <!-- Dynamic Slide Indicators (01, 02, 03 + Custom /admin Slides) -->
+        <!-- Dynamic Slide Indicators (01, 02 + Custom /admin Slides) -->
         <div id="heroDotsBar" data-no-i18n class="absolute top-2.5 left-3 sm:top-4 sm:left-6 z-30 flex items-center gap-1.5 bg-black/35 backdrop-blur-xs px-2 py-1 rounded-full border border-white/20">
           <button type="button" id="dot_0" onclick="showSlide(0)" aria-label="Slide 1" aria-current="true" class="w-7 h-7 rounded-full border-2 border-white bg-white/25 text-white text-[10px] font-extrabold cursor-pointer tabular">01</button>
           <button type="button" id="dot_1" onclick="showSlide(1)" aria-label="Slide 2" class="w-7 h-7 rounded-full border border-white/45 bg-transparent text-white/80 text-[10px] font-bold cursor-pointer tabular">02</button>
-          <button type="button" id="dot_2" onclick="showSlide(2)" aria-label="Slide 3" class="w-7 h-7 rounded-full border border-white/45 bg-transparent text-white/80 text-[10px] font-bold cursor-pointer tabular">03</button>
         </div>
 
         <!-- Top-Right Halal Seal -->
@@ -662,7 +867,7 @@
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- LINE Pickup Exclusive Card -->
-        <div id="lineCard" class="rounded-3xl bg-[#D62828] text-white p-7 sm:p-8 flex flex-col justify-between gap-5 shadow-md md:col-span-2">
+        <div id="lineCard" class="rounded-3xl bg-[#D62828] text-white p-7 sm:p-8 flex flex-col justify-between gap-5 shadow-md">
           <div>
             <span id="lineCardBadge" data-no-i18n class="px-3 py-1 rounded-full bg-[#FACC15] text-stone-950 text-xs font-black uppercase">PICKUP PERK</span>
             <h3 data-cms="line_card_title" class="font-display text-3xl sm:text-4xl font-black uppercase mt-3 leading-none">ORDER AHEAD &amp; GET A FREE SIGNATURE DIP</h3>
@@ -680,18 +885,12 @@
           </div>
         </div>
 
-        <!-- Google Maps Review Card -->
-        <div id="reviewCard" class="hidden rounded-3xl bg-[#F8F8F8] p-7 sm:p-8 border border-stone-200 flex-col justify-between gap-5">
+        <!-- Google Maps & Wongnai Review Card (Always Visible) -->
+        <div id="reviewCard" class="flex rounded-3xl p-7 sm:p-8 shadow-md flex-col justify-between gap-5" style="background:#FAF6EE;border:1.5px solid #E3D5BC;">
           <div>
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                </svg>
-                <span class="text-xs font-extrabold uppercase text-stone-500">GOOGLE MAPS REVIEW</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#24150E] text-[#FACC15] text-[10px] font-extrabold uppercase tracking-wider">GOOGLE &amp; WONGNAI</span>
               </div>
               <div class="flex items-center gap-0.5 text-[#F59E0B]" aria-hidden="true">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
@@ -701,15 +900,29 @@
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
               </div>
             </div>
-            <h3 data-cms="rev_card_title" class="font-display text-3xl sm:text-4xl font-black uppercase text-stone-900 mt-3 leading-none">ENJOYED YOUR MEAL? RATE US ON GOOGLE</h3>
+            <h3 data-cms="rev_card_title" class="font-display text-3xl sm:text-4xl font-black uppercase text-[#24150E] mt-3 leading-none">HOW WAS YOUR DÖNER? SHARE A REVIEW</h3>
             <p data-cms="rev_card_desc" class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
-              Your honest review helps fellow food lovers in Bangkok discover authentic, meat-packed Döner from Türkiye.
+              Your feedback on Google Maps or Wongnai helps fellow food lovers in Bangkok discover authentic Turkish chicken döner.
             </p>
           </div>
-          <a id="reviewLink" href="#" target="_blank" rel="noopener" class="min-h-[44px] px-6 rounded-full bg-[#24150E] hover:bg-[#D62828] text-white text-xs font-extrabold uppercase inline-flex items-center justify-center gap-2 self-start no-underline transition-colors">
-            <span>Write a Google Review</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
+          <div class="flex flex-wrap gap-2.5">
+            <a id="reviewLink" href="review/" class="min-h-[44px] px-5 rounded-full bg-[#24150E] hover:bg-[#D62828] text-white text-xs font-extrabold uppercase inline-flex items-center justify-center gap-2 no-underline transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Google Maps</span>
+            </a>
+            <a id="wongnaiReviewLink" href="review/" class="min-h-[44px] px-5 rounded-full bg-white hover:bg-stone-100 text-[#24150E] text-xs font-extrabold uppercase inline-flex items-center justify-center gap-2 no-underline transition-colors" style="border:1.5px solid #00A5E3;">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#00A5E3"/>
+                <path d="M6.4 8.2h2.3l1.4 5.2 1.3-4.6h1.2l1.3 4.6 1.4-5.2h2.3l-2.5 8.1h-2.1l-1-3.8-1 3.8H8.9L6.4 8.2Z" fill="#FFFFFF"/>
+              </svg>
+              <span>Wongnai</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -836,6 +1049,8 @@
         <span class="text-stone-300">|</span>
         <button type="button" onclick="openMenuPage('all')" class="hover:text-[#D62828] bg-transparent border-0 cursor-pointer p-0 text-xs font-bold text-stone-700 transition-colors">Menu</button>
         <button type="button" onclick="openHomeSection('story')" class="hover:text-[#D62828] bg-transparent border-0 cursor-pointer p-0 text-xs font-bold text-stone-700 transition-colors">Origin of Döner</button>
+        <a href="review/" class="hover:text-[#D62828] text-xs font-bold text-stone-700 no-underline transition-colors">Review</a>
+        <a href="go/" class="hover:text-[#D62828] text-xs font-bold text-stone-700 no-underline transition-colors">QR Hub</a>
         <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="hover:text-[#D62828] bg-transparent border-0 cursor-pointer p-0 text-xs font-extrabold text-[#24150E] transition-colors">Top &uarr;</button>
       </div>
     </div>
@@ -952,6 +1167,7 @@
     <span id="toastTxt">Copied!</span>
   </div>
 
+  <script src="links.js"></script>
   <script>
     const ASSETS = {
       "logo_navbar": "logos/istanbul_express_navbar_1000.png",
@@ -1157,7 +1373,7 @@
     const IS_HOSTED_QR = window.location.pathname === '/qr' || window.location.pathname.startsWith('/qr/');
 
     /* MENU-SNAPSHOT-START — kasadan üretilir: `python weborder.py snapshot`; elle düzenleme */
-    const SNAPSHOT = {"v":2,"ts":"2026-12-17 03:48","groups":{"mgrp-icsos-20g":{"id":"mgrp-icsos-20g","kind":"sauce","single":true,"items":[["in_garlic_20",0,1],["in_spicy_15",0,0],["in_spicy_only_20",0,0],["in_nosauce_20",0,2]]},"mgrp-ekstra-ic-ranch":{"id":"mgrp-ekstra-ic-ranch","kind":"extra","single":false,"items":[["in_ranch_15",15,0]]},"mgrp-ikiye-bol":{"id":"mgrp-ikiye-bol","kind":"opt","single":false,"items":[["cut_half",0,0]]},"mgrp-kasar-ekle":{"id":"mgrp-kasar-ekle","kind":"extra","single":false,"items":[["kasar_30g",30,0]]},"mgrp-ekstra-doner":{"id":"mgrp-ekstra-doner","kind":"extra","single":false,"items":[["doner_50g",55,0]]},"mgrp-yan-patates":{"id":"mgrp-yan-patates","kind":"extra","single":false,"items":[["yan_patates_120g",55,0]]},"mgrp-yan-icecek":{"id":"mgrp-yan-icecek","kind":"xdrink","single":true,"items":[["yn_ayran",29,0],["yn_cola",29,0],["yn_cola_zero",29,0],["yn_fanta",29,0],["yn_manao",29,0],["yn_sprite",29,0],["yn_lipton",29,0],["yn_water",15,0],["yn_soda",20,0]]},"mgrp-ekstra-dip":{"id":"mgrp-ekstra-dip","kind":"xdip","single":false,"items":[["ex_ranch",25,0],["ex_garlic",25,0],["ex_spicy",25,0],["ex_cheddar",35,0],["ex_chili",25,0]]},"mgrp-cikar-durum":{"id":"mgrp-cikar-durum","kind":"opt","single":false,"items":[["rm_sogan",0,0],["rm_tursu",0,0],["rm_ic_patates",0,0]]},"mgrp-dip-sade":{"id":"mgrp-dip-sade","kind":"dip","single":true,"items":[["dip_garlic",0,0],["dip_ranch",0,0],["dip_spicy",0,0],["dip_chili",0,0]]},"mgrp-box-icecek":{"id":"mgrp-box-icecek","kind":"xdrink","single":true,"items":[["bx_ayran",29,0],["bx_cola",29,0],["bx_cola_zero",29,0],["bx_fanta",29,0],["bx_manao",29,0],["bx_sprite",29,0],["bx_lipton",29,0],["bx_water",15,0],["bx_soda",20,0]]},"mgrp-sebze-ust-box":{"id":"mgrp-sebze-ust-box","kind":"veg","single":false,"items":[["veg_ust_marul",0,0],["veg_ust_domates",0,0],["veg_ust_ksogan",0,0]]},"mgrp-cikar-box":{"id":"mgrp-cikar-box","kind":"opt","single":false,"items":[["rm_tursu",0,0]]},"mgrp-combo-icecek":{"id":"mgrp-combo-icecek","kind":"drink","single":true,"items":[["dr_ayran",0,0],["dr_cola",0,0],["dr_cola_zero",0,0],["dr_fanta",0,0],["dr_manao",0,0],["dr_sprite",0,0],["dr_lipton",0,0],["dr_water",0,0],["dr_soda",0,0]]},"mgrp-patates-cheddar-yap":{"id":"mgrp-patates-cheddar-yap","kind":"extra","single":false,"items":[["up_cheddar_fries",30,0]]},"mgrp-patates-zaab":{"id":"mgrp-patates-zaab","kind":"extra","single":false,"items":[["up_zaab_fries",10,0]]},"mgrp-dip-yukseltmeli":{"id":"mgrp-dip-yukseltmeli","kind":"dip","single":true,"items":[["dip_garlic",0,0],["dip_ranch",0,0],["dip_spicy",0,0],["dip_chili",0,0],["dip_cheddar_up",15,0]]},"mgrp-icsos-tombik-20g":{"id":"mgrp-icsos-tombik-20g","kind":"sauce","single":true,"items":[["in_garlic_20",0,1],["in_spicy_15",0,0],["in_spicy_only_20",0,0],["in_nosauce_20",0,2]]},"mgrp-sebze-ic-domates-lahana":{"id":"mgrp-sebze-ic-domates-lahana","kind":"veg","single":false,"items":[["veg_ksogan_15",0,0]]},"mgrp-cikar-tombik-burger":{"id":"mgrp-cikar-tombik-burger","kind":"opt","single":false,"items":[["rm_tursu",0,0],["rm_marul",0,0],["rm_domates",0,0]]},"mgrp-var-cola":{"id":"mgrp-var-cola","kind":"var","single":true,"items":[["var_coke_orig",0,0],["var_coke_zero",0,0]]},"mgrp-var-sprite":{"id":"mgrp-var-sprite","kind":"var","single":true,"items":[["var_manao",0,0],["var_sprite",0,0]]},"mgrp-var-su":{"id":"mgrp-var-su","kind":"var","single":true,"items":[["var_su",0,0],["var_singha",10,0]]},"mgrp-kasar-duble":{"id":"mgrp-kasar-duble","kind":"extra","single":false,"items":[["duble_kasar_30g",30,0]]},"mgrp-cheddar-dilim":{"id":"mgrp-cheddar-dilim","kind":"extra","single":false,"items":[["cheddar_1ad",20,0]]},"mgrp-dip2-sade":{"id":"mgrp-dip2-sade","kind":"dip2","single":true,"items":[["dip2_ranch",0,0],["dip2_garlic",0,0],["dip2_spicy",0,0],["dip2_chili",0,0]]},"mgrp-cikar-gym-box":{"id":"mgrp-cikar-gym-box","kind":"opt","single":false,"items":[["rm_marul",0,0],["rm_domates",0,0],["rm_sogan",0,0],["rm_tursu",0,0]]},"mgrp-icsos-durum1":{"id":"mgrp-icsos-durum1","kind":"sauce1","single":true,"items":[["in1_garlic",0,1],["in1_spicy",0,0],["in1_spicy_only",0,0],["in1_nosauce",0,0]]},"mgrp-icsos-durum2":{"id":"mgrp-icsos-durum2","kind":"sauce2","single":true,"items":[["in2_garlic",0,1],["in2_spicy",0,0],["in2_spicy_only",0,0],["in2_nosauce",0,0]]},"mgrp-dip2-yukseltmeli":{"id":"mgrp-dip2-yukseltmeli","kind":"dip2","single":true,"items":[["dip2_ranch",0,0],["dip2_garlic",0,0],["dip2_spicy",0,0],["dip2_chili",0,0],["dip2_cheddar_up",15,0]]},"mgrp-combo-icecek-2":{"id":"mgrp-combo-icecek-2","kind":"drink2","single":true,"items":[["dr2_ayran",0,0],["dr2_cola",0,0],["dr2_cola_zero",0,0],["dr2_fanta",0,0],["dr2_manao",0,0],["dr2_sprite",0,0],["dr2_lipton",0,0],["dr2_water",0,0],["dr2_soda",0,0]]},"mgrp-ikili-yukseltme":{"id":"mgrp-ikili-yukseltme","kind":"extra","single":false,"items":[["duo_kasar_1",30,0],["duo_kasar_2",30,0],["duo_doner_1",55,0],["duo_doner_2",55,0]]},"mgrp-icsos-25g":{"id":"mgrp-icsos-25g","kind":"sauce","single":true,"items":[["in_garlic_25",0,1],["in_spicy_15",0,0],["in_spicy_only_25",0,0],["in_nosauce_25",0,2]]},"mgrp-icsos-tombik1":{"id":"mgrp-icsos-tombik1","kind":"sauce1","single":true,"items":[["tmb1_garlic",0,1],["tmb1_spicy",0,0],["tmb1_spicy_only",0,0],["tmb1_nosauce",0,0]]},"mgrp-icsos-tombik2":{"id":"mgrp-icsos-tombik2","kind":"sauce2","single":true,"items":[["tmb2_garlic",0,1],["tmb2_spicy",0,0],["tmb2_spicy_only",0,0],["tmb2_nosauce",0,0]]},"mgrp-yan-icecek-2":{"id":"mgrp-yan-icecek-2","kind":"xdrink","single":true,"items":[["yn2_ayran",29,0],["yn2_cola",29,0],["yn2_cola_zero",29,0],["yn2_fanta",29,0],["yn2_manao",29,0],["yn2_sprite",29,0],["yn2_lipton",29,0],["yn2_water",15,0],["yn2_soda",20,0]]},"mgrp-ikili-tombik-yukseltme":{"id":"mgrp-ikili-tombik-yukseltme","kind":"extra","single":false,"items":[["duo_tmb_doner_1",55,0],["duo_tmb_doner_2",55,0]]},"mgrp-cikar-ikili-tombik":{"id":"mgrp-cikar-ikili-tombik","kind":"opt","single":false,"items":[["rm_tmb1_tursu",0,0],["rm_tmb1_marul",0,0],["rm_tmb1_domates",0,0],["rm_tmb2_tursu",0,0],["rm_tmb2_marul",0,0],["rm_tmb2_domates",0,0]]}},"items":[{"id":"menu-c462bd08","name_en":"Chicken Döner Wrap (120g Chicken)","thai_name":"เคบับไก่ต้นตำรับอิสตันบูล (แผ่นแป้งย่างกรอบ + ไก่ย่างสไลซ์เน้นๆ 120 กรัมเต็มคำ + ซอสการ์ลิค)","category":"Dürümler (Lavaş)","sort_order":1,"price_thb":149,"delivery_price_thb":199,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-1b361c0a","name_en":"Chicken Döner \u0026 Butter Rice Box (120g Chicken)","thai_name":"ข้าวบัตเตอร์ไรซ์หน้าเคบับไก่สไตล์อิสตันบูล (ไก่ 120 ก.) + ฟรีดิปซอส","category":"Pilav \u0026 Döner Boxlar","sort_order":2,"price_thb":159,"delivery_price_thb":199,"sold_out":false,"g":["mgrp-dip-sade","mgrp-box-icecek","mgrp-sebze-ust-box","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["süt","yumurta"],"allergens_unknown":true},{"id":"menu-ede5b72a","name_en":"Chicken Döner Wrap Meal (120g Chicken)","thai_name":"ชุดคอมโบเคบับแรปต้นตำรับ: เคบับไก่แผ่นแป้งย่างกรอบ (ไก่ 120 ก.) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":1,"price_thb":219,"delivery_price_thb":289,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-nugget-6","name_en":"Crispy Chicken Nuggets (6 pcs • 130g)","thai_name":"นักเก็ตไก่กรอบ 6 ชิ้น + ฟรีดิปซอส 1 ถ้วย","category":"Atıştırmalıklar","sort_order":4,"price_thb":79,"delivery_price_thb":109,"sold_out":false,"g":["mgrp-dip-yukseltmeli","mgrp-ekstra-dip"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-patates-yan","name_en":"Golden Crispy Fries (120g)","thai_name":"เฟรนช์ฟรายส์กรอบทอง (เคลือบแป้งบาง • 120 ก.)","category":"Atıştırmalıklar","sort_order":1,"price_thb":59,"delivery_price_thb":79,"sold_out":false,"g":["mgrp-patates-zaab","mgrp-ekstra-dip"],"allergens":["gluten"],"allergens_unknown":true},{"id":"menu-tombik-klasik","name_en":"Tombik Chicken Döner (100g Chicken)","thai_name":"แซนด์วิชเคบับไก่ขนมปังทอมบิกงาอบกรอบ (ไก่ย่างสไลซ์เน้นๆ 100 กรัมเต็มคำ + ซอสการ์ลิค)","category":"Tombik \u0026 Dönerburger","sort_order":1,"price_thb":129,"delivery_price_thb":169,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta","susam"],"allergens_unknown":true},{"id":"menu-sos-garlic","name_en":"Istanbul Garlic Dip (45g / 2 oz)","thai_name":"ซอสการ์ลิคมาโยสไตล์อิสตันบูล (ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":1,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":["süt","yumurta"],"allergens_unknown":false},{"id":"menu-sos-spicy","name_en":"Creamy Spicy Dip (45g / 2 oz)","thai_name":"ซอสครีมมี่สไปซี่พริกคาเยน (Creamy Spicy Pepper Dip — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":2,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":["yumurta"],"allergens_unknown":true},{"id":"menu-sos-ranch","name_en":"Fresh Herb Ranch Dip (45g / 2 oz)","thai_name":"ซอสแรนช์โยเกิร์ตสมุนไพร 3 ชนิด (Herb Yogurt Ranch — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":3,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":["süt","yumurta"],"allergens_unknown":false},{"id":"menu-sos-sweetchili","name_en":"Thai Sweet Chili Dip (45g / 2 oz)","thai_name":"น้ำจิ้มไก่ (Thai Sweet Chili Dip — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":5,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":[],"allergens_unknown":true},{"id":"menu-sos-cheese","name_en":"Cheddar Cheese Dip (45g / 2 oz)","thai_name":"ชีสซอสเชดดาร์เข้มข้น (Cheddar Dip — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":4,"price_thb":35,"delivery_price_thb":45,"sold_out":false,"g":[],"allergens":["süt","soya"],"allergens_unknown":false},{"id":"menu-icecek-ayran","name_en":"Traditional Ayran — Yogurt Drink (250 ml)","thai_name":"ไอยรัน โยเกิร์ตดริ้งค์ตุรกีแท้ (Turkish Frothy Yogurt Drink 250 ml)","category":"İçecekler","sort_order":1,"price_thb":45,"delivery_price_thb":59,"sold_out":false,"g":[],"allergens":["süt"],"allergens_unknown":false},{"id":"menu-icecek-cola","name_en":"Coca-Cola / Coke Zero (325 ml)","thai_name":"โค้ก / โค้กซีโร่ (Coca-Cola / Coke Zero กระป๋องแช่เย็น 325 ml)","category":"İçecekler","sort_order":2,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":["mgrp-var-cola"],"allergens":[],"allergens_unknown":false},{"id":"menu-icecek-sprite","name_en":"Schweppes Manao Lime / Sprite (330 ml)","thai_name":"ชเวปส์ มะนาวโซดา / สไปรท์ (Schweppes Manao Lime Soda / Sprite 330 ml)","category":"İçecekler","sort_order":4,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":["mgrp-var-sprite"],"allergens":[],"allergens_unknown":false},{"id":"menu-icecek-su","name_en":"Drinking Water (600 ml) / Singha Soda (325 ml)","thai_name":"น้ำดื่มเย็น / โซดาสิงห์ (Drinking Water 600 ml / Singha Soda)","category":"İçecekler","sort_order":7,"price_thb":20,"delivery_price_thb":25,"sold_out":false,"g":["mgrp-var-su"],"allergens":[],"allergens_unknown":false},{"id":"menu-durum-kasarli","name_en":"Cheese Chicken Döner Wrap (120g Chicken)","thai_name":"เคบับไก่ต้นตำรับเพิ่มชีสยืด 40 กรัม (แผ่นแป้งย่างกรอบ + ไก่ย่างสไลซ์เน้นๆ 120 กรัม + มอสซาเรลล่าชีสยืด)","category":"Dürümler (Lavaş)","sort_order":2,"price_thb":179,"delivery_price_thb":239,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-kasar-duble","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-doner-box-patates","name_en":"Chicken Döner \u0026 Fries Box (120g Chicken)","thai_name":"อิสตันบูล เคบับบ็อกซ์: ไก่เคบับ 120 กรัม + เฟรนช์ฟรายส์ 120 กรัม + ฟรีดิปซอส","category":"Pilav \u0026 Döner Boxlar","sort_order":1,"price_thb":169,"delivery_price_thb":219,"sold_out":false,"g":["mgrp-dip-yukseltmeli","mgrp-box-icecek","mgrp-sebze-ust-box","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-burger-klasik","name_en":"Cheese Dönerburger (100g Chicken)","thai_name":"อิสตันบูล การ์ลิค ดับเบิ้ลชีสเคบับเบอร์เกอร์ (ขนมปังมันฝรั่งย่าง + ไก่เคบับ 2 ชั้น รวม 100 กรัม + เชดดาร์ชีสเยิ้ม 2 แผ่น)","category":"Tombik \u0026 Dönerburger","sort_order":2,"price_thb":169,"delivery_price_thb":219,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-cheddar-dilim","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-combo-burger-klasik","name_en":"Cheese Dönerburger Meal (100g Chicken)","thai_name":"ชุดคอมโบชีสเคบับเบอร์เกอร์: ชีสเคบับเบอร์เกอร์ (ไก่ 100 ก. • ชีส 2 แผ่น) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":3,"price_thb":239,"delivery_price_thb":329,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-cheddar-dilim","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-icecek-lipton","name_en":"Lipton Lemon Iced Tea (320 ml)","thai_name":"ลิปตัน ไอซ์ที เลมอน (Lipton Ice Tea Lemon กระป๋องแช่เย็น 320 ml)","category":"İçecekler","sort_order":5,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":[],"allergens":[],"allergens_unknown":false},{"id":"menu-pilav-yan","name_en":"Turkish Butter Rice (200g)","thai_name":"ข้าวบัตเตอร์ไรซ์ตุรกีหอมเนยแท้ (ไซด์ดิช 200 กรัม)","category":"Atıştırmalıklar","sort_order":3,"price_thb":59,"delivery_price_thb":79,"sold_out":false,"g":["mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["süt"],"allergens_unknown":true},{"id":"menu-icecek-fanta","name_en":"Fanta Orange (325 ml)","thai_name":"แฟนต้า น้ำส้ม 325 มล. (Fanta Orange Cold Can)","category":"İçecekler","sort_order":3,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":[],"allergens":[],"allergens_unknown":false},{"id":"menu-combo-tombik-klasik","name_en":"Tombik Chicken Döner Meal (100g Chicken)","thai_name":"ชุดคอมโบทอมบิกต้นตำรับ: แซนด์วิชขนมปังทอมบิกงา (ไก่ 100 ก.) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":2,"price_thb":199,"delivery_price_thb":259,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta","susam"],"allergens_unknown":true},{"id":"menu-gym-protein-box","name_en":"Pure Protein Döner Box (250g Chicken)","thai_name":"อิสตันบูล โปรตีนบ็อกซ์ — ไก่เคบับสไลซ์ 250 กรัม + สลัดผัก + แตงกวาดอง + ฟรี 2 ดิปซอส (ไม่มีแป้ง)","category":"Pilav \u0026 Döner Boxlar","sort_order":4,"price_thb":269,"delivery_price_thb":359,"sold_out":false,"g":["mgrp-dip-sade","mgrp-dip2-sade","mgrp-box-icecek","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-gym-box"],"allergens":["süt","yumurta"],"allergens_unknown":true},{"id":"menu-patates-cheddar","name_en":"Cheddar Cheese Fries (120g Fries + 45g Real Cheddar)","thai_name":"เฟรนช์ฟรายส์ชีสซอสเชดดาร์เข้มข้น","category":"Atıştırmalıklar","sort_order":2,"price_thb":89,"delivery_price_thb":119,"sold_out":false,"g":["mgrp-ekstra-dip"],"allergens":["gluten","süt","soya"],"allergens_unknown":true},{"id":"menu-combo-ikili-durum","name_en":"Duo Wrap King Feast (2 Wraps + Cheddar Fries + 6 Nuggets + 2 Drinks)","thai_name":"ชุดคู่คิงฟีสต์สุดคุ้ม: เคบับไก่แรป 2 ชิ้น + เฟรนช์ฟรายส์ชีส 1 กล่อง + นักเก็ต 6 ชิ้น + ดิปซอส 2 ถ้วย + เครื่องดื่ม 2 ที่","category":"Combo Menüler","sort_order":8,"price_thb":479,"delivery_price_thb":629,"sold_out":false,"g":["mgrp-icsos-durum1","mgrp-icsos-durum2","mgrp-dip-yukseltmeli","mgrp-dip2-yukseltmeli","mgrp-combo-icecek","mgrp-combo-icecek-2","mgrp-ikili-yukseltme","mgrp-ikiye-bol","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta","soya"],"allergens_unknown":true},{"id":"menu-kids-pilav-doner","name_en":"Small Chicken Döner \u0026 Butter Rice Box (65g Chicken)","thai_name":"ข้าวบัตเตอร์ไรซ์หน้าเคบับไก่ ไซส์ S (ไก่ 65 ก.) + ฟรีดิปซอส","category":"Pilav \u0026 Döner Boxlar","sort_order":3,"price_thb":99,"delivery_price_thb":129,"sold_out":false,"g":["mgrp-dip-sade","mgrp-box-icecek","mgrp-sebze-ust-box","mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["süt","yumurta"],"allergens_unknown":true},{"id":"menu-durum-mega","name_en":"Mega XL Chicken Döner Wrap (170g Chicken)","thai_name":"เคบับไก่ไซส์เมก้า XL (เนื้อไก่ย่างสไลซ์เน้นๆ 170 กรัม • แผ่นแป้งย่างกรอบ)","category":"Dürümler (Lavaş)","sort_order":3,"price_thb":199,"delivery_price_thb":269,"sold_out":false,"g":["mgrp-icsos-25g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-combo-boss","name_en":"Istanbul Boss Meal (120g Wrap + Fries + 6 Nuggets)","thai_name":"ชุดอิสตันบูล บอส มีล: เคบับไก่แรป (ไก่ 120 ก.) + เฟรนช์ฟรายส์ + นักเก็ต 6 ชิ้น + ฟรีดิปซอส + เครื่องดื่ม","category":"Combo Menüler","sort_order":6,"price_thb":279,"delivery_price_thb":389,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-dip-yukseltmeli","mgrp-patates-zaab","mgrp-combo-icecek","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-combo-ikili-tombik-kova","name_en":"Duo Crispy Feast Set (2 Tombiks + Cheddar Fries + 6 Nuggets)","thai_name":"ชุดคู่กรอบสุดคุ้ม: เคบับขนมปังทอมบิก 2 ชิ้น + เฟรนช์ฟรายส์ชีส 1 กล่อง + นักเก็ต 6 ชิ้น + ดิปซอส 2 ถ้วย","category":"Combo Menüler","sort_order":7,"price_thb":369,"delivery_price_thb":489,"sold_out":false,"g":["mgrp-icsos-tombik1","mgrp-icsos-tombik2","mgrp-dip-yukseltmeli","mgrp-dip2-yukseltmeli","mgrp-yan-icecek","mgrp-yan-icecek-2","mgrp-ikili-tombik-yukseltme","mgrp-sebze-ic-domates-lahana","mgrp-ekstra-dip","mgrp-cikar-ikili-tombik"],"allergens":["gluten","süt","yumurta","susam","soya"],"allergens_unknown":true},{"id":"menu-combo-tombik-allstar","name_en":"Tombik All-Star Meal Box (Tombik + Fries + 6 Nuggets + Drink)","thai_name":"ชุดทอมบิก ออลสตาร์ บ็อกซ์: เคบับขนมปังทอมบิก (ไก่ 100 ก.) + เฟรนช์ฟรายส์ + นักเก็ต 6 ชิ้น + ฟรีดิปซอส + เครื่องดื่ม","category":"Combo Menüler","sort_order":5,"price_thb":249,"delivery_price_thb":349,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-dip-yukseltmeli","mgrp-patates-zaab","mgrp-combo-icecek","mgrp-ekstra-ic-ranch","mgrp-ekstra-doner","mgrp-sebze-ic-domates-lahana","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta","susam"],"allergens_unknown":true},{"id":"menu-patates-zaab","name_en":"Bangkok Zaab Crispy Fries (120g)","thai_name":"เฟรนช์ฟรายส์วิงซ์แซ่บกรอบ (คลุกผงแซ่บฮาลาล • 120 ก.)","category":"Atıştırmalıklar","sort_order":2,"price_thb":69,"delivery_price_thb":99,"sold_out":false,"g":["mgrp-ekstra-dip"],"allergens":["gluten"],"allergens_unknown":true},{"id":"menu-combo-mega-klasik","name_en":"Mega XL Chicken Döner Meal (170g Chicken)","thai_name":"ชุดคอมโบเคบับแรป เมก้า XL: เคบับไก่แผ่นแป้งย่างกรอบ (ไก่ 170 ก.) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":4,"price_thb":269,"delivery_price_thb":359,"sold_out":false,"g":["mgrp-icsos-25g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true}]};
+    const SNAPSHOT = {"v":2,"ts":"2026-12-18 16:57","groups":{"mgrp-icsos-20g":{"id":"mgrp-icsos-20g","kind":"sauce","single":true,"items":[["in_garlic_20",0,1],["in_spicy_15",0,0],["in_spicy_only_20",0,0],["in_nosauce_20",0,2]]},"mgrp-ekstra-ic-ranch":{"id":"mgrp-ekstra-ic-ranch","kind":"extra","single":false,"items":[["in_ranch_15",15,0]]},"mgrp-ikiye-bol":{"id":"mgrp-ikiye-bol","kind":"opt","single":false,"items":[["cut_half",0,0]]},"mgrp-kasar-ekle":{"id":"mgrp-kasar-ekle","kind":"extra","single":false,"items":[["kasar_30g",30,0]]},"mgrp-ekstra-doner":{"id":"mgrp-ekstra-doner","kind":"extra","single":false,"items":[["doner_50g",55,0]]},"mgrp-yan-patates":{"id":"mgrp-yan-patates","kind":"extra","single":false,"items":[["yan_patates_120g",55,0]]},"mgrp-yan-icecek":{"id":"mgrp-yan-icecek","kind":"xdrink","single":true,"items":[["yn_ayran",29,0],["yn_cola",29,0],["yn_cola_zero",29,0],["yn_fanta",29,0],["yn_manao",29,0],["yn_sprite",29,0],["yn_lipton",29,0],["yn_water",15,0],["yn_soda",20,0]]},"mgrp-ekstra-dip":{"id":"mgrp-ekstra-dip","kind":"xdip","single":false,"items":[["ex_ranch",25,0],["ex_garlic",25,0],["ex_spicy",25,0],["ex_cheddar",35,0],["ex_chili",25,0]]},"mgrp-cikar-durum":{"id":"mgrp-cikar-durum","kind":"opt","single":false,"items":[["rm_sogan",0,0],["rm_tursu",0,0],["rm_ic_patates",0,0]]},"mgrp-dip-sade":{"id":"mgrp-dip-sade","kind":"dip","single":true,"items":[["dip_garlic",0,0],["dip_ranch",0,0],["dip_spicy",0,0],["dip_chili",0,0]]},"mgrp-box-icecek":{"id":"mgrp-box-icecek","kind":"xdrink","single":true,"items":[["bx_ayran",29,0],["bx_cola",29,0],["bx_cola_zero",29,0],["bx_fanta",29,0],["bx_manao",29,0],["bx_sprite",29,0],["bx_lipton",29,0],["bx_water",15,0],["bx_soda",20,0]]},"mgrp-sebze-ust-box":{"id":"mgrp-sebze-ust-box","kind":"veg","single":false,"items":[["veg_ust_marul",0,0],["veg_ust_domates",0,0],["veg_ust_ksogan",0,0]]},"mgrp-cikar-box":{"id":"mgrp-cikar-box","kind":"opt","single":false,"items":[["rm_tursu",0,0]]},"mgrp-combo-icecek":{"id":"mgrp-combo-icecek","kind":"drink","single":true,"items":[["dr_ayran",0,0],["dr_cola",0,0],["dr_cola_zero",0,0],["dr_fanta",0,0],["dr_manao",0,0],["dr_sprite",0,0],["dr_lipton",0,0],["dr_water",0,0],["dr_soda",0,0]]},"mgrp-patates-cheddar-yap":{"id":"mgrp-patates-cheddar-yap","kind":"extra","single":false,"items":[["up_cheddar_fries",30,0]]},"mgrp-patates-zaab":{"id":"mgrp-patates-zaab","kind":"extra","single":false,"items":[["up_zaab_fries",10,0]]},"mgrp-dip-yukseltmeli":{"id":"mgrp-dip-yukseltmeli","kind":"dip","single":true,"items":[["dip_garlic",0,0],["dip_ranch",0,0],["dip_spicy",0,0],["dip_chili",0,0],["dip_cheddar_up",15,0]]},"mgrp-icsos-tombik-20g":{"id":"mgrp-icsos-tombik-20g","kind":"sauce","single":true,"items":[["in_garlic_20",0,1],["in_spicy_15",0,0],["in_spicy_only_20",0,0],["in_nosauce_20",0,2]]},"mgrp-sebze-ic-domates-lahana":{"id":"mgrp-sebze-ic-domates-lahana","kind":"veg","single":false,"items":[["veg_ksogan_15",0,0]]},"mgrp-cikar-tombik-burger":{"id":"mgrp-cikar-tombik-burger","kind":"opt","single":false,"items":[["rm_tursu",0,0],["rm_marul",0,0],["rm_domates",0,0]]},"mgrp-var-cola":{"id":"mgrp-var-cola","kind":"var","single":true,"items":[["var_coke_orig",0,0],["var_coke_zero",0,0]]},"mgrp-var-sprite":{"id":"mgrp-var-sprite","kind":"var","single":true,"items":[["var_manao",0,0],["var_sprite",0,0]]},"mgrp-var-su":{"id":"mgrp-var-su","kind":"var","single":true,"items":[["var_su",0,0],["var_singha",10,0]]},"mgrp-kasar-duble":{"id":"mgrp-kasar-duble","kind":"extra","single":false,"items":[["duble_kasar_30g",30,0]]},"mgrp-cheddar-dilim":{"id":"mgrp-cheddar-dilim","kind":"extra","single":false,"items":[["cheddar_1ad",20,0]]},"mgrp-dip2-sade":{"id":"mgrp-dip2-sade","kind":"dip2","single":true,"items":[["dip2_ranch",0,0],["dip2_garlic",0,0],["dip2_spicy",0,0],["dip2_chili",0,0]]},"mgrp-cikar-gym-box":{"id":"mgrp-cikar-gym-box","kind":"opt","single":false,"items":[["rm_marul",0,0],["rm_domates",0,0],["rm_sogan",0,0],["rm_tursu",0,0]]},"mgrp-icsos-durum1":{"id":"mgrp-icsos-durum1","kind":"sauce1","single":true,"items":[["in1_garlic",0,1],["in1_spicy",0,0],["in1_spicy_only",0,0],["in1_nosauce",0,0]]},"mgrp-icsos-durum2":{"id":"mgrp-icsos-durum2","kind":"sauce2","single":true,"items":[["in2_garlic",0,1],["in2_spicy",0,0],["in2_spicy_only",0,0],["in2_nosauce",0,0]]},"mgrp-dip2-yukseltmeli":{"id":"mgrp-dip2-yukseltmeli","kind":"dip2","single":true,"items":[["dip2_ranch",0,0],["dip2_garlic",0,0],["dip2_spicy",0,0],["dip2_chili",0,0],["dip2_cheddar_up",15,0]]},"mgrp-combo-icecek-2":{"id":"mgrp-combo-icecek-2","kind":"drink2","single":true,"items":[["dr2_ayran",0,0],["dr2_cola",0,0],["dr2_cola_zero",0,0],["dr2_fanta",0,0],["dr2_manao",0,0],["dr2_sprite",0,0],["dr2_lipton",0,0],["dr2_water",0,0],["dr2_soda",0,0]]},"mgrp-ikili-yukseltme":{"id":"mgrp-ikili-yukseltme","kind":"extra","single":false,"items":[["duo_kasar_1",30,0],["duo_kasar_2",30,0],["duo_doner_1",55,0],["duo_doner_2",55,0]]},"mgrp-icsos-25g":{"id":"mgrp-icsos-25g","kind":"sauce","single":true,"items":[["in_garlic_25",0,1],["in_spicy_15",0,0],["in_spicy_only_25",0,0],["in_nosauce_25",0,2]]},"mgrp-icsos-tombik1":{"id":"mgrp-icsos-tombik1","kind":"sauce1","single":true,"items":[["tmb1_garlic",0,1],["tmb1_spicy",0,0],["tmb1_spicy_only",0,0],["tmb1_nosauce",0,0]]},"mgrp-icsos-tombik2":{"id":"mgrp-icsos-tombik2","kind":"sauce2","single":true,"items":[["tmb2_garlic",0,1],["tmb2_spicy",0,0],["tmb2_spicy_only",0,0],["tmb2_nosauce",0,0]]},"mgrp-yan-icecek-2":{"id":"mgrp-yan-icecek-2","kind":"xdrink","single":true,"items":[["yn2_ayran",29,0],["yn2_cola",29,0],["yn2_cola_zero",29,0],["yn2_fanta",29,0],["yn2_manao",29,0],["yn2_sprite",29,0],["yn2_lipton",29,0],["yn2_water",15,0],["yn2_soda",20,0]]},"mgrp-ikili-tombik-yukseltme":{"id":"mgrp-ikili-tombik-yukseltme","kind":"extra","single":false,"items":[["duo_tmb_doner_1",55,0],["duo_tmb_doner_2",55,0]]},"mgrp-cikar-ikili-tombik":{"id":"mgrp-cikar-ikili-tombik","kind":"opt","single":false,"items":[["rm_tmb1_tursu",0,0],["rm_tmb1_marul",0,0],["rm_tmb1_domates",0,0],["rm_tmb2_tursu",0,0],["rm_tmb2_marul",0,0],["rm_tmb2_domates",0,0]]}},"items":[{"id":"menu-c462bd08","name_en":"Chicken Döner Wrap (120g Chicken)","thai_name":"เคบับไก่ต้นตำรับอิสตันบูล (แผ่นแป้งย่างกรอบ + ไก่ย่างสไลซ์เน้นๆ 120 กรัมเต็มคำ + ซอสการ์ลิค)","category":"Dürümler (Lavaş)","sort_order":1,"price_thb":149,"delivery_price_thb":199,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-1b361c0a","name_en":"Chicken Döner \u0026 Butter Rice Box (120g Chicken)","thai_name":"ข้าวบัตเตอร์ไรซ์หน้าเคบับไก่สไตล์อิสตันบูล (ไก่ 120 ก.) + ฟรีดิปซอส","category":"Pilav \u0026 Döner Boxlar","sort_order":2,"price_thb":159,"delivery_price_thb":199,"sold_out":false,"g":["mgrp-dip-sade","mgrp-box-icecek","mgrp-sebze-ust-box","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["süt","yumurta"],"allergens_unknown":true},{"id":"menu-ede5b72a","name_en":"Chicken Döner Wrap Meal (120g Chicken)","thai_name":"ชุดคอมโบเคบับแรปต้นตำรับ: เคบับไก่แผ่นแป้งย่างกรอบ (ไก่ 120 ก.) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":1,"price_thb":219,"delivery_price_thb":289,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-nugget-6","name_en":"Crispy Chicken Nuggets (6 pcs • 130g)","thai_name":"นักเก็ตไก่กรอบ 6 ชิ้น + ฟรีดิปซอส 1 ถ้วย","category":"Atıştırmalıklar","sort_order":4,"price_thb":79,"delivery_price_thb":109,"sold_out":false,"g":["mgrp-dip-yukseltmeli","mgrp-ekstra-dip"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-patates-yan","name_en":"Golden Crispy Fries (120g)","thai_name":"เฟรนช์ฟรายส์กรอบทอง (เคลือบแป้งบาง • 120 ก.)","category":"Atıştırmalıklar","sort_order":1,"price_thb":59,"delivery_price_thb":79,"sold_out":false,"g":["mgrp-patates-zaab","mgrp-ekstra-dip"],"allergens":["gluten"],"allergens_unknown":true},{"id":"menu-tombik-klasik","name_en":"Tombik Chicken Döner (100g Chicken)","thai_name":"แซนด์วิชเคบับไก่ขนมปังทอมบิกงาอบกรอบ (ไก่ย่างสไลซ์เน้นๆ 100 กรัมเต็มคำ + ซอสการ์ลิค)","category":"Tombik \u0026 Dönerburger","sort_order":1,"price_thb":129,"delivery_price_thb":169,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta","susam"],"allergens_unknown":true},{"id":"menu-sos-garlic","name_en":"Istanbul Garlic Dip (45g / 2 oz)","thai_name":"ซอสการ์ลิคมาโยสไตล์อิสตันบูล (ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":1,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":["süt","yumurta"],"allergens_unknown":false},{"id":"menu-sos-spicy","name_en":"Creamy Spicy Dip (45g / 2 oz)","thai_name":"ซอสครีมมี่สไปซี่พริกคาเยน (Creamy Spicy Pepper Dip — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":2,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":["yumurta"],"allergens_unknown":true},{"id":"menu-sos-ranch","name_en":"Fresh Herb Ranch Dip (45g / 2 oz)","thai_name":"ซอสแรนช์โยเกิร์ตสมุนไพร 3 ชนิด (Herb Yogurt Ranch — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":3,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":["süt","yumurta"],"allergens_unknown":false},{"id":"menu-sos-sweetchili","name_en":"Thai Sweet Chili Dip (45g / 2 oz)","thai_name":"น้ำจิ้มไก่ (Thai Sweet Chili Dip — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":5,"price_thb":25,"delivery_price_thb":35,"sold_out":false,"g":[],"allergens":[],"allergens_unknown":true},{"id":"menu-sos-cheese","name_en":"Cheddar Cheese Dip (45g / 2 oz)","thai_name":"ชีสซอสเชดดาร์เข้มข้น (Cheddar Dip — ถ้วย 2 oz)","category":"Soslar \u0026 Dip Soslar","sort_order":4,"price_thb":35,"delivery_price_thb":45,"sold_out":false,"g":[],"allergens":["süt","soya"],"allergens_unknown":false},{"id":"menu-icecek-ayran","name_en":"Traditional Ayran — Yogurt Drink (250 ml)","thai_name":"ไอยรัน โยเกิร์ตดริ้งค์ตุรกีแท้ (Turkish Frothy Yogurt Drink 250 ml)","category":"İçecekler","sort_order":1,"price_thb":45,"delivery_price_thb":59,"sold_out":false,"g":[],"allergens":["süt"],"allergens_unknown":false},{"id":"menu-icecek-cola","name_en":"Coca-Cola / Coke Zero (325 ml)","thai_name":"โค้ก / โค้กซีโร่ (Coca-Cola / Coke Zero กระป๋องแช่เย็น 325 ml)","category":"İçecekler","sort_order":2,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":["mgrp-var-cola"],"allergens":[],"allergens_unknown":false},{"id":"menu-icecek-sprite","name_en":"Schweppes Manao Lime / Sprite (330 ml)","thai_name":"ชเวปส์ มะนาวโซดา / สไปรท์ (Schweppes Manao Lime Soda / Sprite 330 ml)","category":"İçecekler","sort_order":4,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":["mgrp-var-sprite"],"allergens":[],"allergens_unknown":false},{"id":"menu-icecek-su","name_en":"Drinking Water (600 ml) / Singha Soda (325 ml)","thai_name":"น้ำดื่มเย็น / โซดาสิงห์ (Drinking Water 600 ml / Singha Soda)","category":"İçecekler","sort_order":7,"price_thb":20,"delivery_price_thb":25,"sold_out":false,"g":["mgrp-var-su"],"allergens":[],"allergens_unknown":false},{"id":"menu-durum-kasarli","name_en":"Cheese Chicken Döner Wrap (120g Chicken)","thai_name":"เคบับไก่ต้นตำรับเพิ่มชีสยืด 40 กรัม (แผ่นแป้งย่างกรอบ + ไก่ย่างสไลซ์เน้นๆ 120 กรัม + มอสซาเรลล่าชีสยืด)","category":"Dürümler (Lavaş)","sort_order":2,"price_thb":179,"delivery_price_thb":239,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-kasar-duble","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-doner-box-patates","name_en":"Chicken Döner \u0026 Fries Box (120g Chicken)","thai_name":"อิสตันบูล เคบับบ็อกซ์: ไก่เคบับ 120 กรัม + เฟรนช์ฟรายส์ 120 กรัม + ฟรีดิปซอส","category":"Pilav \u0026 Döner Boxlar","sort_order":1,"price_thb":169,"delivery_price_thb":219,"sold_out":false,"g":["mgrp-dip-yukseltmeli","mgrp-box-icecek","mgrp-sebze-ust-box","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-burger-klasik","name_en":"Cheese Dönerburger (100g Chicken)","thai_name":"อิสตันบูล การ์ลิค ดับเบิ้ลชีสเคบับเบอร์เกอร์ (ขนมปังมันฝรั่งย่าง + ไก่เคบับ 2 ชั้น รวม 100 กรัม + เชดดาร์ชีสเยิ้ม 2 แผ่น)","category":"Tombik \u0026 Dönerburger","sort_order":2,"price_thb":169,"delivery_price_thb":219,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-cheddar-dilim","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-combo-burger-klasik","name_en":"Cheese Dönerburger Meal (100g Chicken)","thai_name":"ชุดคอมโบชีสเคบับเบอร์เกอร์: ชีสเคบับเบอร์เกอร์ (ไก่ 100 ก. • ชีส 2 แผ่น) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":3,"price_thb":239,"delivery_price_thb":329,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-cheddar-dilim","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-icecek-lipton","name_en":"Lipton Lemon Iced Tea (320 ml)","thai_name":"ลิปตัน ไอซ์ที เลมอน (Lipton Ice Tea Lemon กระป๋องแช่เย็น 320 ml)","category":"İçecekler","sort_order":5,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":[],"allergens":[],"allergens_unknown":false},{"id":"menu-pilav-yan","name_en":"Turkish Butter Rice (200g)","thai_name":"ข้าวบัตเตอร์ไรซ์ตุรกีหอมเนยแท้ (ไซด์ดิช 200 กรัม)","category":"Atıştırmalıklar","sort_order":3,"price_thb":59,"delivery_price_thb":79,"sold_out":false,"g":["mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["süt"],"allergens_unknown":true},{"id":"menu-icecek-fanta","name_en":"Fanta Orange (325 ml)","thai_name":"แฟนต้า น้ำส้ม 325 มล. (Fanta Orange Cold Can)","category":"İçecekler","sort_order":3,"price_thb":39,"delivery_price_thb":49,"sold_out":false,"g":[],"allergens":[],"allergens_unknown":false},{"id":"menu-combo-tombik-klasik","name_en":"Tombik Chicken Döner Meal (100g Chicken)","thai_name":"ชุดคอมโบทอมบิกต้นตำรับ: แซนด์วิชขนมปังทอมบิกงา (ไก่ 100 ก.) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":2,"price_thb":199,"delivery_price_thb":259,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-ekstra-ic-ranch","mgrp-sebze-ic-domates-lahana","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta","susam"],"allergens_unknown":true},{"id":"menu-gym-protein-box","name_en":"Pure Protein Döner Box (250g Chicken)","thai_name":"อิสตันบูล โปรตีนบ็อกซ์ — ไก่เคบับสไลซ์ 250 กรัม + สลัดผัก + แตงกวาดอง + ฟรี 2 ดิปซอส (ไม่มีแป้ง)","category":"Pilav \u0026 Döner Boxlar","sort_order":4,"price_thb":269,"delivery_price_thb":359,"sold_out":false,"g":["mgrp-dip-sade","mgrp-dip2-sade","mgrp-box-icecek","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-gym-box"],"allergens":["süt","yumurta"],"allergens_unknown":true},{"id":"menu-patates-cheddar","name_en":"Cheddar Cheese Fries (120g Fries + 45g Real Cheddar)","thai_name":"เฟรนช์ฟรายส์ชีสซอสเชดดาร์เข้มข้น","category":"Atıştırmalıklar","sort_order":2,"price_thb":89,"delivery_price_thb":119,"sold_out":false,"g":["mgrp-ekstra-dip"],"allergens":["gluten","süt","soya"],"allergens_unknown":true},{"id":"menu-combo-ikili-durum","name_en":"Duo Wrap King Feast (2 Wraps + Cheddar Fries + 6 Nuggets + 2 Drinks)","thai_name":"ชุดคู่คิงฟีสต์สุดคุ้ม: เคบับไก่แรป 2 ชิ้น + เฟรนช์ฟรายส์ชีส 1 กล่อง + นักเก็ต 6 ชิ้น + ดิปซอส 2 ถ้วย + เครื่องดื่ม 2 ที่","category":"Combo Menüler","sort_order":8,"price_thb":479,"delivery_price_thb":629,"sold_out":false,"g":["mgrp-icsos-durum1","mgrp-icsos-durum2","mgrp-dip-yukseltmeli","mgrp-dip2-yukseltmeli","mgrp-combo-icecek","mgrp-combo-icecek-2","mgrp-ikili-yukseltme","mgrp-ikiye-bol","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta","soya"],"allergens_unknown":true},{"id":"menu-kids-pilav-doner","name_en":"Small Chicken Döner \u0026 Butter Rice Box (65g Chicken)","thai_name":"ข้าวบัตเตอร์ไรซ์หน้าเคบับไก่ ไซส์ S (ไก่ 65 ก.) + ฟรีดิปซอส","category":"Pilav \u0026 Döner Boxlar","sort_order":3,"price_thb":99,"delivery_price_thb":129,"sold_out":false,"g":["mgrp-dip-sade","mgrp-box-icecek","mgrp-sebze-ust-box","mgrp-ekstra-dip","mgrp-cikar-box"],"allergens":["süt","yumurta"],"allergens_unknown":true},{"id":"menu-durum-mega","name_en":"Mega XL Chicken Döner Wrap (170g Chicken)","thai_name":"เคบับไก่ไซส์เมก้า XL (เนื้อไก่ย่างสไลซ์เน้นๆ 170 กรัม • แผ่นแป้งย่างกรอบ)","category":"Dürümler (Lavaş)","sort_order":3,"price_thb":199,"delivery_price_thb":269,"sold_out":false,"g":["mgrp-icsos-25g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-yan-patates","mgrp-yan-icecek","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-combo-boss","name_en":"Istanbul Boss Meal (120g Wrap + Fries + 6 Nuggets)","thai_name":"ชุดอิสตันบูล บอส มีล: เคบับไก่แรป (ไก่ 120 ก.) + เฟรนช์ฟรายส์ + นักเก็ต 6 ชิ้น + ฟรีดิปซอส + เครื่องดื่ม","category":"Combo Menüler","sort_order":6,"price_thb":279,"delivery_price_thb":389,"sold_out":false,"g":["mgrp-icsos-20g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-dip-yukseltmeli","mgrp-patates-zaab","mgrp-combo-icecek","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true},{"id":"menu-combo-ikili-tombik-kova","name_en":"Duo Crispy Feast Set (2 Tombiks + Cheddar Fries + 6 Nuggets)","thai_name":"ชุดคู่กรอบสุดคุ้ม: เคบับขนมปังทอมบิก 2 ชิ้น + เฟรนช์ฟรายส์ชีส 1 กล่อง + นักเก็ต 6 ชิ้น + ดิปซอส 2 ถ้วย","category":"Combo Menüler","sort_order":7,"price_thb":369,"delivery_price_thb":489,"sold_out":false,"g":["mgrp-icsos-tombik1","mgrp-icsos-tombik2","mgrp-dip-yukseltmeli","mgrp-dip2-yukseltmeli","mgrp-yan-icecek","mgrp-yan-icecek-2","mgrp-ikili-tombik-yukseltme","mgrp-sebze-ic-domates-lahana","mgrp-ekstra-dip","mgrp-cikar-ikili-tombik"],"allergens":["gluten","süt","yumurta","susam","soya"],"allergens_unknown":true},{"id":"menu-combo-tombik-allstar","name_en":"Tombik All-Star Meal Box (Tombik + Fries + 6 Nuggets + Drink)","thai_name":"ชุดทอมบิก ออลสตาร์ บ็อกซ์: เคบับขนมปังทอมบิก (ไก่ 100 ก.) + เฟรนช์ฟรายส์ + นักเก็ต 6 ชิ้น + ฟรีดิปซอส + เครื่องดื่ม","category":"Combo Menüler","sort_order":5,"price_thb":249,"delivery_price_thb":349,"sold_out":false,"g":["mgrp-icsos-tombik-20g","mgrp-dip-yukseltmeli","mgrp-patates-zaab","mgrp-combo-icecek","mgrp-ekstra-ic-ranch","mgrp-ekstra-doner","mgrp-sebze-ic-domates-lahana","mgrp-ekstra-dip","mgrp-cikar-tombik-burger"],"allergens":["gluten","süt","yumurta","susam"],"allergens_unknown":true},{"id":"menu-patates-zaab","name_en":"Bangkok Zaab Crispy Fries (120g)","thai_name":"เฟรนช์ฟรายส์วิงซ์แซ่บกรอบ (คลุกผงแซ่บฮาลาล • 120 ก.)","category":"Atıştırmalıklar","sort_order":2,"price_thb":69,"delivery_price_thb":99,"sold_out":false,"g":["mgrp-ekstra-dip"],"allergens":["gluten"],"allergens_unknown":true},{"id":"menu-combo-mega-klasik","name_en":"Mega XL Chicken Döner Meal (170g Chicken)","thai_name":"ชุดคอมโบเคบับแรป เมก้า XL: เคบับไก่แผ่นแป้งย่างกรอบ (ไก่ 170 ก.) + เฟรนช์ฟรายส์ + เครื่องดื่ม","category":"Combo Menüler","sort_order":4,"price_thb":269,"delivery_price_thb":359,"sold_out":false,"g":["mgrp-icsos-25g","mgrp-ekstra-ic-ranch","mgrp-ikiye-bol","mgrp-combo-icecek","mgrp-patates-cheddar-yap","mgrp-patates-zaab","mgrp-kasar-ekle","mgrp-ekstra-doner","mgrp-ekstra-dip","mgrp-cikar-durum"],"allergens":["gluten","süt","yumurta"],"allergens_unknown":true}]};
     /* MENU-SNAPSHOT-END */
 
     /* Live state: filled from the POS menu feed (GET /qr/api/menu). The SNAPSHOT above is only the fallback */
@@ -1444,6 +1660,24 @@
       'CHEESE DÖNERBURGER': 'ชีสเคบับเบอร์เกอร์',
       'Artisan Potato Bun • Shaved Chicken & Cheddar': 'ขนมปังมันฝรั่ง • ไก่สไลซ์ & เชดดาร์ชีส',
       '3 MINUTES FROM BTS ASOK & MRT SUKHUMVIT': 'เดิน 3 นาทีจาก BTS อโศก & MRT สุขุมวิท',
+      'COMPLETE DÖNER COMBOS.': 'ชุดคอมโบเคบับครบมื้อ',
+      'STORE PRICES DIRECT.': 'ราคาหน้าร้านไม่บวกเพิ่ม',
+      'Fries & Cold Coke Included': 'พร้อมเฟรนช์ฟรายส์ & โค้กเย็น',
+      'Free Signature Dip on 139 ฿+': 'ฟรีดิปซอสเมื่อสั่งครบ 139 ฿',
+      'BEST FOR 2': 'สุดคุ้มสำหรับ 2 ท่าน',
+      'TOP PICK': 'ยอดนิยม',
+      'FROM 199 ฿': 'เริ่มต้น 199 ฿',
+      'DUO WRAP KING FEAST': 'ชุดคู่เคบับแรปคิง',
+      '2 Wraps • Cheddar Fries • 6 Nuggets • 2 Cokes • 2 Dips': '2 แรป • ฟรายส์ชีส • นักเก็ต 6 ชิ้น • โค้ก 2 • ดิป 2',
+      'ISTANBUL BOSS MEAL': 'ชุดอิสตันบูลบอส',
+      '120g Wrap • Fries • 6 Nuggets • Coke': 'แรปไก่ 120g • ฟรายส์ • นักเก็ต 6 ชิ้น • โค้ก',
+      'TOMBIK DÖNER MEAL': 'ชุดทอมบิกเคบับไก่',
+      '100g Tombik • Crispy Fries • Coke': 'ทอมบิก 100g • เฟรนช์ฟรายส์กรอบ • โค้ก',
+      'Review Us': 'เขียนรีวิว',
+      'Review': 'รีวิวร้าน',
+      'QR Hub': 'รวมลิงก์ร้าน',
+      'HOW WAS YOUR DÖNER? SHARE A REVIEW': 'เคบับวันนี้เป็นอย่างไรบ้าง? ร่วมเขียนรีวิว',
+      'Your feedback on Google Maps or Wongnai helps fellow food lovers in Bangkok discover authentic Turkish chicken döner.': 'รีวิวของคุณบน Google Maps หรือ Wongnai ช่วยให้คนรักอาหารในกรุงเทพฯ รู้จักเคบับไก่ตุรกีแท้ของเรา',
       'Get Directions': 'ดูเส้นทาง',
       'View Menu': 'ดูเมนู',
       '10-MIN PICKUP PERK': 'สิทธิพิเศษสั่งรับเองใน 10 นาที',
@@ -1568,6 +1802,24 @@
       "5 HOUSE DIPS": "5 ÇEŞİT DİP SOS",
       "COLD DRINKS": "SOĞUK İÇECEKLER",
       "3 MINUTES FROM BTS ASOK & MRT SUKHUMVIT": "BTS ASOK VE MRT SUKHUMVIT'E 3 DAKİKA",
+      "COMPLETE DÖNER COMBOS.": "TAM ÖĞÜN DÖNER COMBOLAR.",
+      "STORE PRICES DIRECT.": "DOĞRUDAN DÜKKÂN FİYATINA.",
+      "Fries & Cold Coke Included": "Çıtır Patates ve Soğuk Kola Dahil",
+      "Free Signature Dip on 139 ฿+": "139 ฿+ Gel-Al'da Dip Sos Bedava",
+      "BEST FOR 2": "2 KİŞİLİK ZİYAFET",
+      "TOP PICK": "EN ÇOK SEÇİLEN",
+      "FROM 199 ฿": "199 ฿'DAN BAŞLAYAN",
+      "DUO WRAP KING FEAST": "İKİLİ DÜRÜM KİNG ZİYAFETİ",
+      "2 Wraps • Cheddar Fries • 6 Nuggets • 2 Cokes • 2 Dips": "2 Dürüm • Cheddar Patates • 6 Nugget • 2 Kola • 2 Dip",
+      "ISTANBUL BOSS MEAL": "İSTANBUL BOSS MENÜ",
+      "120g Wrap • Fries • 6 Nuggets • Coke": "120 g Dürüm • Patates • 6 Nugget • Kola",
+      "TOMBIK DÖNER MEAL": "TOMBİK DÖNER MENÜ",
+      "100g Tombik • Crispy Fries • Coke": "100 g Tombik • Çıtır Patates • Kola",
+      "Review Us": "Bizi Değerlendir",
+      "Review": "Yorumlar",
+      "QR Hub": "QR Bağlantılar",
+      "HOW WAS YOUR DÖNER? SHARE A REVIEW": "DÖNERİMİZ NASILDI? DENEYİMİNİ PAYLAŞ",
+      "Your feedback on Google Maps or Wongnai helps fellow food lovers in Bangkok discover authentic Turkish chicken döner.": "Google Maps veya Wongnai yorumunuz, Bangkok'taki lezzet tutkunlarının gerçek Türk tavuk dönerini keşfetmesine yardımcı olur.",
       "Get Directions": "Yol Tarifi Al",
       "View Menu": "Menüyü Gör",
       "10-MIN PICKUP PERK": "10 DAKİKADA GEL-AL AVANTAJI",
@@ -2117,9 +2369,10 @@
     document.getElementById('heroWideBannerLogo').src = smallOf(ASSETS.logo_banner);
     const _hcl = document.getElementById('heroCenterLogo'); if (_hcl) _hcl.src = smallOf(ASSETS.logo_wide);
     document.getElementById('footerLogo').src = smallOf(ASSETS.logo_wide);
-    document.getElementById('heroStoreImg').src = smallOf(ASSETS.storefront);
+    const _schi = document.getElementById('slideComboHeroImg'); if (_schi) _schi.src = smallOf(ASSETS['menu-combo-ikili-durum']);
+    const _scbi = document.getElementById('slideComboBossImg'); if (_scbi) _scbi.src = smallOf(ASSETS['menu-combo-boss']);
+    const _scti = document.getElementById('slideComboTombikImg'); if (_scti) _scti.src = smallOf(ASSETS['menu-combo-tombik-klasik']);
     document.getElementById('spitHeritageImg').src = smallOf(ASSETS.spit_heritage);
-    document.getElementById('slideComboImg').src = smallOf(ASSETS['menu-combo-ikili-durum']);
     document.getElementById('bento_combo').src = smallOf(ASSETS['menu-combo-ikili-durum']);
     document.getElementById('bento_kofte').src = smallOf(ASSETS['menu-kofte-pilav-box']);
     document.getElementById('bento_wrap').src = smallOf(ASSETS['menu-durum-kasarli']);
@@ -2213,15 +2466,25 @@
           `ไม่ต้องจ่ายแพงในแอป ไม่ต้องรอคิว — สั่งล่วงหน้า ${min} ฿ ขึ้นไป <strong class="underline decoration-[#FACC15] decoration-2">รับเองที่ร้าน</strong> รับดิปซอสฟรี 1 ถ้วย ประหยัดสูงสุด ${save} ฿!`
         , `UYGULAMA ZAMMI YOK, SIRA YOK — ${min} ฿ ve üzeri <strong class="underline decoration-[#FACC15] decoration-2">Gel-Al</strong> siparişinizi önceden verin, özel dip sos BEDAVA — ${save} ฿'a varan tasarruf!`);
       }
-      setText('slide2Badge', T(CONFIG.areaBadge, CONFIG.areaBadgeTh));
+      const comboMin = minPrice('combo') || 199;
+      setText('slideComboBadge', T(
+        `VALUE COMBO MEALS • FROM ${comboMin} ฿`,
+        `ชุดคอมโบสุดคุ้ม • เริ่มต้น ${comboMin} ฿`,
+        `AVANTAJLI COMBO MENÜLER • ${comboMin} ฿'DAN`
+      ));
       const withKofte = kofteOn();
-      setText('slide2Desc', withKofte ? T(
-        `Open Daily ${hours} • Freshly carved chicken döner, 100% beef Sultan köfte & 10-minute Pickup.`,
-        `เปิดทุกวัน ${hours} น. • เคบับไก่สไลซ์สดใหม่ มีทบอลเนื้อวัวแท้ 100% และสั่งล่วงหน้ารับได้ใน 10 นาที`
-      , `Her gün açık ${hours} • Taze kesilen tavuk döner, %100 dana Sultan köfte ve 10 dakikada Gel-Al.`) : T(
-        `Open Daily ${hours} • Freshly carved chicken döner, real-butter Turkish rice & 10-minute Pickup.`,
-        `เปิดทุกวัน ${hours} น. • เคบับไก่สไลซ์สดใหม่ ข้าวเนยตุรกี และสั่งล่วงหน้ารับได้ใน 10 นาที`
-      , `Her gün açık ${hours} • Taze kesilen tavuk döner, tereyağlı Türk pilavı ve 10 dakikada Gel-Al.`));
+      setText('slideComboDesc', T(
+        `Pair fire-carved chicken döner with golden crispy fries and a cold drink. Order direct for 10-minute pickup and save up to ${save} ฿ vs. delivery apps.`,
+        `จับคู่เคบับไก่ย่างสดกับเฟรนช์ฟรายส์กรอบและเครื่องดื่มเย็นๆ สั่งรับเองใน 10 นาที ประหยัดสูงสุด ${save} ฿ เมื่อเทียบกับแอปเดลิเวอรี่`,
+        `Ateşte pişen tavuk döneri çıtır patates ve soğuk içecekle tamamlayın. 10 dakikada Gel-Al ile teslimat uygulamalarına göre ${save} ฿'a kadar tasarruf edin.`
+      ));
+      const itemPrice = (id, fb) => {
+        const it = MENU.find(m => m.id === id);
+        return (it && it.s > 0 ? it.s : fb) + ' ฿';
+      };
+      setText('slidePriceDuo', itemPrice('menu-combo-ikili-durum', 479));
+      setText('slidePriceBoss', itemPrice('menu-combo-boss', 279));
+      setText('slidePriceTombik', itemPrice('menu-combo-tombik-klasik', 199));
 
       /* Hero stage: 3-Bread Chicken Döner Trio (Left: Tombik, Center: Cheese Spicy Wrap, Right: Cheese Dönerburger). */
       const heroSet = withKofte ? HERO.kofte : HERO.chicken;
@@ -2300,17 +2563,24 @@
       const frameSrc = 'https://www.google.com/maps?q=' + mapsQ + '&output=embed';
       if (mapsFrame && mapsFrame.getAttribute('src') !== frameSrc) mapsFrame.setAttribute('src', frameSrc);
 
-      /* Google review buttons appear only once a real Place ID is configured. */
-      const hasReview = Boolean(CONFIG.googlePlaceId);
-      const reviewUrl = hasReview ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(CONFIG.googlePlaceId) : '#';
+      /* Google Maps & Wongnai review buttons stay visible; point to live URLs when configured, else local /review/ page. */
+      const ieLinks = window.IE_LINKS || {};
+      const googleReviewUrl = ieLinks.googleReviewUrl || (CONFIG.googlePlaceId ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(CONFIG.googlePlaceId) : 'review/');
+      const wongnaiReviewUrl = ieLinks.wongnaiReviewUrl || 'review/';
       const pill = document.getElementById('reviewPill');
-      if (pill) { pill.href = reviewUrl; pill.classList.toggle('hidden', !hasReview); pill.classList.toggle('inline-flex', hasReview); }
-      const card = document.getElementById('reviewCard');
-      if (card) { card.classList.toggle('hidden', !hasReview); card.classList.toggle('flex', hasReview); }
+      if (pill) { pill.href = 'review/'; }
       const rLink = document.getElementById('reviewLink');
-      if (rLink) rLink.href = reviewUrl;
-      const lineCard = document.getElementById('lineCard');
-      if (lineCard) lineCard.classList.toggle('md:col-span-2', !hasReview);
+      if (rLink) {
+        rLink.href = googleReviewUrl;
+        if (googleReviewUrl.startsWith('http')) { rLink.target = '_blank'; rLink.rel = 'noopener'; }
+        else { rLink.removeAttribute('target'); rLink.removeAttribute('rel'); }
+      }
+      const wLink = document.getElementById('wongnaiReviewLink');
+      if (wLink) {
+        wLink.href = wongnaiReviewUrl;
+        if (wongnaiReviewUrl.startsWith('http')) { wLink.target = '_blank'; wLink.rel = 'noopener'; }
+        else { wLink.removeAttribute('target'); wLink.removeAttribute('rel'); }
+      }
       applyCmsTexts();
     }
 
@@ -2565,7 +2835,7 @@
     }
 
     function getTotalSlideCount() {
-      return 3 + activeCustomSlides().length;
+      return 2 + activeCustomSlides().length;
     }
 
     function renderHeroDots() {
@@ -2666,26 +2936,22 @@
       const spitEl = document.getElementById('spitHeritageImg');
       if (spitEl) spitEl.src = safeImgUrl(ov.spit_heritage) || smallOf(ASSETS.spit_heritage);
 
-      /* Slide 02 & Slide 03 */
+      /* Slide 02 (Combo Meals Showcase — optional full-frame override from /admin) */
       const ov1 = safeImgUrl(ov.builtin_1);
-      const ov2 = safeImgUrl(ov.builtin_2);
-      const ov2Card = safeImgUrl(ov.slide2_card);
       const showS1Ui = flags.show_slide1_ui !== undefined ? Boolean(flags.show_slide1_ui) : !Boolean(ov1);
-      const storeEl = document.getElementById('heroStoreImg');
-      if (storeEl) storeEl.src = ov1 || smallOf(ASSETS.storefront);
-      ['slide1Grad', 'slide1Copy'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('hidden', !showS1Ui);
-      });
-      const comboEl = document.getElementById('slideComboImg');
-      if (comboEl) comboEl.src = ov2Card || smallOf(ASSETS['menu-combo-ikili-durum']);
-      const ov2Img = document.getElementById('slide2OverrideImg');
-      if (ov2Img) {
-        if (ov2) ov2Img.src = ov2;
-        ov2Img.classList.toggle('hidden', !ov2);
+      const ov1Img = document.getElementById('slide1OverrideImg');
+      if (ov1Img) {
+        if (ov1) ov1Img.src = ov1;
+        ov1Img.classList.toggle('hidden', !ov1);
       }
-      const s2Copy = document.getElementById('slide2Copy');
-      if (s2Copy) s2Copy.classList.toggle('hidden', Boolean(ov2));
+      const s1Copy = document.getElementById('slide1Copy');
+      if (s1Copy) s1Copy.classList.toggle('hidden', !showS1Ui);
+      const schi = document.getElementById('slideComboHeroImg');
+      if (schi) schi.src = safeImgUrl(ov['menu-combo-ikili-durum']) || smallOf(ASSETS['menu-combo-ikili-durum']);
+      const scbi = document.getElementById('slideComboBossImg');
+      if (scbi) scbi.src = safeImgUrl(ov['menu-combo-boss']) || smallOf(ASSETS['menu-combo-boss']);
+      const scti = document.getElementById('slideComboTombikImg');
+      if (scti) scti.src = safeImgUrl(ov['menu-combo-tombik-klasik']) || smallOf(ASSETS['menu-combo-tombik-klasik']);
 
       /* Home Bento Cards (Prefer dedicated bento_* override, else menu item override, else default) */
       const bentoMap = [
@@ -2708,7 +2974,7 @@
       if (mount) {
         const list = activeCustomSlides();
         mount.innerHTML = list.map((s, idx) => {
-          const slideIdx = 3 + idx;
+          const slideIdx = 2 + idx;
           const src = safeImgUrl(s.src);
           const fitCls = s.fit === 'contain' ? 'object-contain bg-[#2C0205]' : 'object-cover';
           const titleTxt = T(s.title_en || '', s.title_th || s.title_en || '');

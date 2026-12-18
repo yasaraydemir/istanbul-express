@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#24150E" />
+<title>ISTANBUL EXPRESS — Review Us on Google &amp; Wongnai</title>
+<link rel="icon" href="../logos/favicon_48.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kanit:wght@600;700&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --espresso: #24150E;
+    --espresso-deep: #180C07;
+    --cream: #EFE0C4;
+    --cream-light: #FAF6EE;
+    --red: #D62828;
+    --gold: #F7B500;
+    --text: #24150E;
+    --muted: #6E584B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(214, 40, 40, 0.22) 0%, rgba(36, 21, 14, 0) 68%),
+      linear-gradient(180deg, #2B1710 0%, #180C07 100%);
+    color: var(--cream);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+  }
+  html[lang="th"] body { font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif; }
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--cream-light);
+    color: var(--text);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    border: 1.5px solid rgba(247, 181, 0, 0.42);
+  }
+  .top {
+    background:
+      radial-gradient(ellipse 75% 85% at 50% 100%, rgba(214, 40, 40, 0.24) 0%, transparent 72%),
+      linear-gradient(180deg, #2C1810 0%, #1C0F0A 100%);
+    color: var(--cream);
+    padding: 18px 22px 24px;
+    text-align: center;
+    border-bottom: 4px solid var(--red);
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #E7D5B6;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px 4px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(239, 224, 196, 0.25);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .back-link:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+  .lang-bar {
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(239, 224, 196, 0.22);
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: #E7D5B6;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--espresso);
+  }
+  .logo {
+    width: 176px;
+    max-width: 58%;
+    height: auto;
+    display: block;
+    margin: 0 auto 12px;
+  }
+  .stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Oswald', 'Kanit', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    line-height: 1.08;
+    margin-bottom: 7px;
+  }
+  html[lang="th"] h1 { font-family: 'Kanit', sans-serif; text-transform: none; letter-spacing: 0; font-size: 24px; }
+  .lead {
+    font-size: 13.5px;
+    color: #E7D5B6;
+    line-height: 1.48;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .body {
+    padding: 22px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pbtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    color: var(--text);
+    border: 1.5px solid #E3D7C3;
+    box-shadow: 0 6px 18px rgba(36, 21, 14, 0.07);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .pbtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(36, 21, 14, 0.12);
+  }
+  .pbtn.google:hover { border-color: #4285F4; }
+  .pbtn.wongnai:hover { border-color: #00A5E3; }
+  .pbtn.disabled { opacity: 0.78; cursor: pointer; }
+  .pleft { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .badge-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .google .badge-ico { background: #F1F6FE; border: 1px solid #D6E4FF; }
+  .wongnai .badge-ico { background: #E9F7FD; border: 1px solid #C2E9FA; }
+  .ptitle { display: block; font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .psub { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .pbadge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .google .pbadge { background: #EBF2FE; color: #1A56DB; }
+  .wongnai .pbadge { background: #E6F6FC; color: #0277A8; }
+  .arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #F4EDE0;
+    color: var(--espresso);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .note-strip {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #F2E7D3;
+    border: 1px solid #E1D1B5;
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-top: 2px;
+  }
+  .foot-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 10px;
+    border-top: 1px solid #E4D7C2;
+    margin-top: 2px;
+  }
+  .foot-links a {
+    color: var(--espresso);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .foot-links a:hover { color: var(--red); }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1B100B;
+    color: #FAF4E8;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    border: 1px solid rgba(247, 181, 0, 0.55);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <header class="top">
+      <div class="top-row">
+        <a class="back-link" href="../">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-i18n="back">Home</span>
+        </a>
+        <div class="lang-bar" role="group" aria-label="Language">
+          <button class="lang-btn" id="btnEn" type="button">EN</button>
+          <button class="lang-btn" id="btnTh" type="button">ไทย</button>
+          <button class="lang-btn" id="btnTr" type="button">TR</button>
+        </div>
+      </div>
+
+      <img class="logo" src="../kucuk/logos/istanbul_express_uzun_1000.webp" alt="ISTANBUL EXPRESS" />
+      <div class="stars" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="m10 1.5 2.6 5.3 5.9.8-4.3 4.2 1 5.8L10 14.9l-5.2 2.7 1-5.8-4.3-4.2 5.9-.8L10 1.5z"/></svg>
+      </div>
+      <h1 data-i18n="title">How was your döner?</h1>
+      <p class="lead" data-i18n="lead">Choose your preferred platform to share your experience. Thank you for visiting Istanbul Express.</p>
+    </header>
+
+    <section class="body">
+      <a class="pbtn google" id="btnGoogle" href="#">
+        <span class="pleft">
+          <span class="badge-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+          </span>
+          <span>
+            <span class="ptitle">Google Maps <span class="pbadge" data-i18n="gTag">Global</span></span>
+            <span class="psub" data-i18n="gSub">Write a quick review on Google</span>
+          </span>
+        </span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+
+      <a class="pbtn wongnai" id="btnWongnai" href="#">
+        <span class="pleft">
+          <span class="badge-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" fill="#00A5E3"/>
+              <path d="M6.4 8.2h2.3l1.4 5.2 1.3-4.6h1.2l1.3 4.6 1.4-5.2h2.3l-2.5 8.1h-2.1l-1-3.8-1 3.8H8.9L6.4 8.2Z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span>
+            <span class="ptitle">Wongnai <span class="pbadge" data-i18n="wTag">Thailand</span></span>
+            <span class="psub" data-i18n="wSub">Write a review on Wongnai / LINE MAN</span>
+          </span>
+        </span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+
+      <div class="note-strip" data-i18n="note">
+        100% Halal Chicken · Original Turkish Recipe · Bangkok
+      </div>
+
+      <div class="foot-links">
+        <a href="../" data-i18n="menuLink">Full Menu</a>
+        <a href="../go/" data-i18n="hubLink">Location &amp; Info</a>
+        <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../links.js"></script>
+  <script>
+    (function () {
+      const cfg = window.IE_LINKS || {};
+      const COPY = {
+        en: {
+          back: 'Home',
+          title: 'How was your döner?',
+          lead: 'Choose your preferred platform to share your experience. Thank you for visiting Istanbul Express.',
+          gTag: 'Global',
+          wTag: 'Thailand',
+          gSub: 'Write a quick review on Google',
+          wSub: 'Write a review on Wongnai / LINE MAN',
+          note: '100% Halal Chicken · Original Turkish Recipe · Bangkok',
+          menuLink: 'Full Menu',
+          hubLink: 'Location & Info',
+          soon: 'Review link goes live on opening day'
+        },
+        th: {
+          back: 'หน้าแรก',
+          title: 'เคบับวันนี้เป็นอย่างไรบ้าง?',
+          lead: 'เลือกแพลตฟอร์มที่คุณสะดวกเพื่อเขียนรีวิว ขอบคุณที่แวะมาอุดหนุนครับ',
+          gTag: 'ยอดนิยม',
+          wTag: 'ไทย / LINE MAN',
+          gSub: 'เขียนรีวิวบน Google Maps',
+          wSub: 'เขียนรีวิวบน Wongnai / LINE MAN',
+          note: 'ไก่ฮาลาล 100% · สูตรต้นตำรับตุรกี · กรุงเทพฯ',
+          menuLink: 'ดูเมนูทั้งหมด',
+          hubLink: 'แผนที่และข้อมูลร้าน',
+          soon: 'ลิงก์รีวิวจะเปิดใช้งานในวันเปิดร้าน'
+        },
+        tr: {
+          back: 'Ana Sayfa',
+          title: 'Dönerimiz nasıldı?',
+          lead: 'Deneyiminizi paylaşmak için dilediğiniz platformu seçin. Ziyaretiniz için teşekkür ederiz.',
+          gTag: 'Global',
+          wTag: 'Tayland',
+          gSub: 'Google Maps üzerinde hızlı yorum bırak',
+          wSub: 'Wongnai / LINE MAN üzerinde yorum bırak',
+          note: '%100 Helal Tavuk · Orijinal Türk Tarifi · Bangkok',
+          menuLink: 'Tüm Menü',
+          hubLink: 'Konum ve Bilgiler',
+          soon: 'Yorum bağlantısı açılış günü aktif olacak'
+        }
+      };
+
+      const saved = (function () { try { return localStorage.getItem('ie_lang') || ''; } catch (_e) { return ''; } })();
+      const nav = (navigator.language || '').toLowerCase();
+      let lang = COPY[saved] ? saved : (nav.startsWith('th') ? 'th' : nav.startsWith('tr') ? 'tr' : 'en');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function setLang(l) {
+        lang = COPY[l] ? l : 'en';
+        try { localStorage.setItem('ie_lang', lang); } catch (_e) {}
+        document.documentElement.lang = lang;
+        document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+        document.getElementById('btnTh').classList.toggle('active', lang === 'th');
+        document.getElementById('btnTr').classList.toggle('active', lang === 'tr');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (COPY[lang][k]) el.textContent = COPY[lang][k];
+        });
+      }
+
+      function bind(id, url) {
+        const el = document.getElementById(id);
+        if (url) {
+          el.href = url;
+          el.target = '_blank';
+          el.rel = 'noopener';
+        } else {
+          el.classList.add('disabled');
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(COPY[lang].soon);
+          });
+        }
+      }
+
+      bind('btnGoogle', cfg.googleReviewUrl);
+      bind('btnWongnai', cfg.wongnaiReviewUrl);
+      if (cfg.instagramUrl) document.getElementById('igLink').href = cfg.instagramUrl;
+
+      document.getElementById('btnEn').addEventListener('click', () => setLang('en'));
+      document.getElementById('btnTh').addEventListener('click', () => setLang('th'));
+      document.getElementById('btnTr').addEventListener('click', () => setLang('tr'));
+      setLang(lang);
+    })();
+  </script>
+</body>
+</html>
